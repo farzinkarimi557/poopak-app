@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_inner_drawer/inner_drawer.dart';
-import 'package:provider/provider.dart';
 
 class CustomDrawer extends StatelessWidget {
   CustomDrawer({this.scaffold, this.innerDrawerKey});
 
-  Scaffold scaffold;
-  GlobalKey<InnerDrawerState> innerDrawerKey;
+  final Scaffold scaffold;
+  final GlobalKey<InnerDrawerState> innerDrawerKey;
 
   @override
   Widget build(BuildContext context) {

@@ -1,15 +1,9 @@
-import 'package:custom_navigation_bar/custom_navigation_bar.dart';
-import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_inner_drawer/inner_drawer.dart';
 import 'package:poopak_app/helpers/CurrentTabProvider.dart';
 import 'package:poopak_app/helpers/FirstPageOffsetProvider.dart';
 import 'package:poopak_app/helpers/ScreenSize.dart';
-import 'package:poopak_app/helpers/pathRender.dart';
 import 'package:poopak_app/models/ButtonNavigationBar.dart';
-import 'package:poopak_app/models/Design/FirstPageDesign.dart';
 import 'package:poopak_app/models/ScrollControllers.dart';
-import 'package:poopak_app/models/appbar.dart';
 import 'package:poopak_app/models/drawer.dart';
 import 'package:poopak_app/pages/OrderPage.dart';
 import 'package:poopak_app/pages/SettingPage.dart';

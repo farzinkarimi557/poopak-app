@@ -1,9 +1,5 @@
-import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:pinput/pin_put/pin_put.dart';
-import 'package:pinput/pin_put/pin_put_state.dart';
-import 'package:provider/provider.dart';
 
 enum auth { signIn, signUp }
 

@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_inner_drawer/inner_drawer.dart';
 import 'package:poopak_app/pages/AuthPopUp.dart';
-import 'package:provider/provider.dart';
 
 class CustomAppbar extends SliverPersistentHeaderDelegate {
   CustomAppbar({this.minExtent, @required this.maxExtent, this.innerDrawerKey});
