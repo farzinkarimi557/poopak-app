@@ -22,9 +22,9 @@ dependencies:
   provider: ^4.3.1
   pinput: ^0.2.0
   custom_navigation_bar: ^0.5.0
-
-
-
+  persian_number_utility: ^0.2.5
+  mask_text_input_formatter: ^1.1.0
+  flutter_spinkit: ^4.1.2+1
 
 dev_dependencies:
   flutter_test:
@@ -43,16 +43,12 @@ flutter:
   assets:
     - assets/images/
 
-  # An image asset can refer to one or more resolution-specific "variants", see
-  # https://flutter.dev/assets-and-images/#resolution-aware.
+  fonts:
+    - family: NotoArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic-Medium.ttf
 
-  # For details regarding adding assets from package dependencies, see
-  # https://flutter.dev/assets-and-images/#from-packages
 
-  # To add custom fonts to your application, add a fonts section here,
-  # in this "flutter" section. Each entry in this list should have a
-  # "family" key with the font family name, and a "fonts" key with a
-  # list giving the asset and other descriptors for the font. For
   # example:
   # fonts:
   #   - family: Schyler

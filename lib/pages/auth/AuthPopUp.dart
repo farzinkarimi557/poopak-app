@@ -1,0 +1,64 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:poopak_app/helpers/AuthOfssetProvider.dart';
+
+import 'package:poopak_app/models/Design/AuthPopUpDesign.dart';
+import 'package:provider/provider.dart';
+
+class AuthBuild extends StatefulWidget {
+  AuthBuild(this.scaffoldKey);
+  final GlobalKey<ScaffoldState> scaffoldKey;
+
+  @override
+  _AuthBuildState createState() => _AuthBuildState();
+}
+
+class _AuthBuildState extends State<AuthBuild> {
+  PageController pageController = PageController(initialPage: 1);
+  TextEditingController editingController = TextEditingController();
+  @override
+  void dispose() {
+    pageController.dispose();
+    editingController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider<PageOffsetNotifier>(
+      create: (context) => PageOffsetNotifier(pageController),
+      child: AlertDialog(
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
+        content: Container(
+            width: 330,
+            height: 380,
+            child: ChangeNotifierProvider(
+              create: (context)=>SigninSignUpNotifier(),
+              child: AuthPopUpDesign(pageController, editingController,widget.scaffoldKey))),
+        contentPadding: EdgeInsets.all(1),
+        elevation: 5,
+      ),
+    );
+  }
+}
+
+class Page1 extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+          color: Colors.white,
+          boxShadow: [BoxShadow(blurRadius: 5, spreadRadius: 1)]),
+    );
+  }
+}
+
+class Page2 extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container();
+  }
+}
+
+

@@ -4,7 +4,7 @@ import 'package:poopak_app/models/ScrollControllers.dart';
 
 class PageOffsetAndDrawerNotifier with ChangeNotifier {
   double _offset = 0;
-  GlobalKey<InnerDrawerState> _innerDrawerKey;
+  // GlobalKey<InnerDrawerState> _innerDrawerKey;
 
   PageOffsetAndDrawerNotifier() {
    Scrolls.scrollControllerHomePage.addListener(() {
@@ -13,10 +13,10 @@ class PageOffsetAndDrawerNotifier with ChangeNotifier {
     });
   }
 
-  void drawerNotifier(GlobalKey<InnerDrawerState> innerDrawerKey) {
-    _innerDrawerKey.currentState.toggle(direction: InnerDrawerDirection.end);
+  // void drawerNotifier(GlobalKey<InnerDrawerState> innerDrawerKey) {
+  //   _innerDrawerKey.currentState.toggle(direction: InnerDrawerDirection.end);
 
-  }
+  // }
 
   double get offset => _offset;
 }

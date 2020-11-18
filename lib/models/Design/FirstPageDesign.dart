@@ -30,14 +30,17 @@ class FirstPageImage1 extends StatelessWidget {
       builder:(context,notifier,child)=> Positioned(
         top:notifier.offset>0?-notifier.offset*0.5:-notifier.offset*0.2,
 
-        child: Container(
-            width: ScreenSize.width,
-            padding: EdgeInsets.only(top: 50),
-            alignment: Alignment.topCenter,
-            child: Image.asset(
-              'assets/images/FirstPageCleanMan.png',
-              width: ScreenSize.width * 0.75,
-            )),
+        child: Transform.scale(
+          scale: notifier.offset>=0?1:1+(-notifier.offset/900),
+          child: Container(
+              width: ScreenSize.width,
+              padding: EdgeInsets.only(top: 50),
+              alignment: Alignment.topCenter,
+              child: Image.asset(
+                'assets/images/FirstPageCleanMan.png',
+                width: ScreenSize.width * 0.75,
+              )),
+        ),
       ),
     );
   }
@@ -53,7 +56,7 @@ class FirstPageTopLeftVector extends StatelessWidget {
         height: 200,
         child: ClipPath(
 //top left vector
-          clipper: PathClipper(),
+          clipper: PathClipper(paths[0]),
           child: Container(
             color: paths[0][2],
           ),
