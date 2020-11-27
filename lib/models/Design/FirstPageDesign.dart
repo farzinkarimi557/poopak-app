@@ -25,6 +25,7 @@ class FirstPageImage1 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print('first page design');
     return Consumer<PageOffsetAndDrawerNotifier>(
 
       builder:(context,notifier,child)=> Positioned(
@@ -32,16 +33,17 @@ class FirstPageImage1 extends StatelessWidget {
 
         child: Transform.scale(
           scale: notifier.offset>=0?1:1+(-notifier.offset/900),
-          child: Container(
-              width: ScreenSize.width,
-              padding: EdgeInsets.only(top: 50),
-              alignment: Alignment.topCenter,
-              child: Image.asset(
-                'assets/images/FirstPageCleanMan.png',
-                width: ScreenSize.width * 0.75,
-              )),
+          child: child,
         ),
       ),
+      child:  Container(
+          width: ScreenSize.width,
+          padding: EdgeInsets.only(top: 50),
+          alignment: Alignment.topCenter,
+          child:  Image.asset(
+            'assets/images/FirstPageCleanMan.png',
+            width: ScreenSize.width * 0.75,
+          )),
     );
   }
 }
@@ -54,12 +56,13 @@ class FirstPageTopLeftVector extends StatelessWidget {
         top: notifier.offset>0?-notifier.offset*0.2:0,
         width: 200,
         height: 200,
-        child: ClipPath(
+        child: child
+      ),
+      child: ClipPath(
 //top left vector
-          clipper: PathClipper(paths[0]),
-          child: Container(
-            color: paths[0][2],
-          ),
+        clipper: PathClipper(paths[0]),
+        child: Container(
+          color: paths[0][2],
         ),
       ),
     );

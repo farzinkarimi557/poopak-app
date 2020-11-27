@@ -14,7 +14,7 @@ class AuthBuild extends StatefulWidget {
 }
 
 class _AuthBuildState extends State<AuthBuild> {
-  PageController pageController = PageController(initialPage: 1);
+  PageController pageController = PageController(initialPage: 0);
   TextEditingController editingController = TextEditingController();
   @override
   void dispose() {
@@ -29,10 +29,11 @@ class _AuthBuildState extends State<AuthBuild> {
       create: (context) => PageOffsetNotifier(pageController),
       child: AlertDialog(
         clipBehavior: Clip.antiAlias,
+
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
         content: Container(
-            width: 330,
-            height: 380,
+            width: MediaQuery.of(context).size.width*0.8,
+            height: MediaQuery.of(context).size.width*0.9,
             child: ChangeNotifierProvider(
               create: (context)=>SigninSignUpNotifier(),
               child: AuthPopUpDesign(pageController, editingController,widget.scaffoldKey))),
@@ -47,9 +48,7 @@ class Page1 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
-          color: Colors.white,
-          boxShadow: [BoxShadow(blurRadius: 5, spreadRadius: 1)]),
+
     );
   }
 }
@@ -61,4 +60,9 @@ class Page2 extends StatelessWidget {
   }
 }
 
-
+class x extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container();
+  }
+}

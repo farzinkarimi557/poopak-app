@@ -6,6 +6,7 @@ import 'package:poopak_app/models/appbar.dart';
 class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    print('home page build called');
     return Stack(
       children: [
         FirstPageBackGround(),

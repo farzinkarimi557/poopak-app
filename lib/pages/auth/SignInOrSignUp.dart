@@ -1,26 +1,42 @@
+import 'dart:async';
+
 import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
-import 'package:pinput/pin_put/pin_put.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
+
 import 'package:poopak_app/helpers/const.dart';
 import 'package:poopak_app/models/CustomShowDialog.dart';
 import 'package:poopak_app/models/Design/AuthPopUpDesign.dart';
 import 'package:poopak_app/models/Scaffolds.dart';
 import 'package:provider/provider.dart';
 
-class SignInOrSignUp extends StatelessWidget {
+class SignInOrSignUp extends StatefulWidget {
   SignInOrSignUp(this.pageController);
 
   final PageController pageController;
 
   @override
+  _SignInOrSignUpState createState() => _SignInOrSignUpState();
+}
+
+class _SignInOrSignUpState extends State<SignInOrSignUp> {
+  final TextEditingController textEditingController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+
+  bool _hasError = false;
+
+  String currentText = "";
+
+  @override
   Widget build(BuildContext context) {
-    var loginType = Provider.of<SigninSignUpNotifier>(context, listen: false);
     return Container(
       decoration: BoxDecoration(
-        boxShadow: [BoxShadow(blurRadius: 3, spreadRadius: 1)],
+//        boxShadow: [BoxShadow(blurRadius: 3, spreadRadius: 1)],
         color: Colors.white,
       ),
-      child: Column(
+      child: ListView(
+        padding: EdgeInsets.only(top: 3),
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -33,7 +49,7 @@ class SignInOrSignUp extends StatelessWidget {
                   onPressed: null),
               Consumer<SigninSignUpNotifier>(
                 builder: (context, notifier, child) => Text(
-                  loginType.logintype == LoginType.SignIn
+                  notifier.logintype == LoginType.SignIn
                       ? 'ورود کاربر'
                       : 'ثبت نام کاربر',
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
@@ -45,7 +61,7 @@ class SignInOrSignUp extends StatelessWidget {
                     icon: Icon(EvaIcons.arrowForward),
                     onPressed: () {
                       //todo
-                      pageController.nextPage(
+                      widget.pageController.nextPage(
                           duration: Duration(milliseconds: 500),
                           curve: Curves.linearToEaseOut);
                     }),
@@ -53,7 +69,7 @@ class SignInOrSignUp extends StatelessWidget {
             ],
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
             child: Text(
               'یک پیامک حاوی یک کد یک کد چهار رقمی به شماره موبایل شما ارسال شد',
               style: TextStyle(fontSize: 16),
@@ -61,19 +77,76 @@ class SignInOrSignUp extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 16),
-            child: PinPut(
-validator: (value) {
-  print(value);
-  return value.toString();
-},              
-              submittedFieldDecoration: pinPutDecoration,
-              selectedFieldDecoration: pinPutDecoration.copyWith(
-                  color: Colors.deepPurple[200],
-                  border: Border.all(color: Theme.of(context).accentColor)),
-              followingFieldDecoration:
-                  pinPutDecoration.copyWith(color: Colors.grey[200]),
-              fieldsCount: 4,
+            padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 6),
+            child: Consumer<SigninSignUpNotifier>(
+
+              builder:(context, value, child) =>  Form(
+                key: formKey,
+
+                child: PinCodeTextField(
+                  autoDismissKeyboard: true,
+                  appContext: context,
+//              pastedTextStyle: TextStyle(
+//                color: Colors.green.shade600,
+//                fontWeight: FontWeight.bold,
+//              ),
+                errorTextSpace: 30,
+
+                  length: 4,
+                  obscureText: false,
+                  animationType: AnimationType.fade,
+                  validator: (v) {
+                    if (_hasError == true)
+                      return 'رمز غلط است';
+                    else
+                      return null;
+                  },
+                  pinTheme: PinTheme(
+
+                    selectedFillColor: Colors.transparent,
+                    inactiveFillColor: Colors.transparent,
+                    shape: PinCodeFieldShape.box,
+                    borderRadius: BorderRadius.circular(15),
+                    selectedColor: Colors.deepPurple[700],
+                    fieldHeight: 50,
+                    fieldWidth: 42,
+                    activeFillColor: Colors.white,
+                    inactiveColor: Colors.blueGrey,
+                    activeColor: _hasError?Colors.red:Colors.teal[700]
+                  ),
+
+                  cursorColor: Colors.black,
+                  animationDuration: Duration(milliseconds: 300),
+                  textStyle: TextStyle(fontSize: 16, height: 1.6),
+                  enableActiveFill: true,
+                  controller: textEditingController,
+                  inputFormatters: [
+                    MaskTextInputFormatter(
+                        mask: '####', filter: {"#": RegExp(r'[0-9]|[۰-۹]')})
+                  ],
+                  keyboardType: TextInputType.number,
+
+                  onCompleted: (v) {
+                    if(value.cachePin.toString()==v)
+
+                    print("Completed");
+                  },
+                  // onTap: () {
+                  //   print("Pressed");
+                  // },
+                  onChanged: (value) {
+                    print(value);
+                    currentText = value;
+                  },
+
+                  beforeTextPaste: (text) {
+                    print("Allowing to paste $text");
+                    //if you return true then it will show the paste confirmation dialog. Otherwise if false, then nothing will happen.
+                    //but you can show anything you want here, like your pop up saying wrong paste format or etc
+                    return true;
+                  },
+                ),
+              ),
             ),
           ),
           SizedBox(
@@ -97,20 +170,34 @@ validator: (value) {
             height: 10,
           ),
           Container(
-            width: MediaQuery.of(context).size.width * 0.6,
-            height: 48,
+            padding: EdgeInsets.symmetric(horizontal: 20),
+            height: 46,
             child: RaisedButton(
               onPressed: () {
-                if (loginType.logintype == LoginType.SignIn)
-                  Navigator.of(context).pop();
-                else {
-                  Navigator.of(context).pop();
-                  customAlartDialog(context, ScaffoldKeys.homePageScaffoldKey);
-                }
+                var errorCeack=Provider.of<SigninSignUpNotifier>(context,listen: false);
+
+//                if (loginType.logintype == LoginType.SignIn)
+//                  Navigator.of(context).pop();
+//                else {
+//                  Navigator.of(context).pop();
+//                  customAlartDialog(context, ScaffoldKeys.homePageScaffoldKey);
+//                }
+              if(formKey.currentState.validate()){
+                errorCeack.hasError=true;
+                _hasError=errorCeack.hasError;
+                  return null;
+
+              }
+              formKey.currentState.save();
+              errorCeack.hasError=false;
+              _hasError=errorCeack.hasError;
+                widget.pageController.previousPage(
+                    duration: Duration(milliseconds: 500), curve: Curves.linearToEaseOut);
+
               },
               child: Consumer<SigninSignUpNotifier>(
                 builder: (context, notifier, child) => Text(
-                  loginType.logintype == LoginType.SignIn
+                  notifier.logintype == LoginType.SignIn
                       ? 'ورود'
                       : 'تکمیل اطلاعات',
                   textAlign: TextAlign.center,

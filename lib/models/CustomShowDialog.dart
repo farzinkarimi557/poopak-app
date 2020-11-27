@@ -10,7 +10,7 @@ Future<void> customAlartDialog(BuildContext context,final GlobalKey<ScaffoldStat
     barrierDismissible: false,
     barrierLabel: '',
     barrierColor: Colors.black38,
-    transitionDuration: Duration(milliseconds: 200),
+    transitionDuration: Duration(milliseconds: 100),
     transitionBuilder: (ctx, anim1, anim2, child) =>
         BackdropFilter(
           filter: ImageFilter.blur(

@@ -26,7 +26,6 @@ class _FirstPageState extends State<FirstPage> {
     SettingPage(),
     OrderPage(),
     MultiProvider(providers: [
-
       ChangeNotifierProvider(
         create: (context) => PageOffsetAndDrawerNotifier(),
       )
@@ -35,8 +34,8 @@ class _FirstPageState extends State<FirstPage> {
 
   @override
   void initState() {
-    Scrolls.scrollControllerHomePage=ScrollController();
-    drawerScreen=HomePage();
+    Scrolls.scrollControllerHomePage = ScrollController();
+    drawerScreen = HomePage();
     super.initState();
   }
 
@@ -54,39 +53,42 @@ class _FirstPageState extends State<FirstPage> {
 
   @override
   Widget build(BuildContext context) {
-    var drawerIndex=Provider.of<DrawerOffsetNotifier>(context,listen: false);
-
-    var currentTab = Provider.of<CurrentTab>(context,listen: false);
-    return Consumer<CurrentTab>(
-      builder: (context, notifier, child) => CustomDrawer(
-          innerDrawerKey: Scrolls.innerDrawerKey,
-          scaffold: Scaffold(
+    var drawerIndex = Provider.of<DrawerOffsetNotifier>(context, listen: false);
+    print('first page build called');
+    return  CustomDrawer(
+        innerDrawerKey: Scrolls.innerDrawerKey,
+        scaffold: Scaffold(
             key: ScaffoldKeys.homePageScaffoldKey,
             extendBody: true,
-      bottomNavigationBar: MyNavigationBar(),
-      body:drawerIndex.page==DrawerIndex.HOME? tabs[currentTab.currentTab]:drawerScreen),
-      changeDrawerCallBack:changeIndex
-        ),
-    );
+            bottomNavigationBar: Consumer<DrawerOffsetNotifier>(
+                builder: (context, value, child) =>
+                    drawerIndex.page == DrawerIndex.HOME
+                        ? child
+                        : Container(),child: MyNavigationBar(),),
+            body: Consumer<DrawerOffsetNotifier>(
+              builder: (context, value, child) {
+                return drawerIndex.page == DrawerIndex.HOME
+                      ? Consumer<CurrentTab>(
+                          builder: (context, value, child) =>
+                              tabs[value.currentTab])
+                      : drawerScreen;
+              },
+            )),
+        changeDrawerCallBack: changeIndex);
   }
+
   void changeIndex(DrawerIndex drawerIndexdata) {
-    var drawerIndex=Provider.of<DrawerOffsetNotifier>(context,listen: false);
+    var drawerIndex = Provider.of<DrawerOffsetNotifier>(context, listen: false);
     if (drawerIndex.page != drawerIndexdata) {
-      drawerIndex.updatePage( drawerIndexdata);
+      drawerIndex.updatePage(drawerIndexdata);
       if (drawerIndex.page == DrawerIndex.HOME) {
         // var firstPageScrollBuilder=Provider.of<PageOffsetAndDrawerNotifier>(context,listen:false);
-        setState(() {
-          drawerScreen =  HomePage();
-          Scrolls.scrollControllerHomePage=ScrollController();
-        });
+        drawerScreen = HomePage();
+        Scrolls.scrollControllerHomePage = ScrollController();
       } else if (drawerIndex.page == DrawerIndex.Pay) {
-        setState(() {
-          drawerScreen = PayScreen();
-        });
+        drawerScreen = PayScreen();
       } else {
-        setState(() {
-          drawerScreen= ContantUs();
-        });
+        drawerScreen = ContantUs();
       }
     }
   }

@@ -11,6 +11,6 @@ class FakeAuth {
 
     await Future.delayed(Duration(seconds: 2)).then((value) {});
     user.name=cacheUser['mobile'];
-    return {'success': true, 'massage': 'خطا در اتصال'};
+    return {'success': true, 'massage': 'خطا در اتصال','isLogin':false};
   }
 }

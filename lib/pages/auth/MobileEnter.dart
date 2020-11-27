@@ -5,6 +5,7 @@ import 'package:persian_number_utility/persian_number_utility.dart';
 import 'package:poopak_app/helpers/EnsureVisible.dart';
 import 'package:poopak_app/helpers/ShowSpinnerProvider.dart';
 import 'package:poopak_app/models/Design/AuthPopUpDesign.dart';
+import 'package:poopak_app/services/AuthProvider.dart';
 import 'package:poopak_app/services/FakeAuth.dart';
 import 'package:provider/provider.dart';
 
@@ -32,11 +33,13 @@ class _MobileEnterState extends State<MobileEnter> {
     }
     _formKey.currentState.save();
     Map<String, dynamic> successCache;
+    var userService=Provider.of<UserServices>(context,listen: false);
     successCache = await fakeAuth.signin(widget.editingController.text);
 
     if (successCache['success'] == true) {
+      FocusScope.of(context).unfocus();
       var loginType=Provider.of<SigninSignUpNotifier>(context,listen: false);
-      loginType.changeLoginType(LoginType.SignIn);
+      loginType.changeLoginType(successCache['isLogin']?LoginType.SignIn:LoginType.SignUp);
       widget.pageController.previousPage(
           duration: Duration(milliseconds: 500), curve: Curves.linearToEaseOut);
     } else {
@@ -63,7 +66,9 @@ class _MobileEnterState extends State<MobileEnter> {
     return EnsureVisibleWhenFocused(
       focusNode: _mobileFocusNode,
       child: TextFormField(
-        textAlignVertical: TextAlignVertical.bottom,
+
+        style: TextStyle(fontSize: 12),
+        textAlignVertical: TextAlignVertical.center,
         textDirection: TextDirection.ltr,
         inputFormatters: [
           MaskTextInputFormatter(
@@ -72,6 +77,7 @@ class _MobileEnterState extends State<MobileEnter> {
         controller: widget.editingController,
         textAlign: TextAlign.right,
         decoration: InputDecoration(
+
             helperText: ' ',
             hintText: '۰۰۰۰ ۳۴۵ ۰۹۱۲',
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
@@ -111,6 +117,7 @@ class _MobileEnterState extends State<MobileEnter> {
 
   @override
   Widget build(BuildContext context) {
+    double width=MediaQuery.of(context).size.width;
     return GestureDetector(
       onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
       child: Container(
@@ -128,7 +135,7 @@ class _MobileEnterState extends State<MobileEnter> {
                       alignment: Alignment.topCenter,
                       child: Image.asset(
                         'assets/images/AuthPageVector.png',
-                        width: 125,
+                        width: width*0.3,
                       ),
                     ),
                     Container(
@@ -136,7 +143,7 @@ class _MobileEnterState extends State<MobileEnter> {
                       padding: EdgeInsets.only(top: 20),
                       child: Image.asset(
                         'assets/images/AuthPageHand.png',
-                        width: 115,
+                        width: width*0.28,
                       ),
                     ),
                     Positioned(
@@ -163,14 +170,15 @@ class _MobileEnterState extends State<MobileEnter> {
                   child: Directionality(
                     textDirection: TextDirection.rtl,
                     child: Stack(
+
                       children: [
-                        Container(height: 98, child: _buildMobileTextField()),
+                        Container( child: _buildMobileTextField()),
                         Positioned(
                           left: 8,
                           top: 8,
                           child: Container(
-                            height: 48,
-                            width: 100,
+                            height: 45,
+                            width: MediaQuery.of(context).size.width*0.22,
                             child: Consumer<SpinnerShow>(
                               builder: (context, notifier, child) =>
                                   RaisedButton(
@@ -180,7 +188,6 @@ class _MobileEnterState extends State<MobileEnter> {
                                   String massage = await _submitForm();
                                   notifier.spinChange();
                                   notifier.errorMassageShow(massage);
-                                  print(notifier.errorMassage);
                                 },
                                 child: !notifier.showSpinner
                                     ? Text(
@@ -188,7 +195,7 @@ class _MobileEnterState extends State<MobileEnter> {
                                         textAlign: TextAlign.center,
                                         style: TextStyle(
                                           color: Colors.white,
-                                          fontSize: 15,
+                                          fontSize: 12,
                                         ),
                                       )
                                     : CircularProgressIndicator(
@@ -199,6 +206,7 @@ class _MobileEnterState extends State<MobileEnter> {
                                     borderRadius: BorderRadius.circular(10),
                                     borderSide: BorderSide(width: 0)),
                               ),
+                              
                             ),
                           ),
                         ),
@@ -219,7 +227,9 @@ class _MobileEnterState extends State<MobileEnter> {
                                                     fontSize: 12),
                                               ),
                                             )
-                                          : Container())),
+                                          : Container())
+
+                          ),
                         )
                       ],
                     ),

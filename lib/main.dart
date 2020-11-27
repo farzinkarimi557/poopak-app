@@ -24,8 +24,8 @@ class MyApp extends StatelessWidget {
           create: (context) => CurrentTab(),
           child: ChangeNotifierProvider(
         create: (context)=>DrawerOffsetNotifier(),
-            
-            child: FirstPage())),
+
+            child: FirstPage() )),
     );
   }
 }

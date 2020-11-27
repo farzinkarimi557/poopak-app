@@ -11,33 +11,35 @@ class MyNavigationBar extends StatelessWidget {
     var currentTab = Provider.of<CurrentTab>(context,listen: false);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: CustomNavigationBar(
+      child: Consumer<CurrentTab>(
+        builder:(context, value, child) =>  CustomNavigationBar(
 
-        borderRadius: const Radius.circular(15),
-        isFloating: true,
-        currentIndex: currentTab.currentTab,
-        scaleFactor: 0.5,
-        iconSize: 28,
-strokeColor: Theme.of(context).accentColor,
-        selectedColor: Theme.of(context).accentColor,
-        items: [
-          CustomNavigationBarItem(icon: EvaIcons.settings2,showBadge: false),
-          CustomNavigationBarItem(icon: EvaIcons.personOutline,showBadge: false),
-          CustomNavigationBarItem(icon: EvaIcons.home,showBadge: false),
-        ],
-        onTap: (index) {
-          if (currentTab.currentTab == index) {
-            // _scrollController2.animateTo(0,
-            //     duration: Duration(milliseconds: 300), curve: Curves.easeOut);
-            if (currentTab.currentTab == 2)
-              Scrolls.scrollControllerHomePage.animateTo(0,
-                  duration: Duration(milliseconds: 300), curve: Curves.easeOut);
-          } else {
-            currentTab.changeTab(index);
-          }
+          borderRadius: const Radius.circular(15),
+          isFloating: true,
+          currentIndex: currentTab.currentTab,
+          scaleFactor: 0.5,
+          iconSize: 28,
+          strokeColor:  Theme.of(context).accentColor,
+          selectedColor: Theme.of(context).accentColor,
+          items:  [
+            CustomNavigationBarItem(icon: EvaIcons.settings2,showBadge: false),
+            CustomNavigationBarItem(icon: EvaIcons.personOutline,showBadge: false),
+            CustomNavigationBarItem(icon: EvaIcons.home,showBadge: false),
+          ],
+          onTap: (index) {
+            if (currentTab.currentTab == index) {
+              // _scrollController2.animateTo(0,
+              //     duration: Duration(milliseconds: 300), curve: Curves.easeOut);
+              if (currentTab.currentTab == 2)
+                Scrolls.scrollControllerHomePage.animateTo(0,
+                    duration: Duration(milliseconds: 300), curve: Curves.easeOut);
+            } else {
+              currentTab.changeTab(index);
+            }
 //
-        },
+          },
 
+        ),
       ),
     );
   }
