@@ -34,17 +34,18 @@ class _MobileEnterState extends State<MobileEnter> {
     _formKey.currentState.save();
     Map<String, dynamic> successCache;
     var userService=Provider.of<UserServices>(context,listen: false);
-    successCache = await fakeAuth.signin(widget.editingController.text);
+    successCache = await userService.sendPin(cacheUser['mobile']);
 
     if (successCache['success'] == true) {
       FocusScope.of(context).unfocus();
       var loginType=Provider.of<SigninSignUpNotifier>(context,listen: false);
-      loginType.changeLoginType(successCache['isLogin']?LoginType.SignIn:LoginType.SignUp);
-      widget.pageController.previousPage(
-          duration: Duration(milliseconds: 500), curve: Curves.linearToEaseOut);
-    } else {
-//todo      signUp
+      loginType.setCachePin( successCache['pin']);
 
+      loginType.changeLoginType(successCache['isLogin']?LoginType.SignIn:LoginType.SignUp);
+      loginType.cacheNumber=successCache['mobile'];
+      widget.pageController.nextPage(
+          duration: Duration(milliseconds: 400), curve: Curves.linearToEaseOut);
+    } else {
       return successCache['massage'];
     }
 

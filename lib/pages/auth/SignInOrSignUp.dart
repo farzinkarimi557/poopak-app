@@ -2,13 +2,16 @@ import 'dart:async';
 
 import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
+import 'package:poopak_app/helpers/ShowSpinnerProvider.dart';
 
 import 'package:poopak_app/helpers/const.dart';
 import 'package:poopak_app/models/CustomShowDialog.dart';
 import 'package:poopak_app/models/Design/AuthPopUpDesign.dart';
 import 'package:poopak_app/models/Scaffolds.dart';
+import 'package:poopak_app/services/AuthProvider.dart';
 import 'package:provider/provider.dart';
 
 class SignInOrSignUp extends StatefulWidget {
@@ -24,9 +27,32 @@ class _SignInOrSignUpState extends State<SignInOrSignUp> {
   final TextEditingController textEditingController = TextEditingController();
   final formKey = GlobalKey<FormState>();
 
-  bool _hasError = false;
-
   String currentText = "";
+
+  Future<void> _submitForm() async {
+    var errorCheck = Provider.of<SigninSignUpNotifier>(context, listen: false);
+    var userService = Provider.of<UserServices>(context, listen: false);
+
+    if (formKey.currentState.validate()) {
+      errorCheck.hasError = true;
+      return null;
+    }
+    formKey.currentState.save();
+    if (errorCheck.loginType == LoginType.SignIn) {
+      var response = await userService.requastSignIn(errorCheck.cacheNumber);
+      errorCheck.hasError = false;
+      if (response) {
+        Navigator.of(context).pop();
+      } else {
+        errorCheck.hasError = true;
+        return null;
+      }
+    } else {
+      errorCheck.hasError = false;
+      widget.pageController.nextPage(
+          duration: Duration(milliseconds: 500), curve: Curves.linearToEaseOut);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +75,7 @@ class _SignInOrSignUpState extends State<SignInOrSignUp> {
                   onPressed: null),
               Consumer<SigninSignUpNotifier>(
                 builder: (context, notifier, child) => Text(
-                  notifier.logintype == LoginType.SignIn
+                  notifier.loginType == LoginType.SignIn
                       ? 'ورود کاربر'
                       : 'ثبت نام کاربر',
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
@@ -79,10 +105,8 @@ class _SignInOrSignUpState extends State<SignInOrSignUp> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 6),
             child: Consumer<SigninSignUpNotifier>(
-
-              builder:(context, value, child) =>  Form(
+              builder: (context, value, child) => Form(
                 key: formKey,
-
                 child: PinCodeTextField(
                   autoDismissKeyboard: true,
                   appContext: context,
@@ -90,30 +114,29 @@ class _SignInOrSignUpState extends State<SignInOrSignUp> {
 //                color: Colors.green.shade600,
 //                fontWeight: FontWeight.bold,
 //              ),
-                errorTextSpace: 30,
+                  errorTextSpace: 30,
 
                   length: 4,
                   obscureText: false,
                   animationType: AnimationType.fade,
                   validator: (v) {
-                    if (_hasError == true)
+                    if (value.hasError == true)
                       return 'رمز غلط است';
                     else
                       return null;
                   },
                   pinTheme: PinTheme(
-
-                    selectedFillColor: Colors.transparent,
-                    inactiveFillColor: Colors.transparent,
-                    shape: PinCodeFieldShape.box,
-                    borderRadius: BorderRadius.circular(15),
-                    selectedColor: Colors.deepPurple[700],
-                    fieldHeight: 50,
-                    fieldWidth: 42,
-                    activeFillColor: Colors.white,
-                    inactiveColor: Colors.blueGrey,
-                    activeColor: _hasError?Colors.red:Colors.teal[700]
-                  ),
+                      selectedFillColor: Colors.transparent,
+                      inactiveFillColor: Colors.transparent,
+                      shape: PinCodeFieldShape.box,
+                      borderRadius: BorderRadius.circular(15),
+                      selectedColor: Colors.deepPurple[700],
+                      fieldHeight: 50,
+                      fieldWidth: 42,
+                      activeFillColor: Colors.white,
+                      inactiveColor: Colors.blueGrey,
+                      activeColor:
+                          value.hasError ? Colors.red : Colors.teal[700]),
 
                   cursorColor: Colors.black,
                   animationDuration: Duration(milliseconds: 300),
@@ -127,9 +150,7 @@ class _SignInOrSignUpState extends State<SignInOrSignUp> {
                   keyboardType: TextInputType.number,
 
                   onCompleted: (v) {
-                    if(value.cachePin.toString()==v)
-
-                    print("Completed");
+                    if (value.cachePin.toString() == v) print("Completed");
                   },
                   // onTap: () {
                   //   print("Pressed");
@@ -172,45 +193,35 @@ class _SignInOrSignUpState extends State<SignInOrSignUp> {
           Container(
             padding: EdgeInsets.symmetric(horizontal: 20),
             height: 46,
-            child: RaisedButton(
-              onPressed: () {
-                var errorCeack=Provider.of<SigninSignUpNotifier>(context,listen: false);
-
-//                if (loginType.logintype == LoginType.SignIn)
-//                  Navigator.of(context).pop();
-//                else {
-//                  Navigator.of(context).pop();
-//                  customAlartDialog(context, ScaffoldKeys.homePageScaffoldKey);
-//                }
-              if(formKey.currentState.validate()){
-                errorCeack.hasError=true;
-                _hasError=errorCeack.hasError;
-                  return null;
-
-              }
-              formKey.currentState.save();
-              errorCeack.hasError=false;
-              _hasError=errorCeack.hasError;
-                widget.pageController.previousPage(
-                    duration: Duration(milliseconds: 500), curve: Curves.linearToEaseOut);
-
-              },
-              child: Consumer<SigninSignUpNotifier>(
-                builder: (context, notifier, child) => Text(
-                  notifier.logintype == LoginType.SignIn
-                      ? 'ورود'
-                      : 'تکمیل اطلاعات',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 20,
-                  ),
-                ),
+            child: Consumer<SpinnerShow>(
+              builder: (context, notifier, child) => RaisedButton(
+                onPressed: () async {
+                  notifier.spinChange();
+                  notifier.errorMassageShow(null);
+                  await _submitForm();
+                  notifier.spinChange();
+                },
+                child: notifier.showSpinner
+                    ? CircularProgressIndicator(
+                        backgroundColor: Colors.white,
+                      )
+                    : Consumer<SigninSignUpNotifier>(
+                        builder: (context, notifier, child) => Text(
+                          notifier.loginType == LoginType.SignIn
+                              ? 'ورود'
+                              : 'تکمیل اطلاعات',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                          ),
+                        ),
+                      ),
+                color: Theme.of(context).accentColor,
+                shape: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    borderSide: BorderSide(width: 0)),
               ),
-              color: Theme.of(context).accentColor,
-              shape: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: BorderSide(width: 0)),
             ),
           ),
         ],

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:poopak_app/classes/user.dart';
@@ -14,19 +15,31 @@ class UserServices extends ChangeNotifier {
       gender: Gender.man,
       mobile: '09360142792');
   String token;
-  bool IsAuthenticated = false;
+  bool _isAuthenticated = false;
+
+  bool get isAuthenticated => _isAuthenticated;
+
+  void changeAuth(bool auth) {
+    _isAuthenticated = auth;
+    notifyListeners();
+  }
 
   Future<Map<String, dynamic>> sendPin(String mobile) async {
     final Map<String, dynamic> cacheUser = {
       'mobile': mobile,
       'returnSecureToken': true
     };
+    var random = new Random();
+    int number = random.nextInt(8999) + 1000;
+    String message = 'کد 4 رقمی ارسال شده برای شما : ' +
+        '$number' +
+        '  شرکت خدماتی مروارید پوپک';
     http.Response response;
     try {
       response = await http
           .get(
-            'https://raygansms.com/SendMessageWithCode.ashx?Username=farzinkarimi&Password=1539574862&Mobile=09360142792&Message=Your Code is : 123456',
-          )
+        'https://raygansms.com/SendMessageWithCode.ashx?Username=farzinkarimi&Password=1539574862&Mobile=$mobile&Message=$message',
+      )
           .timeout(Duration(seconds: 5));
 //      print(response.body);
     } catch (e) {
@@ -36,85 +49,73 @@ class UserServices extends ChangeNotifier {
     if ((response.statusCode == 200 || response.statusCode == 201) &&
         returnedMassageSignIn >= 2000) {
       //todo camyar
-      return {'success': true, 'massage': 'موبایل معتبر','isLogin':true};
+      return {
+        'success': true,
+        'massage': 'موبایل معتبر',
+        'isLogin': true,
+        'pin': number
+      };
     } else {
       print(returnedMassageSignIn);
 //      http.Response isLogin=await http.get('url');
-      return {'success': false, 'message': returnedMassageSignIn.toString(),'isLogin':true};
+      return {'success': false, 'message': returnedMassageSignIn.toString()};
     }
   }
 
-  Future<Map<String, dynamic>> signup(String mobile) async {
-    final Map<String, dynamic> cacheUser = {
-      'mobile': mobile,
-      'returnSecureToken': true
-    };
-
-    http.Response response;
+  Future<bool> requastSignIn(String mobile) async {
+    var response;
     try {
-      response = await http.post(
-          'https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=AIzaSyD8v96gQS2flEzs1w1SjALjBd0U-K9_foE',
-          body: jsonEncode(user),
-          headers: {
-            'Content-Type': 'application/json'
-          }).timeout(Duration(seconds: 10));
-//      print(response.body);
+      response = await http
+          .get(
+        'url',
+      )
+          .timeout(Duration(seconds: 5));
     } catch (e) {
-      return {'success': false, 'massage': 'time out called'};
+      return false;
     }
-    final Map<String, dynamic> returnedMassage = jsonDecode(response.body);
+    final Map<String, dynamic> returnedMassageSignIn =
+    jsonDecode(response.body);
     if (response.statusCode == 200 || response.statusCode == 201) {
-      print(response.body);
-
-      this.user.mobile = returnedMassage['mobile'];
-      token = returnedMassage['idToken'];
-      return {'success': true, 'massage': 'auth seccessid'};
-    } else {
-      print(returnedMassage['error']['message']);
-      return {
-        'success': false,
-        'message': returnedMassage['error']['message'].toString()
-      };
+      this.user = User(
+          mobile: returnedMassageSignIn['mobile'],
+          gender: returnedMassageSignIn['gender'] == 'man'
+              ? Gender.man
+              : Gender.woman,
+          email: returnedMassageSignIn['email'],
+          birthDay: returnedMassageSignIn['birthday'],
+          name: returnedMassageSignIn['name']);
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      saveToken(returnedMassageSignIn['idToken']);
+      prefs.setString('mobile', returnedMassageSignIn['mobile']);
+      this.changeAuth(true);
+    }
+    else {
+      return false;
     }
   }
 
-  Future<Map<String, dynamic>> signIn(String mobile, String pin) async {
-    final Map<String, dynamic> cacheUser = {
-      'mobile': mobile,
-      'pin': pin,
-      'returnSecureToken': true
-    };
-
-    http.Response response;
-    try {
-      response = await http.post(
-          'https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=AIzaSyD8v96gQS2flEzs1w1SjALjBd0U-K9_foE',
-          body: jsonEncode(user),
-          headers: {
-            'Content-Type': 'application/json'
-          }).timeout(Duration(seconds: 10));
-      print(response.body);
-    } catch (e) {
-      return {'success': false, 'massage': 'time out called'};
-    }
-    final Map<String, dynamic> returnedMassage = jsonDecode(response.body);
-    if (response.statusCode == 200 || response.statusCode == 201) {
-      this.user.mobile = returnedMassage['mobile'];
-      this.token = returnedMassage['idToken'];
-      await saveApiKey(this.token);
-      return {'success': true, 'massage': 'signIn successed'};
-    } else {
-      return {
-        'success': false,
-        'message': returnedMassage['error']['message'].toString()
-      };
+  void autoAuthenticate() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final String token = prefs.getString('token');
+    if (token != null) {
+      final String mobile = prefs.getString('mobile');
+      await this.requastSignIn(mobile);
     }
   }
 
-  saveApiKey(String api_key) async {
+  void logout() async {
+    _isAuthenticated = false;
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.remove('token');
+    prefs.remove('mobile');
+  }
+
+  saveToken(String token) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString('API_Token', api_key);
+    await prefs.setString('token', token);
   }
+}
+
 
 //todo List<Orders> order =[];
 //selected product
@@ -124,4 +125,4 @@ class UserServices extends ChangeNotifier {
 //auto login
 //logout
 
-}
+

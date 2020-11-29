@@ -60,7 +60,7 @@ class Page2 extends StatelessWidget {
   }
 }
 
-class x extends StatelessWidget {
+class complete extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container();

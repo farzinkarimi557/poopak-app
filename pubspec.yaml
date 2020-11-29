@@ -30,7 +30,7 @@ dependencies:
   lite_rolling_switch: ^0.1.1
   persian_datetime_picker: ^1.0.7
   font_awesome_flutter: ^8.10.0
-
+  shamsi_date: ^0.8.1
 
 dev_dependencies:
   flutter_test:

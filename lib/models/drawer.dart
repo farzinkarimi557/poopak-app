@@ -108,7 +108,7 @@ class DrawerDesign extends StatelessWidget {
                                 opacity: animation,
                                 child: child,
                               ),
-                          child: value.IsAuthenticated
+                          child: value.isAuthenticated
                               ? AuthedDrawer()
                               : AuthDrawer()),
                 ),
