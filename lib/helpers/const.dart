@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
 
  enum auth { signIn, signUp }
  enum Gender {man , woman}
-BoxDecoration get pinPutDecoration {
-  return  BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(15),
-      border: Border.all(color: Colors.grey));
-}
+
+
 
 final spinkit = SpinKitFadingCube(
   color: Colors.white,

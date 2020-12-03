@@ -42,7 +42,7 @@ class _CompleteFormState extends State<CompleteForm> {
 
 
 
-  void submitForm() async{
+  void _submitForm() async{
     if (!_formKey.currentState.validate()) {
       // || !_formData['acceptTerms']) {
       return;

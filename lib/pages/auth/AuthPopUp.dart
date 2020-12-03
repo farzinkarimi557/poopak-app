@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:poopak_app/helpers/AuthOfssetProvider.dart';
+import 'file:///I:/pflutter/poopak_app/lib/providers/AuthOfssetProvider.dart';
+import 'package:poopak_app/providers/signInOrSignUpProvider.dart';
 
 import 'package:poopak_app/models/Design/AuthPopUpDesign.dart';
 import 'package:provider/provider.dart';

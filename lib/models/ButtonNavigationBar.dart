@@ -1,7 +1,7 @@
 import 'package:custom_navigation_bar/custom_navigation_bar.dart';
 import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
-import 'package:poopak_app/helpers/CurrentTabProvider.dart';
+import 'file:///I:/pflutter/poopak_app/lib/providers/CurrentTabProvider.dart';
 import 'package:poopak_app/models/ScrollControllers.dart';
 import 'package:provider/provider.dart';
 

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:poopak_app/helpers/CurrentTabProvider.dart';
-import 'package:poopak_app/helpers/drawerOffsetProvider.dart';
-import 'package:poopak_app/models/ScrollControllers.dart';
+import 'file:///I:/pflutter/poopak_app/lib/providers/CurrentTabProvider.dart';
+import 'package:poopak_app/providers/drawerOffsetProvider.dart';
 import 'package:poopak_app/pages/FirstPage.dart';
 import 'package:provider/provider.dart';
 

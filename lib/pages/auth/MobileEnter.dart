@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:persian_number_utility/persian_number_utility.dart';
 import 'package:poopak_app/helpers/EnsureVisible.dart';
-import 'package:poopak_app/helpers/ShowSpinnerProvider.dart';
+import 'file:///I:/pflutter/poopak_app/lib/providers/ShowSpinnerProvider.dart';
 import 'package:poopak_app/models/Design/AuthPopUpDesign.dart';
 import 'package:poopak_app/services/AuthProvider.dart';
 import 'package:poopak_app/services/FakeAuth.dart';
 import 'package:provider/provider.dart';
+import 'package:poopak_app/providers/signInOrSignUpProvider.dart';
+
 
 class MobileEnter extends StatefulWidget {
   MobileEnter(this.pageController, this.editingController, this.scaffoldKey);
@@ -34,12 +36,13 @@ class _MobileEnterState extends State<MobileEnter> {
     _formKey.currentState.save();
     Map<String, dynamic> successCache;
     var userService=Provider.of<UserServices>(context,listen: false);
-    successCache = await userService.sendPin(cacheUser['mobile']);
-
+//    successCache = await userService.sendPin(cacheUser['mobile']);
+successCache=await fakeAuth.fakeMobile(cacheUser['mobile']);
     if (successCache['success'] == true) {
       FocusScope.of(context).unfocus();
       var loginType=Provider.of<SigninSignUpNotifier>(context,listen: false);
       loginType.setCachePin( successCache['pin']);
+      print(successCache['pin']);
 
       loginType.changeLoginType(successCache['isLogin']?LoginType.SignIn:LoginType.SignUp);
       loginType.cacheNumber=successCache['mobile'];

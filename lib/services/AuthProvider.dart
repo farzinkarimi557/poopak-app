@@ -14,7 +14,6 @@ class UserServices extends ChangeNotifier {
       email: 'farzinkarimi78@gmail.com',
       gender: Gender.man,
       mobile: '09360142792');
-  String token;
   bool _isAuthenticated = false;
 
   bool get isAuthenticated => _isAuthenticated;
@@ -105,6 +104,7 @@ class UserServices extends ChangeNotifier {
 
   void logout() async {
     _isAuthenticated = false;
+    user=null;
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.remove('token');
     prefs.remove('mobile');
@@ -119,10 +119,6 @@ class UserServices extends ChangeNotifier {
 
 //todo List<Orders> order =[];
 //selected product
-//sign in
 //sign up
-//save token
-//auto login
-//logout
 
 

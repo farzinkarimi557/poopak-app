@@ -1,36 +1,18 @@
-import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:poopak_app/helpers/AuthOfssetProvider.dart';
-import 'package:poopak_app/helpers/ShowSpinnerProvider.dart';
+import 'file:///I:/pflutter/poopak_app/lib/providers/AuthOfssetProvider.dart';
+import 'file:///I:/pflutter/poopak_app/lib/providers/ShowSpinnerProvider.dart';
 import 'package:poopak_app/pages/auth/CompleteForm.dart';
 import 'file:///I:/pflutter/poopak_app/lib/pages/auth/AuthPopUp.dart';
 import 'package:poopak_app/pages/auth/MobileEnter.dart';
 import 'package:poopak_app/pages/auth/SignInOrSignUp.dart';
+import 'package:poopak_app/providers/signInOrSignUpProvider.dart';
 import 'package:poopak_app/services/AuthProvider.dart';
 import 'package:provider/provider.dart';
 
 enum LoginType { SignIn, SignUp }
 
-class SigninSignUpNotifier extends ChangeNotifier {
-  LoginType _loginType = LoginType.SignIn;
-  int _cachePin ;
-  bool hasError = false;
-  String cacheNumber;
 
-  LoginType get loginType => _loginType;
-
-  int get cachePin => _cachePin;
-
-  void setCachePin(int pin){
-    _cachePin=pin;
-  }
-
-  void changeLoginType(LoginType loginType) {
-    _loginType = loginType;
-    notifyListeners();
-  }
-}
 
 class AuthPopUpDesign extends StatelessWidget {
   AuthPopUpDesign(

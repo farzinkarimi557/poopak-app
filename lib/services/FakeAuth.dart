@@ -6,11 +6,18 @@ class FakeAuth {
 
   String token;
 
-  Future<Map<String, dynamic>> signin(String mobile) async {
+  Future<Map<String, dynamic>> fakeMobile(String mobile) async {
     final Map<String, String> cacheUser = {'mobile': mobile};
 
     await Future.delayed(Duration(seconds: 2)).then((value) {});
     user.name=cacheUser['mobile'];
-    return {'success': true, 'massage': 'خطا در اتصال','isLogin':false};
+    return {'success': true, 'massage': 'خطا در اتصال','isLogin':true,'mobile':mobile,'pin':1234};
+  }
+  Future <bool> fakeSignin (stringMobile)async {
+    await Future.delayed(Duration(seconds: 2)).then((value) {});
+    user.name=stringMobile;
+    return true;
+
+
   }
 }

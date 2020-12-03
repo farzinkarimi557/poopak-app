@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:poopak_app/classes/drawerClass.dart';
-import 'package:poopak_app/helpers/CurrentTabProvider.dart';
-import 'package:poopak_app/helpers/FirstPageOffsetProvider.dart';
+import 'file:///I:/pflutter/poopak_app/lib/providers/CurrentTabProvider.dart';
+import 'file:///I:/pflutter/poopak_app/lib/providers/FirstPageOffsetProvider.dart';
 import 'package:poopak_app/helpers/ScreenSize.dart';
-import 'package:poopak_app/helpers/drawerOffsetProvider.dart';
+import 'package:poopak_app/providers/drawerOffsetProvider.dart';
 import 'package:poopak_app/models/ButtonNavigationBar.dart';
 import 'package:poopak_app/models/Scaffolds.dart';
 import 'package:poopak_app/models/ScrollControllers.dart';
@@ -56,7 +56,7 @@ class _FirstPageState extends State<FirstPage> {
     var drawerIndex = Provider.of<DrawerOffsetNotifier>(context, listen: false);
     print('first page build called');
     return  CustomDrawer(
-        innerDrawerKey: Scrolls.innerDrawerKey,
+      innerDrawerKey: Scrolls.innerDrawerKey,
         scaffold: Scaffold(
             key: ScaffoldKeys.homePageScaffoldKey,
             extendBody: true,
