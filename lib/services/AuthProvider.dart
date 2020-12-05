@@ -67,7 +67,9 @@ class UserServices extends ChangeNotifier {
       response = await http
           .get(
         'url',
+
       )
+
           .timeout(Duration(seconds: 5));
     } catch (e) {
       return false;

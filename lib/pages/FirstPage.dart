@@ -23,13 +23,13 @@ class FirstPage extends StatefulWidget {
 class _FirstPageState extends State<FirstPage> {
   Widget drawerScreen;
   final List<Widget> tabs = [
-    SettingPage(),
-    OrderPage(),
     MultiProvider(providers: [
       ChangeNotifierProvider(
         create: (context) => PageOffsetAndDrawerNotifier(),
       )
-    ], child: HomePage())
+    ], child: HomePage()),
+    OrderPage(),
+    SettingPage(),
   ];
 
   @override
@@ -55,23 +55,23 @@ class _FirstPageState extends State<FirstPage> {
   Widget build(BuildContext context) {
     var drawerIndex = Provider.of<DrawerOffsetNotifier>(context, listen: false);
     print('first page build called');
-    return  CustomDrawer(
-      innerDrawerKey: Scrolls.innerDrawerKey,
+    return CustomDrawer(
+        innerDrawerKey: Scrolls.innerDrawerKey,
         scaffold: Scaffold(
             key: ScaffoldKeys.homePageScaffoldKey,
             extendBody: true,
             bottomNavigationBar: Consumer<DrawerOffsetNotifier>(
-                builder: (context, value, child) =>
-                    drawerIndex.page == DrawerIndex.HOME
-                        ? child
-                        : Container(),child: MyNavigationBar(),),
+              builder: (context, value, child) =>
+                  drawerIndex.page == DrawerIndex.HOME ? child : Container(),
+              child: MyNavigationBar(),
+            ),
             body: Consumer<DrawerOffsetNotifier>(
               builder: (context, value, child) {
                 return drawerIndex.page == DrawerIndex.HOME
-                      ? Consumer<CurrentTab>(
-                          builder: (context, value, child) =>
-                              tabs[value.currentTab])
-                      : drawerScreen;
+                    ? Consumer<CurrentTab>(
+                        builder: (context, value, child) =>
+                            tabs[value.currentTab])
+                    : drawerScreen;
               },
             )),
         changeDrawerCallBack: changeIndex);

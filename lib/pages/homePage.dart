@@ -86,58 +86,52 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin{
                           padding: EdgeInsets.all(15),
                           height: height * 0.35,
                           child: Container(
-                            child: Directionality(
-                              textDirection: TextDirection.rtl,
-                              child: Swiper(
-                                pagination: new SwiperPagination(),
-                                autoplay: true,
-                                autoplayDelay: 5000,
-                                control: null,
-                                itemCount: 3,
-                                itemBuilder: (context, index) {
-                                  return Image.asset(
-                                    'assets/images/FirstPageCleanMan.png',
-                                    fit: BoxFit.cover,
-                                  );
-                                },
-                              ),
+                            child: Swiper(
+                              pagination: new SwiperPagination(),
+                              autoplay: true,
+                              autoplayDelay: 5000,
+                              control: null,
+                              itemCount: 3,
+                              itemBuilder: (context, index) {
+                                return Image.asset(
+                                  'assets/images/FirstPageCleanMan.png',
+                                  fit: BoxFit.cover,
+                                );
+                              },
                             ),
                           ),
                         )),
 
                         SliverToBoxAdapter(
-                          child: Directionality(
-                            textDirection: TextDirection.rtl,
-                            child: Container(
-                              padding: EdgeInsets.symmetric(vertical: 30),
-                              height: height * 0.5,
-                              width: MediaQuery.of(context).size.width,
-                              child:
+                          child: Container(
+                            padding: EdgeInsets.symmetric(vertical: 30),
+                            height: height * 0.5,
+                            width: MediaQuery.of(context).size.width,
+                            child:
 
 
-                                  ListView(
-                                    scrollDirection: Axis.horizontal,
-                                    children: List<Widget>.generate(listshow.length, (index) {
-                                      final int count = listshow.length;
-                                      final Animation<double> animation =
-                                      Tween<double>(begin: 0.0, end: 1.0).animate(
-                                        CurvedAnimation(
-                                          parent: animationController,
-                                          curve: Interval((1 / count) * index, 1.0,
-                                              curve: Curves.fastOutSlowIn),
-                                        ),
-                                      );
-                                      animationController.forward();
-                                      return Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                                        child: ListShow(
-                                            listshow[index], animationController, animation),
-                                      );
-                                    }),
-                                  ),
+                                ListView(
+                                  scrollDirection: Axis.horizontal,
+                                  children: List<Widget>.generate(listshow.length, (index) {
+                                    final int count = listshow.length;
+                                    final Animation<double> animation =
+                                    Tween<double>(begin: 0.0, end: 1.0).animate(
+                                      CurvedAnimation(
+                                        parent: animationController,
+                                        curve: Interval((1 / count) * index, 1.0,
+                                            curve: Curves.fastOutSlowIn),
+                                      ),
+                                    );
+                                    animationController.forward();
+                                    return Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                                      child: ListShow(
+                                          listshow[index], animationController, animation),
+                                    );
+                                  }),
+                                ),
 
 
-                            ),
                           ),
                         )
                       ],

@@ -89,16 +89,13 @@ class AuthPopUpDesign extends StatelessWidget {
           ),
         ),
         IgnorePointer(
-          child: Directionality(
-            textDirection: TextDirection.rtl,
-            child: PageView(
-              controller: pageController,
-              children: [
-                complete(),
-                Page1(),
-                Page2(),
-              ],
-            ),
+          child: PageView(
+            controller: pageController,
+            children: [
+              complete(),
+              Page1(),
+              Page2(),
+            ],
           ),
         ),
       ],

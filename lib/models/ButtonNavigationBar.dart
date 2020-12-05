@@ -22,15 +22,16 @@ class MyNavigationBar extends StatelessWidget {
           strokeColor:  Theme.of(context).accentColor,
           selectedColor: Theme.of(context).accentColor,
           items:  [
-            CustomNavigationBarItem(icon: EvaIcons.settings2,showBadge: false),
-            CustomNavigationBarItem(icon: EvaIcons.personOutline,showBadge: false),
             CustomNavigationBarItem(icon: EvaIcons.home,showBadge: false),
+            CustomNavigationBarItem(icon: EvaIcons.personOutline,showBadge: false),
+
+            CustomNavigationBarItem(icon: EvaIcons.settings2,showBadge: false),
           ],
           onTap: (index) {
             if (currentTab.currentTab == index) {
               // _scrollController2.animateTo(0,
               //     duration: Duration(milliseconds: 300), curve: Curves.easeOut);
-              if (currentTab.currentTab == 2)
+              if (currentTab.currentTab == 0)
                 Scrolls.scrollControllerHomePage.animateTo(0,
                     duration: Duration(milliseconds: 300), curve: Curves.easeOut);
             } else {

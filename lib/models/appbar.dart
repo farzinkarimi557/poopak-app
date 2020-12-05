@@ -49,7 +49,7 @@ class CustomAppbar extends SliverPersistentHeaderDelegate {
                 ),
                 onPressed: () {
                   innerDrawerKey.currentState
-                      .toggle(direction: InnerDrawerDirection.end);
+                      .toggle(direction: InnerDrawerDirection.start);
                 },
                 tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
               ),

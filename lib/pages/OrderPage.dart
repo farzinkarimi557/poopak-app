@@ -4,12 +4,9 @@ import 'package:flutter/material.dart';
 class OrderPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: DefaultTabController(
+    return DefaultTabController(
 
-          length: 2, child: OrderPageDesign()),
-    );
+        length: 2, child: OrderPageDesign());
   }
 }
 

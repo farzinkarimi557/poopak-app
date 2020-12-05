@@ -84,227 +84,224 @@ class _CompleteFormState extends State<CompleteForm> {
       color: Colors.white,
       child: Form(
         child: SingleChildScrollView(
-          child: Directionality(
-            textDirection: TextDirection.rtl,
-            child: Container(
-              height: MediaQuery.of(context).size.width * 0.9,
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 8.0, vertical: 16),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    height: 48,
-                    child: ListTile(
-                      leading: Icon(Icons.person),
-                      title: TextFormField(
-                        textInputAction: TextInputAction.next,
-                        textAlignVertical: TextAlignVertical.top,
-                        onFieldSubmitted: (term) {
-                          _fieldFocusChange(
-                              context, focusNodeName, focusNodeEmail);
-                        },
-                        decoration:
-                            InputDecoration(border: OutlineInputBorder(),labelText: 'نام و نام خانوادگی'),
-                        focusNode: focusNodeName,
-                        validator: (value) {
-                          if(value.length<5)
-                            return 'اسم وارد شده صحیح نیست';
-                        },
-                        controller: nameController,
-                      ),
+          child: Container(
+            height: MediaQuery.of(context).size.width * 0.9,
+            padding:
+                const EdgeInsets.symmetric(horizontal: 8.0, vertical: 16),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  height: 48,
+                  child: ListTile(
+                    leading: Icon(Icons.person),
+                    title: TextFormField(
+                      textInputAction: TextInputAction.next,
+                      textAlignVertical: TextAlignVertical.top,
+                      onFieldSubmitted: (term) {
+                        _fieldFocusChange(
+                            context, focusNodeName, focusNodeEmail);
+                      },
+                      decoration:
+                          InputDecoration(border: OutlineInputBorder(),labelText: 'نام و نام خانوادگی'),
+                      focusNode: focusNodeName,
+                      validator: (value) {
+                        if(value.length<5)
+                          return 'اسم وارد شده صحیح نیست';
+                      },
+                      controller: nameController,
                     ),
                   ),
-                  SizedBox(
-                    height: 12,
+                ),
+                SizedBox(
+                  height: 12,
+                ),
+                Container(
+                  height: 48,
+                  child: ListTile(
+                    leading: Container(
+                        child: Icon(
+                      Icons.email,
+                    )),
+                    title: TextFormField(
+                      textAlign: TextAlign.left,
+                      textAlignVertical: TextAlignVertical.top,
+                      focusNode: focusNodeEmail,
+                      controller: emailController,
+                      keyboardType: TextInputType.emailAddress,
+
+                      validator: (String value) {
+                        if (value.isEmpty ||
+                            !RegExp(r"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?")
+                                .hasMatch(value)) {
+                          return 'ایمیل نامعتبر';
+                        }
+                      },
+                      decoration:
+                          InputDecoration(border: OutlineInputBorder(),labelText: 'ایمیل'),
+                    ),
                   ),
-                  Container(
-                    height: 48,
-                    child: ListTile(
-                      leading: Container(
-                          child: Icon(
-                        Icons.email,
+                ),
+                SizedBox(
+                  height: 12,
+                ),
+                Container(
+                  height: 48,
+                  child: ListTile(
+                      leading: Icon(EvaIcons.calendar),
+                      title: GestureDetector(
+                        onTap: () {
+                          showDialog(
+                              context: context,
+                              child: Container(
+                                child:
+                                    PersianDateTimePicker(
+                                      initial: '1399/03/20',
+                                      type: 'date',
+                                      onSelect: (date) {
+                                        valuable.changeDate(date);
+                                      },
+                                    )),
+                              );
+                        },
+                        child: Container(
+                            height: double.maxFinite,
+                            alignment: Alignment.centerRight,
+                            decoration: BoxDecoration(
+                                border: Border.all(color: Colors.grey),
+                                borderRadius: BorderRadius.circular(5)),
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 16),
+                              child: Consumer<ValuableNotifier>(
+                                  builder: (context, value, child) =>
+                                      Text(valuable._date.toString(),style: TextStyle(color: value._date=='تاریخ تولد'?Colors.grey[700]:Colors.black),)),
+                            )),
                       )),
-                      title: TextFormField(
-                        textAlign: TextAlign.left,
-                        textAlignVertical: TextAlignVertical.top,
-                        focusNode: focusNodeEmail,
-                        controller: emailController,
-                        keyboardType: TextInputType.emailAddress,
-
-                        validator: (String value) {
-                          if (value.isEmpty ||
-                              !RegExp(r"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?")
-                                  .hasMatch(value)) {
-                            return 'ایمیل نامعتبر';
-                          }
-                        },
-                        decoration:
-                            InputDecoration(border: OutlineInputBorder(),labelText: 'ایمیل'),
-                      ),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 12,
-                  ),
-                  Container(
-                    height: 48,
-                    child: ListTile(
-                        leading: Icon(EvaIcons.calendar),
-                        title: GestureDetector(
-                          onTap: () {
-                            showDialog(
-                                context: context,
-                                child: Container(
-                                  child:
-                                      PersianDateTimePicker(
-                                        initial: '1399/03/20',
-                                        type: 'date',
-                                        onSelect: (date) {
-                                          valuable.changeDate(date);
-                                        },
-                                      )),
-                                );
-                          },
-                          child: Container(
-                              height: double.maxFinite,
-                              alignment: Alignment.centerRight,
-                              decoration: BoxDecoration(
-                                  border: Border.all(color: Colors.grey),
-                                  borderRadius: BorderRadius.circular(5)),
-                              child: Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 16),
-                                child: Consumer<ValuableNotifier>(
-                                    builder: (context, value, child) =>
-                                        Text(valuable._date.toString(),style: TextStyle(color: value._date=='تاریخ تولد'?Colors.grey[700]:Colors.black),)),
-                              )),
-                        )),
-                  ),
-                  SizedBox(
-                    height: 16,
-                  ),
-                  Container(
-                    width: double.maxFinite,
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Consumer<ValuableNotifier>(
-                              builder: (context, value, child) =>
-                                  AnimatedContainer(
-                                decoration: BoxDecoration(
-                                    border: value._selectedGender == Gender.man
-                                        ? selectedGenderBorder
-                                        : unselectedGenderBorder,
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(10),
-                                    boxShadow: []),
-                                duration: Duration(milliseconds: 200),
-                                child: TextButton(
-                                  child: Text(
-                                    'مرد',
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        color:
-                                            value._selectedGender == Gender.man
-                                                ? Theme.of(context).accentColor
-                                                : Colors.grey,
-                                        fontSize: 16),
-                                  ),
-                                  onPressed: () {
-                                    if (valuable._selectedGender == Gender.man)
-                                      return null;
-                                    else {
-                                      valuable.changeGender(Gender.man);
-                                    }
-                                  },
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Consumer<ValuableNotifier>(
-                              builder: (context, value, child) =>
-                                  AnimatedContainer(
-                                decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    border:
-                                        value._selectedGender == Gender.woman
-                                            ? selectedGenderBorder
-                                            : unselectedGenderBorder,
-                                    borderRadius: BorderRadius.circular(10),
-                                    boxShadow: []),
-                                duration: Duration(milliseconds: 200),
-                                child: TextButton(
-                                  child: Text('زن',
-                                      style: TextStyle(
-                                          color: value._selectedGender ==
-                                                  Gender.woman
-                                              ? Theme.of(context).accentColor
-                                              : Colors.grey,
-                                          fontSize: 16)),
-                                  onPressed: () {
-                                    if (valuable._selectedGender ==
-                                        Gender.woman)
-                                      return null;
-                                    else {
-                                      valuable.changeGender(Gender.woman);
-                                    }
-                                  },
-                                ),
-                              ),
-                            ),
-                          ),
-                        )
-                      ],
-                    ),
-                  ),
-
-                  Row(
+                ),
+                SizedBox(
+                  height: 16,
+                ),
+                Container(
+                  width: double.maxFinite,
+                  child: Row(
                     children: [
                       Expanded(
-                        flex: 2,
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
-                          child: Container(
+                          child: Consumer<ValuableNotifier>(
+                            builder: (context, value, child) =>
+                                AnimatedContainer(
                               decoration: BoxDecoration(
-                                  color: Theme.of(context).accentColor,
-                                  borderRadius: BorderRadius.circular(10)),
+                                  border: value._selectedGender == Gender.man
+                                      ? selectedGenderBorder
+                                      : unselectedGenderBorder,
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(10),
+                                  boxShadow: []),
+                              duration: Duration(milliseconds: 200),
                               child: TextButton(
-                                onPressed: () {},
                                 child: Text(
-                                  'ثبت نام',
-                                  style: TextStyle(color: Colors.white),
+                                  'مرد',
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color:
+                                          value._selectedGender == Gender.man
+                                              ? Theme.of(context).accentColor
+                                              : Colors.grey,
+                                      fontSize: 16),
                                 ),
-                              )),
+                                onPressed: () {
+                                  if (valuable._selectedGender == Gender.man)
+                                    return null;
+                                  else {
+                                    valuable.changeGender(Gender.man);
+                                  }
+                                },
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                       Expanded(
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
-                          child: Container(
+                          child: Consumer<ValuableNotifier>(
+                            builder: (context, value, child) =>
+                                AnimatedContainer(
                               decoration: BoxDecoration(
                                   color: Colors.white,
-                                  border: Border.all(color: Colors.black),
-                                  borderRadius: BorderRadius.circular(10)),
+                                  border:
+                                      value._selectedGender == Gender.woman
+                                          ? selectedGenderBorder
+                                          : unselectedGenderBorder,
+                                  borderRadius: BorderRadius.circular(10),
+                                  boxShadow: []),
+                              duration: Duration(milliseconds: 200),
                               child: TextButton(
-                                onPressed: () {},
-                                child: Text(
-                                  'انصراف',
-                                  style: TextStyle(color: Colors.black),
-                                ),
-                              )),
+                                child: Text('زن',
+                                    style: TextStyle(
+                                        color: value._selectedGender ==
+                                                Gender.woman
+                                            ? Theme.of(context).accentColor
+                                            : Colors.grey,
+                                        fontSize: 16)),
+                                onPressed: () {
+                                  if (valuable._selectedGender ==
+                                      Gender.woman)
+                                    return null;
+                                  else {
+                                    valuable.changeGender(Gender.woman);
+                                  }
+                                },
+                              ),
+                            ),
+                          ),
                         ),
                       )
                     ],
-                  ) // birthday
-                ],
-              ),
+                  ),
+                ),
+
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Container(
+                            decoration: BoxDecoration(
+                                color: Theme.of(context).accentColor,
+                                borderRadius: BorderRadius.circular(10)),
+                            child: TextButton(
+                              onPressed: () {},
+                              child: Text(
+                                'ثبت نام',
+                                style: TextStyle(color: Colors.white),
+                              ),
+                            )),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Container(
+                            decoration: BoxDecoration(
+                                color: Colors.white,
+                                border: Border.all(color: Colors.black),
+                                borderRadius: BorderRadius.circular(10)),
+                            child: TextButton(
+                              onPressed: () {},
+                              child: Text(
+                                'انصراف',
+                                style: TextStyle(color: Colors.black),
+                              ),
+                            )),
+                      ),
+                    )
+                  ],
+                ) // birthday
+              ],
             ),
           ),
         ),

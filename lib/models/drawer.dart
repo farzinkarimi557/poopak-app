@@ -42,7 +42,7 @@ class CustomDrawer extends StatelessWidget {
         BoxShadow(color: Colors.grey[400], offset: Offset(1, 5), blurRadius: 10)
       ],
       scale: IDOffset.horizontal(0.95),
-      rightChild:  ChangeNotifierProvider(
+      leftChild:  ChangeNotifierProvider(
           create: (context) => UserServices(),
           child: DrawerDesign(changeDrawerCallBack)),
       onTapClose: true,
@@ -126,25 +126,19 @@ class DrawerDesign extends StatelessWidget {
                       },
                     )),
 
-                Directionality(
-                  textDirection: TextDirection.rtl,
-                  child: ListTile(
-                    leading: Icon(
-                      EvaIcons.logOutOutline,
-                      color: Colors.red[700],
-                    ),
-                    title: Text('خروج از حساب کاربری'),
+                ListTile(
+                  leading: Icon(
+                    EvaIcons.logOutOutline,
+                    color: Colors.red[700],
                   ),
+                  title: Text('خروج از حساب کاربری'),
                 ),
-                Directionality(
-                  textDirection: TextDirection.rtl,
-                  child: ListTile(
-                    leading: Icon(
-                      EvaIcons.powerOutline,
-                      color: Colors.red[700],
-                    ),
-                    title: Text('خروج از برنامه'),
+                ListTile(
+                  leading: Icon(
+                    EvaIcons.powerOutline,
+                    color: Colors.red[700],
                   ),
+                  title: Text('خروج از برنامه'),
                 ),
 
               ],
@@ -161,43 +155,40 @@ Widget drawerItem(DrawerList listData, BuildContext context,
       .of(context)
       .size
       .width;
-  return Directionality(
-    textDirection: TextDirection.rtl,
-    child: Container(
-      height: 65,
-      width: 180,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          splashColor: Colors.grey.withOpacity(0.1),
-          highlightColor: Colors.transparent,
-          onTap: () {
-            callback(listData.index);
-            Scrolls.innerDrawerKey.currentState
-                .toggle(direction: InnerDrawerDirection.end);
-          },
-          child: Stack(
-            children: <Widget>[
-              Container(
-                  padding: const EdgeInsets.only(top: 8.0, bottom: 8.0),
-                  child:buildIconWidgets(context, listData)
-              ),
+  return Container(
+    height: 65,
+    width: 180,
+    child: Material(
+      color: Colors.transparent,
+      child: InkWell(
+        splashColor: Colors.grey.withOpacity(0.1),
+        highlightColor: Colors.transparent,
+        onTap: () {
+          callback(listData.index);
+          Scrolls.innerDrawerKey.currentState
+              .toggle(direction: InnerDrawerDirection.start);
+        },
+        child: Stack(
+          children: <Widget>[
+            Container(
+                padding: const EdgeInsets.only(top: 8.0, bottom: 8.0),
+                child:buildIconWidgets(context, listData)
+            ),
 
-              Consumer<DrawerOffsetNotifier>(
-                  builder: (BuildContext context, notifier, Widget child) {
-                    return drawerOffset.page == listData.index ? Transform(
-                      transform: Matrix4.translationValues(
-                          (width * 0.5) -
-                              (notifier.offset * width / 2),
-                          0.0,
-                          0.0),
-                      child: child,
-                    ) : const SizedBox();
-                  },
-                  child: blueBoxAroundSelceted(context))
+            Consumer<DrawerOffsetNotifier>(
+                builder: (BuildContext context, notifier, Widget child) {
+                  return drawerOffset.page == listData.index ? Transform(
+                    transform: Matrix4.translationValues(
+                        (width * 0.55) -
+                            (notifier.offset * width / 2),
+                        0.0,
+                        0.0),
+                    child: child,
+                  ) : const SizedBox();
+                },
+                child: blueBoxAroundSelceted(context))
 
-            ],
-          ),
+          ],
         ),
       ),
     ),

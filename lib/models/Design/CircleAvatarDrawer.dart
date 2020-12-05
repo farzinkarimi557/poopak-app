@@ -12,17 +12,15 @@ class AuthedDrawer extends StatelessWidget {
     return Container(
       width: double.maxFinite,
       height: 80,
-      child: Directionality(
-          textDirection: TextDirection.rtl,
-          child: ListTile(
-            onTap: (){},
-            subtitle: Text(user.user.mobile),
-            title: Text(user.user.name),
-            leading: CircleAvatar(
-              radius: 20,
-              backgroundColor: Colors.purple,
-            ),
-          )),
+      child: ListTile(
+        onTap: (){},
+        subtitle: Text(user.user.mobile),
+        title: Text(user.user.name),
+        leading: CircleAvatar(
+          radius: 20,
+          backgroundColor: Colors.purple,
+        ),
+      ),
     );
   }
 }
@@ -33,20 +31,18 @@ class AuthDrawer extends StatelessWidget {
     return Container(
       width: double.maxFinite,
       height: 80,
-      child: Directionality(
-          textDirection: TextDirection.rtl,
-          child: ListTile(
-            onTap: ()async{
-                      await customAlartDialog(context,ScaffoldKeys.homePageScaffoldKey);
+      child: ListTile(
+        onTap: ()async{
+                  await customAlartDialog(context,ScaffoldKeys.homePageScaffoldKey);
 
-            },
-            subtitle: Text('لطفا وارد شوید'),
-            title: Text('خوش امدید!'),
-            leading: CircleAvatar(
-              radius: 20,
-              backgroundColor: Colors.purple,
-            ),
-          )),
+        },
+        subtitle: Text('لطفا وارد شوید'),
+        title: Text('خوش امدید!'),
+        leading: CircleAvatar(
+          radius: 20,
+          backgroundColor: Colors.purple,
+        ),
+      ),
     );
   }
 }
