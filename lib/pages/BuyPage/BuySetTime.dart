@@ -9,6 +9,8 @@ import 'package:poopak_app/helpers/const.dart';
 import 'package:poopak_app/models/Products.dart';
 import 'package:poopak_app/pages/BuyPage/DatePickerWidget.dart';
 import 'package:poopak_app/pages/BuyPage/widget1.dart';
+import 'package:poopak_app/providers/buyValuebleNotifier.dart';
+import 'package:provider/provider.dart';
 
 
 class BuyPage extends StatefulWidget {
