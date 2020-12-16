@@ -24,7 +24,6 @@ dependencies:
   persian_number_utility: ^0.2.5
   mask_text_input_formatter: ^1.1.0
   flutter_spinkit: ^4.1.2+1
-  http: ^0.12.2
   shared_preferences: ^0.5.12+4
   pin_code_fields: ^6.0.1
   lite_rolling_switch: ^0.1.1
@@ -33,8 +32,8 @@ dependencies:
   shamsi_date: ^0.8.1
   flutter_typeahead: ^1.8.8
   flutter_swiper: ^1.1.6
-
-
+  http: any
+  page_transition: ^1.1.7+3
 
 dev_dependencies:
   flutter_test:

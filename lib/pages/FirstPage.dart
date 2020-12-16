@@ -3,6 +3,7 @@ import 'package:poopak_app/classes/drawerClass.dart';
 import 'file:///I:/pflutter/poopak_app/lib/providers/CurrentTabProvider.dart';
 import 'file:///I:/pflutter/poopak_app/lib/providers/FirstPageOffsetProvider.dart';
 import 'package:poopak_app/helpers/ScreenSize.dart';
+import 'package:poopak_app/models/Products.dart';
 import 'package:poopak_app/providers/drawerOffsetProvider.dart';
 import 'package:poopak_app/models/ButtonNavigationBar.dart';
 import 'package:poopak_app/models/Scaffolds.dart';
@@ -13,6 +14,7 @@ import 'package:poopak_app/pages/OrderPage.dart';
 import 'package:poopak_app/pages/Payscreen.dart';
 import 'package:poopak_app/pages/SettingPage.dart';
 import 'package:poopak_app/pages/homePage.dart';
+import 'package:poopak_app/providers/getFirstPageService.dart';
 import 'package:provider/provider.dart';
 
 class FirstPage extends StatefulWidget {
@@ -26,7 +28,7 @@ class _FirstPageState extends State<FirstPage> {
     MultiProvider(providers: [
       ChangeNotifierProvider(
         create: (context) => PageOffsetAndDrawerNotifier(),
-      )
+      ),
     ], child: HomePage()),
     OrderPage(),
     SettingPage(),

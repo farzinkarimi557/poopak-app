@@ -40,7 +40,7 @@ class UserServices extends ChangeNotifier {
         'https://raygansms.com/SendMessageWithCode.ashx?Username=farzinkarimi&Password=1539574862&Mobile=$mobile&Message=$message',
       )
           .timeout(Duration(seconds: 5));
-//      print(response.body);
+      print(response.body);
     } catch (e) {
       return {'success': false, 'massage': 'خطا در اتصال'};
     }

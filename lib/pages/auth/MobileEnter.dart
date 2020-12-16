@@ -36,8 +36,8 @@ class _MobileEnterState extends State<MobileEnter> {
     _formKey.currentState.save();
     Map<String, dynamic> successCache;
     var userService=Provider.of<UserServices>(context,listen: false);
-//    successCache = await userService.sendPin(cacheUser['mobile']);
-successCache=await fakeAuth.fakeMobile(cacheUser['mobile']);
+    successCache = await userService.sendPin(cacheUser['mobile']);
+//successCache=await fakeAuth.fakeMobile(cacheUser['mobile']);
     if (successCache['success'] == true) {
       FocusScope.of(context).unfocus();
       var loginType=Provider.of<SigninSignUpNotifier>(context,listen: false);

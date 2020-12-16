@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 enum auth { signIn, signUp }
 enum Gender { man, woman }
 enum Building { house, office }
+enum TypeTime{day,night,twentyFourHour}
 
 final spinkit = SpinKitFadingCube(
   color: Colors.white,
@@ -125,7 +126,7 @@ Widget genderSelect(
       child: Column(
         children: [
           Icon(
-           icon ,
+            icon ,
             color:
             value == gender ? Colors.white : Colors.grey,
             size: 45,
@@ -148,7 +149,112 @@ Widget genderSelect(
         if (value == gender)
           return null;
         else {
-          valuable.changeGender(gender);
+          valuable.selectedGender=gender;
+        }
+      },
+    ),
+  );
+}
+Widget genderSelectCustomer(
+    {BuildContext context,
+      Gender value,
+      String title,
+      Gender gender,
+      IconData icon,}) {
+  var valuable = Provider.of<BuyValuableNotifier>(context, listen: false);
+
+  return AnimatedContainer(
+    decoration: BoxDecoration(
+        border: value == gender
+            ? selectedGenderBorder
+            : unselectedGenderBorder,
+        color: value == gender
+            ? Colors.deepPurple
+            : Colors.transparent,
+        borderRadius: BorderRadius.circular(15),
+        boxShadow: []),
+    duration: Duration(milliseconds: 200),
+    child: TextButton(
+      child: Column(
+        children: [
+          Icon(
+            icon ,
+            color:
+            value == gender ? Colors.white : Colors.grey,
+            size: 45,
+          ),
+          FittedBox(
+
+            child: Text(
+              title,
+              style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: value == gender
+                      ? Colors.white
+                      : Colors.grey,
+                  fontSize: 18),
+            ),
+          ),
+        ],
+      ),
+      onPressed: () {
+        if (value == gender)
+          return null;
+        else {
+          valuable.selectedGenderCustomer=gender;
+        }
+      },
+    ),
+  );
+}
+
+Widget serviceTypeTime(
+    {BuildContext context,
+      TypeTime value,
+      String title,
+      TypeTime type,
+      IconData icon,}) {
+  var valuable = Provider.of<BuyValuableNotifier>(context, listen: false);
+
+  return AnimatedContainer(
+    decoration: BoxDecoration(
+        border: value == type
+            ? selectedGenderBorder
+            : unselectedGenderBorder,
+        color: value == type
+            ? Colors.deepPurple
+            : Colors.transparent,
+        borderRadius: BorderRadius.circular(15),
+        boxShadow: []),
+    duration: Duration(milliseconds: 200),
+    child: TextButton(
+      child: Column(
+        children: [
+          Icon(
+            icon ,
+            color:
+            value == type ? Colors.white : Colors.grey,
+            size: 45,
+          ),
+          FittedBox(
+
+            child: Text(
+              title,
+              style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: value == type
+                      ? Colors.white
+                      : Colors.grey,
+                  fontSize: 18),
+            ),
+          ),
+        ],
+      ),
+      onPressed: () {
+        if (value == type)
+          return null;
+        else {
+          valuable.selectedTypeTime=type;
         }
       },
     ),
