@@ -6,7 +6,8 @@ import 'package:poopak_app/providers/buyValuebleNotifier.dart';
 import 'package:provider/provider.dart';
 
 
-List<Widget> BuildingWidget(){
+List<Widget> BuildingWidget(BuildContext context){
+  var valuable=Provider.of<BuyValuableNotifier>(context,listen: false);
   return [Text(
     'نوع محل کدامیک می باشد؟',
     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
@@ -25,12 +26,13 @@ List<Widget> BuildingWidget(){
                 changeNotifier.selectedBuilding,
                 builder: (context, value, child) =>
                     buildingSelect(
-                      context: context,
                       value: value,
                       title: 'مسکونی',
                       building: Building.house,
                       outlineIcon: EvaIcons.homeOutline,
                       icon: EvaIcons.home,
+                      set: ()=>valuable.changeBuilding(Building.house)
+
                     )),
           ),
         ),
@@ -42,12 +44,13 @@ List<Widget> BuildingWidget(){
                 changeNotifier.selectedBuilding,
                 builder: (context, value, child) =>
                     buildingSelect(
-                      context: context,
                       value: value,
                       title: 'اداری',
                       building: Building.office,
                       outlineIcon: FontAwesomeIcons.building,
                       icon: FontAwesomeIcons.solidBuilding,
+                        set: ()=>valuable.changeBuilding(Building.office)
+
                     )),
           ),
         )

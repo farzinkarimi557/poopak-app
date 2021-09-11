@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:persian_number_utility/persian_number_utility.dart';
 import 'package:poopak_app/helpers/EnsureVisible.dart';
+import 'package:poopak_app/main.dart';
 import 'file:///I:/pflutter/poopak_app/lib/providers/ShowSpinnerProvider.dart';
 import 'package:poopak_app/models/Design/AuthPopUpDesign.dart';
 import 'package:poopak_app/services/AuthProvider.dart';
-import 'package:poopak_app/services/FakeAuth.dart';
 import 'package:provider/provider.dart';
 import 'package:poopak_app/providers/signInOrSignUpProvider.dart';
 
@@ -24,7 +24,6 @@ class MobileEnter extends StatefulWidget {
 }
 
 class _MobileEnterState extends State<MobileEnter> {
-  FakeAuth fakeAuth = FakeAuth();
   Map<String, String> cacheUser = {'mobile': ''};
   final _mobileFocusNode = FocusNode();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
@@ -43,7 +42,6 @@ class _MobileEnterState extends State<MobileEnter> {
       var loginType=Provider.of<SigninSignUpNotifier>(context,listen: false);
       loginType.setCachePin( successCache['pin']);
       print(successCache['pin']);
-
       loginType.changeLoginType(successCache['isLogin']?LoginType.SignIn:LoginType.SignUp);
       loginType.cacheNumber=successCache['mobile'];
       widget.pageController.nextPage(
@@ -121,7 +119,6 @@ class _MobileEnterState extends State<MobileEnter> {
 
   @override
   Widget build(BuildContext context) {
-    double width=MediaQuery.of(context).size.width;
     return GestureDetector(
       onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
       child: Container(
@@ -139,7 +136,7 @@ class _MobileEnterState extends State<MobileEnter> {
                       alignment: Alignment.topCenter,
                       child: Image.asset(
                         'assets/images/AuthPageVector.png',
-                        width: width*0.3,
+                        width: ResponsiveApp().mq.size.width*0.3,
                       ),
                     ),
                     Container(
@@ -147,7 +144,7 @@ class _MobileEnterState extends State<MobileEnter> {
                       padding: EdgeInsets.only(top: 20),
                       child: Image.asset(
                         'assets/images/AuthPageHand.png',
-                        width: width*0.28,
+                        width: ResponsiveApp().mq.size.width*0.28,
                       ),
                     ),
                     Positioned(
@@ -182,9 +179,9 @@ class _MobileEnterState extends State<MobileEnter> {
                           top: 8,
                           child: Container(
                             height: 45,
-                            width: MediaQuery.of(context).size.width*0.22,
+                            width: ResponsiveApp().mq.size.width*0.22,
                             child: Consumer<SpinnerShow>(
-                              builder: (context, notifier, child) =>
+                              builder: (_, notifier, __) =>
                                   RaisedButton(
                                 onPressed: () async {
                                   notifier.spinChange();
@@ -217,7 +214,7 @@ class _MobileEnterState extends State<MobileEnter> {
                         Positioned(
                           bottom: 1,
                           child: Consumer<SpinnerShow>(
-                              builder: (context, value, child) =>
+                              builder: (_, value, __) =>
                                   AnimatedSwitcher(
                                       duration: Duration(milliseconds: 500),
                                       child: value.errorMassage != null

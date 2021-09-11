@@ -6,12 +6,14 @@ import 'package:poopak_app/providers/buyValuebleNotifier.dart';
 import 'package:provider/provider.dart';
 
 
-List<Widget> GenderWidget(){return[Padding(
+List<Widget> GenderWidget(BuildContext context){
+  var valuable=Provider.of<BuyValuableNotifier>(context,listen: false);
+  return[Padding(
   padding: const EdgeInsets.symmetric(vertical: 10),
   child: Text(
     'خدمات دهنده شما آقا باشد یا خانم؟',
     style:
-    TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+    TextStyle(fontWeight: FontWeight.bold),
   ),
 ),
   Row(
@@ -23,11 +25,13 @@ List<Widget> GenderWidget(){return[Padding(
               selector: (_, changeNotifier) =>
               changeNotifier.selectedGender,
               builder: (context, value, child) => genderSelect(
-                context: context,
                 value: value,
                 title: 'آقا',
                 gender: Gender.man,
                 icon: FontAwesomeIcons.mars,
+                set: (){
+                  return valuable.selectedGender=Gender.man;
+                }
               )),
         ),
       ),
@@ -38,11 +42,14 @@ List<Widget> GenderWidget(){return[Padding(
               selector: (_, changeNotifier) =>
               changeNotifier.selectedGender,
               builder: (context, value, child) => genderSelect(
-                context: context,
                 value: value,
                 title: 'خانم',
                 gender: Gender.woman,
                 icon: FontAwesomeIcons.venus,
+                  set: (){
+                    return valuable.selectedGender=Gender.woman;
+                  }
+
               )),
         ),
       ),
@@ -53,11 +60,14 @@ List<Widget> GenderWidget(){return[Padding(
               selector: (_, changeNotifier) =>
               changeNotifier.selectedGender,
               builder: (context, value, child) => genderSelect(
-                context: context,
                 value: value,
                 title: 'فرقی نمیکند',
                 gender: null,
                 icon: EvaIcons.moreHorizotnalOutline,
+                  set: (){
+                    return valuable.selectedGender=null;
+                  }
+
               )),
         ),
       ),

@@ -5,12 +5,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:poopak_app/pages/Payscreen.dart';
-import 'package:poopak_app/services/FakeUser.dart';
 import 'package:provider/provider.dart';
 
-Widget searchBarTextField(BuildContext context, double shirinkOffset) {
-  var fakeUser = Provider.of<FakeUser>(context, listen: false);
-
+Widget searchBarTextField(BuildContext context) {
   return TypeAheadField(
     loadingBuilder: (context) {
       return Center(child: CircularProgressIndicator());
@@ -27,32 +24,28 @@ Widget searchBarTextField(BuildContext context, double shirinkOffset) {
       color: Colors.white,
     ),
     textFieldConfiguration: TextFieldConfiguration(
-
-        style: DefaultTextStyle.of(context)
-            .style
-            .copyWith(color: Colors.black, fontSize: 15),
+        style: DefaultTextStyle.of(context).style.copyWith(
+              color: Colors.black,
+              fontSize: 15,
+            ),
         decoration: InputDecoration(
+          contentPadding: EdgeInsets.symmetric(vertical: 20),
 
           hintText: 'جستجو خدمات',
-          hintStyle: TextStyle(color: Colors.grey.withOpacity(1-shirinkOffset/20>0?1-shirinkOffset/20:0)),
+          hintStyle: TextStyle(color: Colors.grey),
           prefixIcon: Icon(
             EvaIcons.search,
-         color: Colors.grey.withOpacity(1-shirinkOffset/20>0?1-shirinkOffset/20:0),
+            color: Colors.grey,
             size: 30,
           ),
-          fillColor: Colors.grey[200],
+          fillColor: Colors.blueGrey[100],
           filled: true,
           border: OutlineInputBorder(
 
-              borderSide: BorderSide(
-             width: 0,
-                style: BorderStyle.none
-              ),
+              borderSide: BorderSide(width: 0, style: BorderStyle.none),
               borderRadius: BorderRadius.all(Radius.circular(10))),
         )),
-    suggestionsCallback: (pattern) async {
-      return await fakeUser.getSuggestions(pattern);
-    },
+    suggestionsCallback: (pattern) async {},
     itemBuilder: (context, suggestion) {
       return ListTile(
         title: Text(suggestion['name']),

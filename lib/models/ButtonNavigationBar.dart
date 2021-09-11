@@ -1,8 +1,8 @@
 import 'package:custom_navigation_bar/custom_navigation_bar.dart';
 import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
-import 'file:///I:/pflutter/poopak_app/lib/providers/CurrentTabProvider.dart';
 import 'package:poopak_app/models/ScrollControllers.dart';
+import 'package:poopak_app/providers/CurrentTabProvider.dart';
 import 'package:provider/provider.dart';
 
 class MyNavigationBar extends StatelessWidget {
@@ -12,7 +12,7 @@ class MyNavigationBar extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Consumer<CurrentTab>(
-        builder:(context, value, child) =>  CustomNavigationBar(
+        builder:(_, __, ___) =>  CustomNavigationBar(
 
           borderRadius: const Radius.circular(15),
           isFloating: true,

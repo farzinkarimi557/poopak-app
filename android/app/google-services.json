@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1085947611564",
+    "project_id": "poopak-app-16d10",
+    "storage_bucket": "poopak-app-16d10.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1085947611564:android:b6cce4d7e062356ed81209",
+        "android_client_info": {
+          "package_name": "com.example.poopak_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1085947611564-6orh653g6acb9n3s57baaeak3rv28nd3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.poopak_app",
+            "certificate_hash": "25613a078b0c8f610c34b65dc32bd792a127c6c3"
+          }
+        },
+        {
+          "client_id": "1085947611564-splgnr5ga5dlhga3l5eb51ij0v0pd9kh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJbLfxVWNKPWXyDGOMD_3mx-TUcsYhg7A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1085947611564-splgnr5ga5dlhga3l5eb51ij0v0pd9kh.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

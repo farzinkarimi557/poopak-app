@@ -2,9 +2,12 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:poopak_app/pages/auth/AuthPopUp.dart';
+import 'package:poopak_app/services/AuthProvider.dart';
+import 'package:provider/provider.dart';
 
 
 Future<void> customAlartDialog(BuildContext context,final GlobalKey<ScaffoldState> scaffoldKey)async{
+  var userService=Provider.of<UserServices>(context,listen: false);
   return await showGeneralDialog(
     context: context,
     barrierDismissible: false,
@@ -21,7 +24,7 @@ Future<void> customAlartDialog(BuildContext context,final GlobalKey<ScaffoldStat
           ),
         ),
     pageBuilder: (context, animation, secondaryAnimation) =>
-        AuthBuild(scaffoldKey),
+        ChangeNotifierProvider.value(child: AuthBuild(scaffoldKey),value: userService,),
   );
 
 

@@ -8,10 +8,9 @@ import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:poopak_app/helpers/pinField.dart';
 import 'package:poopak_app/providers/signInOrSignUpProvider.dart';
 
-
 import 'package:poopak_app/models/Design/AuthPopUpDesign.dart';
+import 'package:poopak_app/services/AuthProvider.dart';
 
-import 'package:poopak_app/services/FakeAuth.dart';
 import 'package:provider/provider.dart';
 
 class SignInOrSignUp extends StatefulWidget {
@@ -30,25 +29,25 @@ class _SignInOrSignUpState extends State<SignInOrSignUp> {
 
   Future<void> _submitForm() async {
     var errorCheck = Provider.of<SigninSignUpNotifier>(context, listen: false);
-
+    var userService = Provider.of<UserServices>(context, listen: false);
     if (!formKey.currentState.validate()) {
-
       return null;
     }
     formKey.currentState.save();
     if (errorCheck.loginType == LoginType.SignIn) {
-//      var response = await userService.requastSignIn(errorCheck.cacheNumber);
-
-      var response=await FakeAuth().fakeSignin(errorCheck.cacheNumber);
-      if (response&& errorCheck.cachePin.toString()==textEditingController.text) {
+      var response = await userService.requestSignIn(errorCheck.cacheNumber);
+      if (response == "success" &&
+          errorCheck.cachePin.toString() == textEditingController.text) {
         Navigator.of(context).pop();
       } else {
         errorCheck.changeError(true);
         return null;
       }
     } else {
-      widget.pageController.nextPage(
-          duration: Duration(milliseconds: 500), curve: Curves.linearToEaseOut);
+      if (errorCheck.cachePin.toString() == textEditingController.text) {
+        widget.pageController.nextPage(
+            duration: Duration(milliseconds: 500), curve: Curves.linearToEaseOut);      }
+
     }
   }
 
@@ -72,7 +71,7 @@ class _SignInOrSignUpState extends State<SignInOrSignUp> {
                   ),
                   onPressed: null),
               Consumer<SigninSignUpNotifier>(
-                builder: (context, notifier, child) => Text(
+                builder: (_, notifier, __) => Text(
                   notifier.loginType == LoginType.SignIn
                       ? 'ورود کاربر'
                       : 'ثبت نام کاربر',
@@ -85,7 +84,7 @@ class _SignInOrSignUpState extends State<SignInOrSignUp> {
                     icon: Icon(EvaIcons.arrowForward),
                     onPressed: () {
                       //todo
-                      widget.pageController.nextPage(
+                      widget.pageController.previousPage(
                           duration: Duration(milliseconds: 500),
                           curve: Curves.linearToEaseOut);
                     }),
@@ -103,10 +102,9 @@ class _SignInOrSignUpState extends State<SignInOrSignUp> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 6),
             child: Consumer<SigninSignUpNotifier>(
-              builder: (context, value, child) => Form(
-                key: formKey,
-                child: pinField(context,textEditingController,currentText)
-              ),
+              builder: (_, __, ___) => Form(
+                  key: formKey,
+                  child: pinField(context, textEditingController, currentText)),
             ),
           ),
           SizedBox(
@@ -134,21 +132,20 @@ class _SignInOrSignUpState extends State<SignInOrSignUp> {
             height: 46,
             child: RaisedButton(
               onPressed: () async {
-
                 await _submitForm();
               },
-              child:  Consumer<SigninSignUpNotifier>(
-                      builder: (context, notifier, child) => Text(
-                        notifier.loginType == LoginType.SignIn
-                            ? 'ورود'
-                            : 'تکمیل اطلاعات',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                        ),
-                      ),
-                    ),
+              child: Consumer<SigninSignUpNotifier>(
+                builder: (_, notifier, __) => Text(
+                  notifier.loginType == LoginType.SignIn
+                      ? 'ورود'
+                      : 'تکمیل اطلاعات',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                  ),
+                ),
+              ),
               color: Theme.of(context).accentColor,
               shape: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),

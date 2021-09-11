@@ -1,78 +1,84 @@
 import 'dart:ui';
 
 import 'package:eva_icons_flutter/eva_icons_flutter.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_inner_drawer/inner_drawer.dart';
 import 'package:poopak_app/helpers/searchTextField.dart';
 
-
 class CustomAppbar extends SliverPersistentHeaderDelegate {
-  CustomAppbar({this.minExtent, @required this.maxExtent, this.innerDrawerKey});
-
-  final double minExtent;
+  final Widget child;
+  final Widget title;
+  final Widget background;
+  final double topSafeArea;
   final double maxExtent;
-  final GlobalKey<InnerDrawerState> innerDrawerKey;
+
+  CustomAppbar({
+    this.title,
+    this.child,
+    this.maxExtent = 350,
+    this.background,
+    this.topSafeArea = 0,
+  });
 
   @override
   Widget build(
       BuildContext context, double shrinkOffset, bool overlapsContent) {
-   double width= MediaQuery.of(context).size.width;
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        Align(
-            alignment: Alignment.topCenter,
-            child: Container(height :80,color:Colors.white)),
-        Align(
-          alignment: Alignment.topLeft,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 22),
-            child: IconButton(
-                icon: Icon(
-                  EvaIcons.phoneOutline,
-                  color: Theme.of(context).accentColor,
-                  size: 36,
-                ),
-                onPressed: () async {}),
-          ),
-        ),
-        Align(
-            alignment: Alignment.topRight,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 16),
-              child: IconButton(
-                icon:Icon(
-                  EvaIcons.menu,
-                  color: Theme.of(context).accentColor,
-                  size: 34,
-                ),
-                onPressed: () {
-                  innerDrawerKey.currentState
-                      .toggle(direction: InnerDrawerDirection.start);
-                },
-                tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
+    final appBarSize = maxExtent - shrinkOffset;
+    final proportion = 2 - (maxExtent / appBarSize);
+    final percent = proportion < 0 || proportion > 1 ? 0.0 : proportion;
+    print(proportion);
+    return Theme(
+      data: ThemeData.dark(),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: maxExtent),
+        child: Stack(
+          children: [
+            Positioned(
+              bottom: 0.0,
+              left: 0.0,
+              right: 0.0,
+              top: 0,
+              child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.deepPurple,
+                      borderRadius: BorderRadius.only(
+                          bottomRight: Radius.circular((percent*20)-20),
+                          bottomLeft: Radius.circular(20))),
+                  child: background),
+            ),
+            Positioned(
+              bottom: 0.0,
+              left: 0.0,
+              right: 0.0,
+              child: Opacity(opacity: percent, child: child),
+            ),
+            Positioned(
+              top: 0.0,
+              left: 0.0,
+              right: 0.0,
+              child: AppBar(
+                title: Opacity(opacity: 1 - percent, child: title),
+                backgroundColor: Colors.transparent,
+                elevation: 0,
               ),
-            )),
-        Positioned(
-          height: 50-shrinkOffset,
-          width: width * 0.93,
-          top: 80,
-          left: width * 0.035,
-          child: Opacity(
-            opacity: 1-shrinkOffset/60>0?1 - shrinkOffset / 60:0,
-            child: searchBarTextField(context,shrinkOffset)
-          ),
-        )
-      ],
+            ),
+          ],
+        ),
+      ),
     );
   }
+
+  @override
+  OverScrollHeaderStretchConfiguration get stretchConfiguration =>
+      OverScrollHeaderStretchConfiguration();
+
+  @override
+  double get minExtent => kToolbarHeight + topSafeArea;
 
   @override
   bool shouldRebuild(SliverPersistentHeaderDelegate oldDelegate) {
     return true;
   }
-
-  @override
-  FloatingHeaderSnapConfiguration get snapConfiguration => null;
 }

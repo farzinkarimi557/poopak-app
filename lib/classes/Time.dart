@@ -1,0 +1,31 @@
+
+
+
+class Clock {
+  int hour;
+  int minute;
+
+  Clock({ this.hour, this.minute});
+
+  Clock addHour(int hour){
+    this.hour=(hour+this.hour)%24;
+    return this;
+  }
+  Clock addMinute(int minute){
+    this.minute=(minute+this.minute)%60;
+    return this;
+
+  }
+  String showClock({int hour=0,int min=0}){
+    hour=(hour+this.hour)%24;
+    min=(min+this.minute)%60;
+
+    return"${hour.toString()}:${min.toString()}";
+
+  }
+  bool hasData(){
+    if(hour!=null)return true;
+    else return false;
+  }
+
+}

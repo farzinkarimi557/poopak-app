@@ -4,6 +4,7 @@ import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inner_drawer/inner_drawer.dart';
 import 'package:poopak_app/classes/drawerClass.dart';
+import 'package:poopak_app/main.dart';
 import 'file:///I:/pflutter/poopak_app/lib/providers/CurrentTabProvider.dart';
 import 'package:poopak_app/providers/drawerOffsetProvider.dart';
 import 'package:poopak_app/models/CustomShowDialog.dart';
@@ -22,13 +23,14 @@ class CustomDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var userService = Provider.of<UserServices>(context, listen: false);
+
     var drawerOffset =
-    Provider.of<DrawerOffsetNotifier>(context, listen: false);
+        Provider.of<DrawerOffsetNotifier>(context, listen: false);
     return InnerDrawer(
       rightAnimationType: InnerDrawerAnimation.quadratic,
       key: innerDrawerKey,
       swipeChild: true,
-
       offset: IDOffset.only(right: 0.2),
       onDragUpdate: (double offset, index) {
         drawerOffset.updateOffset(offset);
@@ -42,9 +44,8 @@ class CustomDrawer extends StatelessWidget {
         BoxShadow(color: Colors.grey[400], offset: Offset(1, 5), blurRadius: 10)
       ],
       scale: IDOffset.horizontal(0.95),
-      leftChild:  ChangeNotifierProvider(
-          create: (context) => UserServices(),
-          child: DrawerDesign(changeDrawerCallBack)),
+      leftChild: ChangeNotifierProvider.value(
+          value: userService, child: DrawerDesign(changeDrawerCallBack)),
       onTapClose: true,
       borderRadius: 35,
       scaffold: scaffold,
@@ -88,29 +89,24 @@ class DrawerDesign extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+          resizeToAvoidBottomInset: false,
         body: Container(
-
             padding: EdgeInsets.only(top: 10),
-            height: MediaQuery
-                .of(context)
-                .size
-                .height - 50,
+            height: ResponsiveApp().mq.size.height - 50,
             child: ListView(
               children: [
                 Consumer<UserServices>(
-                  builder: (context, value, child) =>
-                      AnimatedSwitcher(
-                          duration: Duration(
-                            milliseconds: 500,
+                  builder: (_, value, __) => AnimatedSwitcher(
+                      duration: Duration(
+                        milliseconds: 500,
+                      ),
+                      transitionBuilder: (child, animation) => FadeTransition(
+                            opacity: animation,
+                            child: child,
                           ),
-                          transitionBuilder: (child, animation) =>
-                              FadeTransition(
-                                opacity: animation,
-                                child: child,
-                              ),
-                          child: value.isAuthenticated
-                              ? AuthedDrawer()
-                              : AuthDrawer()),
+                      child: value.isAuthenticated
+                          ? AuthedDrawer()
+                          : AuthDrawer()),
                 ),
                 SizedBox(
                   height: 10,
@@ -125,7 +121,6 @@ class DrawerDesign extends StatelessWidget {
                             drawerList[index], context, changeDrawerCallBack);
                       },
                     )),
-
                 ListTile(
                   leading: Icon(
                     EvaIcons.logOutOutline,
@@ -140,7 +135,6 @@ class DrawerDesign extends StatelessWidget {
                   ),
                   title: Text('خروج از برنامه'),
                 ),
-
               ],
             )),
       ),
@@ -148,13 +142,9 @@ class DrawerDesign extends StatelessWidget {
   }
 }
 
-Widget drawerItem(DrawerList listData, BuildContext context,
-    Function callback) {
+Widget drawerItem(
+    DrawerList listData, BuildContext context, Function callback) {
   var drawerOffset = Provider.of<DrawerOffsetNotifier>(context, listen: false);
-  double width = MediaQuery
-      .of(context)
-      .size
-      .width;
   return Container(
     height: 65,
     width: 180,
@@ -164,7 +154,7 @@ Widget drawerItem(DrawerList listData, BuildContext context,
         splashColor: Colors.grey.withOpacity(0.1),
         highlightColor: Colors.transparent,
         onTap: () {
-          callback(listData.index);
+          callback(listData.index,context);
           Scrolls.innerDrawerKey.currentState
               .toggle(direction: InnerDrawerDirection.start);
         },
@@ -172,22 +162,20 @@ Widget drawerItem(DrawerList listData, BuildContext context,
           children: <Widget>[
             Container(
                 padding: const EdgeInsets.only(top: 8.0, bottom: 8.0),
-                child:buildIconWidgets(context, listData)
-            ),
-
+                child: buildIconWidgets(context, listData)),
             Consumer<DrawerOffsetNotifier>(
-                builder: (BuildContext context, notifier, Widget child) {
-                  return drawerOffset.page == listData.index ? Transform(
-                    transform: Matrix4.translationValues(
-                        (width * 0.55) -
-                            (notifier.offset * width / 2),
-                        0.0,
-                        0.0),
-                    child: child,
-                  ) : const SizedBox();
+                builder: (_, notifier, child) {
+                  return drawerOffset.page == listData.index
+                      ? Transform(
+                          transform: Matrix4.translationValues(
+                              (ResponsiveApp().mq.size.width * 0.55) - (notifier.offset * ResponsiveApp().mq.size.width / 2),
+                              0.0,
+                              0.0),
+                          child: child,
+                        )
+                      : const SizedBox();
                 },
                 child: blueBoxAroundSelceted(context))
-
           ],
         ),
       ),
@@ -199,10 +187,7 @@ Widget blueBoxAroundSelceted(BuildContext context) {
   return Padding(
     padding: EdgeInsets.only(top: 8, bottom: 8),
     child: Container(
-      width: MediaQuery
-          .of(context)
-          .size
-          .width * 0.5,
+      width: ResponsiveApp().mq.size.width* 0.5,
       height: 46,
       decoration: BoxDecoration(
         color: Colors.blue.withOpacity(0.2),
@@ -229,41 +214,34 @@ Widget buildIconWidgets(BuildContext context, DrawerList listData) {
       const Padding(
         padding: EdgeInsets.all(4.0),
       ),
-
+      const SizedBox(height: 8),
+      Consumer<DrawerOffsetNotifier>(
+        builder: (_, __, ___) => listData.isAssetsImage
+            ? Container(
+                width: 24,
+                height: 24,
+                child: Image.asset(listData.imageName,
+                    color: drawerOffset.page == listData.index
+                        ? Colors.blue
+                        : Theme.of(context).accentColor),
+              )
+            : Icon(listData.icon.icon,
+                color: drawerOffset.page == listData.index
+                    ? Colors.blue
+                    : Theme.of(context).accentColor),
+      ),
       const SizedBox(
-          height: 8
+        width: 2,
       ),
       Consumer<DrawerOffsetNotifier>(
-
-        builder:(context, value, child) =>  listData.isAssetsImage
-            ? Container(
-          width: 24,
-          height: 24,
-          child: Image.asset(listData.imageName,
-              color: drawerOffset.page == listData.index
-                  ? Colors.blue
-                  : Theme
-                  .of(context)
-                  .accentColor),
-        )
-            : Icon(listData.icon.icon,
-            color: drawerOffset.page == listData.index
-                ? Colors.blue
-                : Theme
-                .of(context)
-                .accentColor),
-      ),const SizedBox(width: 2,), Consumer<DrawerOffsetNotifier>(
-
-        builder:(context, value, child) =>  Text(
+        builder: (_, __, ___) => Text(
           listData.labelName,
           style: TextStyle(
             fontWeight: FontWeight.w500,
             fontSize: 16,
             color: drawerOffset.page == listData.index
                 ? Colors.blue
-                : Theme
-                .of(context)
-                .accentColor,
+                : Theme.of(context).accentColor,
           ),
           textAlign: TextAlign.left,
         ),
@@ -271,5 +249,3 @@ Widget buildIconWidgets(BuildContext context, DrawerList listData) {
     ],
   );
 }
-
-

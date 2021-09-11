@@ -1,21 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:poopak_app/models/Products.dart';
+import 'package:poopak_app/classes/Products.dart';
+import 'package:poopak_app/main.dart';
 import 'package:poopak_app/pages/BuyPage/BuySetTime.dart';
 import 'package:poopak_app/providers/buyValuebleNotifier.dart';
+import 'package:poopak_app/services/AuthProvider.dart';
 import 'package:provider/provider.dart';
 
 class ProductPeek extends StatelessWidget {
   ProductPeek(this.product);
 
-  final Products product;
+  final ProductItem product;
 
   @override
   Widget build(BuildContext context) {
-    double height = MediaQuery.of(context).size.height;
-    double width = MediaQuery.of(context).size.width;
+    var user = Provider.of<UserServices>(context, listen: false);
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
+        backgroundColor: Theme.of(context).backgroundColor,
+
+        resizeToAvoidBottomInset: false,
         body: Stack(
           children: [
             CustomScrollView(
@@ -32,7 +36,7 @@ class ProductPeek extends StatelessWidget {
                         placeholderCacheHeight: 230,
                         fadeInCurve: Curves.easeOutSine,
                         placeholderCacheWidth:
-                            (MediaQuery.of(context).size.width).toInt(),
+                            (ResponsiveApp().mq.size.width).toInt(),
                         image: product.image,
                         fadeInDuration: Duration(milliseconds: 100),
                       ),
@@ -84,13 +88,13 @@ class ProductPeek extends StatelessWidget {
             ),
             Container(
                 alignment: Alignment.bottomRight,
-                width: width,
+                width: ResponsiveApp().mq.size.width,
                 child: Row(
                   children: [
                     Expanded(
                       flex: 2,
                       child: Padding(
-                        padding: const EdgeInsets.all(8.0),
+                        padding: const EdgeInsets.all(12.0),
                         child: Container(
                             decoration: BoxDecoration(
                                 color: Theme.of(context).accentColor,
@@ -98,10 +102,16 @@ class ProductPeek extends StatelessWidget {
                             child: TextButton(
                               onPressed: () {
                                 Navigator.of(context).push(MaterialPageRoute(
-                                  builder: (context) => ChangeNotifierProvider(
-                                     create: (context) => BuyValuableNotifier(),
-
-                                      child: BuyPage(product)),
+                                  builder: (context) =>
+                                      MultiProvider(providers: [
+                                    ChangeNotifierProvider(
+                                      create: (context) =>
+                                          BuyValuableNotifier(),
+                                    ),
+                                    ChangeNotifierProvider.value(
+                                      value: user,
+                                    )
+                                  ], child: BuyPage(product)),
                                 ));
                               },
                               child: Text(
@@ -113,7 +123,7 @@ class ProductPeek extends StatelessWidget {
                     ),
                     Expanded(
                       child: Padding(
-                        padding: const EdgeInsets.all(8.0),
+                        padding: const EdgeInsets.all(12.0),
                         child: Container(
                             decoration: BoxDecoration(
                                 color: Colors.white,

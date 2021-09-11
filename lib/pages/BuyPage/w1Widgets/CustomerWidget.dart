@@ -9,12 +9,15 @@ import 'package:poopak_app/providers/buyValuebleNotifier.dart';
 import 'package:provider/provider.dart';
 
 
-List<Widget> GenderWidgetCustomer(){return[Padding(
+List<Widget> GenderWidgetCustomer(BuildContext context){
+  var valuable=Provider.of<BuyValuableNotifier>(context,listen: false);
+valuable.validator.add("genderWidgetCustomer");
+  return[Padding(
   padding: const EdgeInsets.symmetric(vertical: 10),
   child: Text(
     'جنسیت بیمار کدامیک میباشد؟',
     style:
-    TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+    TextStyle(fontWeight: FontWeight.bold,),
   ),
 ),
   Row(
@@ -25,13 +28,20 @@ List<Widget> GenderWidgetCustomer(){return[Padding(
           child: Selector<BuyValuableNotifier, Gender>(
               selector: (_, changeNotifier) =>
               changeNotifier.selectedGenderCustomer,
-              builder: (context, value, child) => genderSelectCustomer(
-                context: context,
+              builder: (context, value, child) {
+
+                return genderSelectCustomer(
+
                 value: value,
                 title: 'آقا',
                 gender: Gender.man,
                 icon: FontAwesomeIcons.mars,
-              )),
+                set: (){
+                  valuable.validator.remove("genderWidgetCustomer");
+                  return valuable.selectedGenderCustomer=Gender.man;
+                }
+              );
+              }),
         ),
       ),
       Expanded(
@@ -40,13 +50,20 @@ List<Widget> GenderWidgetCustomer(){return[Padding(
           child: Selector<BuyValuableNotifier, Gender>(
               selector: (_, changeNotifier) =>
               changeNotifier.selectedGenderCustomer,
-              builder: (context, value, child) => genderSelectCustomer(
-                context: context,
+              builder: (context, value, child) {
+
+                return genderSelectCustomer(
                 value: value,
                 title: 'خانم',
                 gender: Gender.woman,
                 icon: FontAwesomeIcons.venus,
-              )),
+                set: (){
+                  valuable.validator.remove("genderWidgetCustomer");
+
+                  return valuable.selectedGenderCustomer=Gender.woman;
+                }
+              );
+              }),
         ),
       ),
 

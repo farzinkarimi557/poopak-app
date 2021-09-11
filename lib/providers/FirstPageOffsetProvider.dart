@@ -4,6 +4,8 @@ import 'package:poopak_app/models/ScrollControllers.dart';
 
 class PageOffsetAndDrawerNotifier with ChangeNotifier {
   double _offset = 0;
+  bool _isBeingTapped = false;
+
   // GlobalKey<InnerDrawerState> _innerDrawerKey;
 
   PageOffsetAndDrawerNotifier() {
@@ -12,6 +14,10 @@ class PageOffsetAndDrawerNotifier with ChangeNotifier {
       notifyListeners();
     });
   }
+  set isTap (bool b){
+    _isBeingTapped=b;
+    notifyListeners();
+  }
 
   // void drawerNotifier(GlobalKey<InnerDrawerState> innerDrawerKey) {
   //   _innerDrawerKey.currentState.toggle(direction: InnerDrawerDirection.end);
@@ -19,4 +25,5 @@ class PageOffsetAndDrawerNotifier with ChangeNotifier {
   // }
 
   double get offset => _offset;
+  bool get isTap=>_isBeingTapped;
 }
