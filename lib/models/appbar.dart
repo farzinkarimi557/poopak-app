@@ -15,10 +15,10 @@ class CustomAppbar extends SliverPersistentHeaderDelegate {
   final double maxExtent;
 
   CustomAppbar({
-    this.title,
-    this.child,
+    required this.title,
+    required this.child,
     this.maxExtent = 350,
-    this.background,
+    required this.background,
     this.topSafeArea = 0,
   });
 
@@ -42,9 +42,9 @@ class CustomAppbar extends SliverPersistentHeaderDelegate {
               top: 0,
               child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.deepPurple,
+                      color: Colors.deepPurple,
                       borderRadius: BorderRadius.only(
-                          bottomRight: Radius.circular((percent*20)-20),
+                          bottomRight: Radius.circular((percent * 20) - 20),
                           bottomLeft: Radius.circular(20))),
                   child: background),
             ),

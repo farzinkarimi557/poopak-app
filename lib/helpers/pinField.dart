@@ -22,7 +22,7 @@ Widget pinField(BuildContext context,TextEditingController textEditingController
     obscureText: false,
     animationType: AnimationType.fade,
     validator: (v) {
-      if (v.length != 4||value.hasError)
+      if (v!.length != 4||value.hasError)
         return 'رمز غلط است';
     },
     pinTheme: PinTheme(

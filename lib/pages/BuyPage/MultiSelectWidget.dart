@@ -28,11 +28,11 @@ class MultiSelectWidget extends StatelessWidget {
             itemBuilder: (context, index) {
               return Selector<BuyValuableNotifier, int>(
                 selector: (_, changeNotifier) => changeNotifier
-                    .multiSelectWidget[buildWidget['title']].length,
+                    .multiSelectWidget[buildWidget['title']]!.length,
                 builder: (context, value, child) {
                   return multiWidgetListTile(
                       title: choose[index],
-                      value: valuable.multiSelectWidget[buildWidget['title']],
+                      value: valuable.multiSelectWidget[buildWidget['title']]!,
                       set: () {
                         valuable.validator.remove("listTile");
                         valuable.multiSelectWidgetSet(

@@ -24,7 +24,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
-  AnimationController animationController;
+  late AnimationController animationController;
 
   @override
   void initState() {
@@ -107,7 +107,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                           leading: IconButton(
                             icon: Icon(Icons.menu),
                             onPressed: () {
-                              Scrolls.innerDrawerKey.currentState
+                              Scrolls.innerDrawerKey.currentState!
                                   .open(direction: InnerDrawerDirection.start);
                             },
                           ),
@@ -425,7 +425,7 @@ class ListShow extends StatelessWidget {
 
   final ProductItem product;
   final AnimationController animationController;
-  final Animation<dynamic> animation;
+  final Animation<double> animation;
 
   @override
   Widget build(BuildContext context) {

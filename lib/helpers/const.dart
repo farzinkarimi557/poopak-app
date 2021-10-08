@@ -17,22 +17,22 @@ final spinkit = SpinKitFadingCube(
 );
 final selectedGenderBorder = Border.all(color: Colors.deepPurple, width: 2);
 
-final unselectedGenderBorder = Border.all(color: Colors.grey[300], width: 2);
+final unselectedGenderBorder =
+    Border.all(color: Colors.grey.shade300, width: 2);
 
 Widget buildingSelect(
     {var value,
     var building,
-    String title,
-    IconData icon,
-    IconData outlineIcon,
-    Function set}) {
+    required String title,
+    required IconData icon,
+    required IconData outlineIcon,
+    required Function set}) {
   return AnimatedContainer(
     decoration: BoxDecoration(
-        border:
-            value == building ? selectedGenderBorder : unselectedGenderBorder,
-        color: value == building ? Colors.deepPurple : Colors.transparent,
-        borderRadius: BorderRadius.circular(15),
-        ),
+      border: value == building ? selectedGenderBorder : unselectedGenderBorder,
+      color: value == building ? Colors.deepPurple : Colors.transparent,
+      borderRadius: BorderRadius.circular(15),
+    ),
     duration: Duration(milliseconds: 200),
     child: TextButton(
       child: Column(
@@ -61,7 +61,11 @@ Widget buildingSelect(
   );
 }
 
-Widget timeButtonSelect({int value, int index, String type, Function set}) {
+Widget timeButtonSelect(
+    { int? value,
+    required int index,
+    required String type,
+    required Function set}) {
   return AnimatedContainer(
     width: 55,
     margin: const EdgeInsets.symmetric(horizontal: 10),
@@ -73,7 +77,7 @@ Widget timeButtonSelect({int value, int index, String type, Function set}) {
     duration: Duration(milliseconds: 200),
     child: TextButton(
       child: Text(
-        (index ).toString(),
+        (index).toString(),
         style: TextStyle(
             fontWeight: FontWeight.bold,
             color: value == index ? Colors.white : Colors.grey,
@@ -90,18 +94,18 @@ Widget timeButtonSelect({int value, int index, String type, Function set}) {
 }
 
 Widget genderSelect({
-  var value,
-  String title,
-  var gender,
-  IconData icon,
-  Function set,
+  required var value,
+  required String title,
+  required var gender,
+  required IconData icon,
+  required Function set,
 }) {
   return AnimatedContainer(
     decoration: BoxDecoration(
-        border: value == gender ? selectedGenderBorder : unselectedGenderBorder,
-        color: value == gender ? Colors.deepPurple : Colors.transparent,
-        borderRadius: BorderRadius.circular(15),
-        boxShadow: []),
+      border: value == gender ? selectedGenderBorder : unselectedGenderBorder,
+      color: value == gender ? Colors.deepPurple : Colors.transparent,
+      borderRadius: BorderRadius.circular(15),
+    ),
     duration: Duration(milliseconds: 200),
     child: TextButton(
       child: Column(
@@ -133,7 +137,11 @@ Widget genderSelect({
 }
 
 Widget genderSelectCustomer(
-    {var value, String title, var gender, IconData icon, Function set}) {
+    {required var value,
+    required String title,
+    required var gender,
+    required IconData icon,
+    required Function set}) {
   return AnimatedContainer(
     decoration: BoxDecoration(
         border: value == gender ? selectedGenderBorder : unselectedGenderBorder,
@@ -172,11 +180,11 @@ Widget genderSelectCustomer(
 }
 
 Widget serviceTypeTime({
-  BuildContext context,
-  TypeTime value,
-  String title,
-  TypeTime type,
-  IconData icon,
+  required BuildContext context,
+   TypeTime? value,
+  required String title,
+  required TypeTime type,
+  required IconData icon,
 }) {
   var valuable = Provider.of<BuyValuableNotifier>(context, listen: false);
 
@@ -219,10 +227,10 @@ Widget serviceTypeTime({
 }
 
 Widget singleWidgetListTile({
-  String value,
-  String title,
-  Function set,
-  Function delete,
+  required String value,
+  required String title,
+  required Function set,
+  required Function delete,
 }) {
   return AnimatedContainer(
     margin: value == title
@@ -255,7 +263,10 @@ Widget singleWidgetListTile({
 }
 
 Widget multiWidgetListTile(
-    {String title, Function set, Function delete, List<String> value}) {
+    {required String title,
+    required Function set,
+    required Function delete,
+    required List<String> value}) {
   return AnimatedContainer(
     margin: value.contains(title)
         ? EdgeInsets.only(bottom: 5, top: 5, right: 20, left: 20)
@@ -288,11 +299,14 @@ Widget multiWidgetListTile(
 }
 
 Widget nextPrevButton(
-    {Function onPress, Color color, Color textColor, String text}) {
+    {required Function()? onPress,
+    required Color color,
+    required Color textColor,
+    required String text}) {
   return Padding(
     padding: const EdgeInsets.all(8.0),
     child: Container(
-      width: double.maxFinite,
+        width: double.maxFinite,
         decoration: BoxDecoration(
             color: color,
             borderRadius: BorderRadius.all(
@@ -310,11 +324,11 @@ Widget nextPrevButton(
 }
 
 Widget extraWidgetCard(
-    {Function delete,
-    Function set,
-    Color color,
-    List<String> value,
-    List<dynamic> widget}) {
+    {required Function delete,
+    required Function set,
+    required Color color,
+    required List<String> value,
+    required List<dynamic> widget}) {
   bool selected = value.any((element) => element == widget[0]);
   return InkWell(
     onTap: () => selected ? delete() : set(),
@@ -362,17 +376,17 @@ Widget extraWidgetCard(
 }
 
 Widget dateSelectButton(
-    {String text,
-    bool isSelected,
-    Color color,
-    Function onsSelect,
-    IconData icon}) {
+    {required String text,
+    required bool isSelected,
+    required Color color,
+    required Function()? onsSelect,
+    IconData? icon}) {
   return RaisedButton(
     onPressed: onsSelect,
     child: Padding(
-      padding:  EdgeInsets.only(right: 8.0,top: 8,bottom: 8,left:icon!=null ?0:8),
+      padding: EdgeInsets.only(
+          right: 8.0, top: 8, bottom: 8, left: icon != null ? 0 : 8),
       child: Row(
-
         children: [
           Text(
             text,
@@ -380,15 +394,14 @@ Widget dateSelectButton(
                 color: isSelected ? Colors.white : Colors.grey,
                 fontWeight: FontWeight.bold),
           ),
-
           icon != null
               ? Padding(
-                padding: const EdgeInsets.only(right: 8.0),
-                child: Icon(
+                  padding: const EdgeInsets.only(right: 8.0),
+                  child: Icon(
                     icon,
                     color: isSelected ? Colors.white : Colors.grey,
                   ),
-              )
+                )
               : SizedBox.shrink()
         ],
       ),
@@ -400,4 +413,3 @@ Widget dateSelectButton(
         side: BorderSide(color: isSelected ? Colors.transparent : Colors.grey)),
   );
 }
-

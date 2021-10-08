@@ -28,7 +28,7 @@ class ValuableNotifier extends ChangeNotifier {
 }
 
 class CompleteForm extends StatefulWidget {
-  CompleteForm(@required this.mobileNumber);
+  CompleteForm(this.mobileNumber);
 
   final String mobileNumber;
 
@@ -44,12 +44,12 @@ class _CompleteFormState extends State<CompleteForm> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   void _submitForm() async {
-    if (!_formKey.currentState.validate()) {
+    if (!_formKey.currentState!.validate()) {
       // || !_formData['acceptTerms']) {
       return;
     }
-    _formKey.currentState.save();
-    Map<String, dynamic> cache;
+    _formKey.currentState!.save();
+    Map<String, dynamic> cache={};
     var valuable = Provider.of<ValuableNotifier>(context, listen: false);
     var userService = Provider.of<UserServices>(context, listen: false);
 
@@ -87,7 +87,7 @@ class _CompleteFormState extends State<CompleteForm> {
             child: Container(
               height: ResponsiveApp().mq.size.width * 0.99,
               padding:
-              const EdgeInsets.symmetric(horizontal: 8.0, vertical: 16),
+                  const EdgeInsets.symmetric(horizontal: 8.0, vertical: 16),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -107,7 +107,7 @@ class _CompleteFormState extends State<CompleteForm> {
                             labelText: 'نام و نام خانوادگی'),
                         focusNode: focusNodeName,
                         validator: (value) {
-                          if (value.length < 5) return 'اسم وارد شده صحیح نیست';
+                          if (value!.length < 5) return 'اسم وارد شده صحیح نیست';
                         },
                         controller: nameController,
                       ),
@@ -121,18 +121,17 @@ class _CompleteFormState extends State<CompleteForm> {
                     child: ListTile(
                       leading: Container(
                           child: Icon(
-                            Icons.email,
-                          )),
+                        Icons.email,
+                      )),
                       title: TextFormField(
                         textAlign: TextAlign.left,
                         textAlignVertical: TextAlignVertical.top,
                         focusNode: focusNodeEmail,
                         controller: emailController,
                         keyboardType: TextInputType.emailAddress,
-                        validator: (String value) {
-                          if (value.isEmpty ||
-                              !RegExp(
-                                  r"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?")
+                        validator: (String? value) {
+                          if (value!.isEmpty ||
+                              !RegExp(r"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?")
                                   .hasMatch(value)) {
                             return 'ایمیل نامعتبر';
                           }
@@ -151,14 +150,14 @@ class _CompleteFormState extends State<CompleteForm> {
                         leading: Icon(EvaIcons.calendar),
                         title: GestureDetector(
                           onTap: () async {
-                            await showPersianDatePicker(context: context,
-                                initialDate: valuable.date=='تاریخ تولد'? Jalali.now():valuable.date,
-                                firstDate: Jalali.now().addDays(-5),
-
-
-                                lastDate: Jalali.now().addDays(5)
-,
-                            );
+//                            await showPersianDatePicker(
+//                              context: context,
+//                              initialDate: valuable.date == 'تاریخ تولد'
+//                                  ? Jalali.now()
+//                                  : valuable.date,
+//                              firstDate: Jalali.now().addDays(-5),
+//                              lastDate: Jalali.now().addDays(5),
+//                            );
                           },
                           child: Container(
                               height: double.maxFinite,
@@ -168,10 +167,9 @@ class _CompleteFormState extends State<CompleteForm> {
                                   borderRadius: BorderRadius.circular(5)),
                               child: Padding(
                                 padding:
-                                const EdgeInsets.symmetric(horizontal: 16),
+                                    const EdgeInsets.symmetric(horizontal: 16),
                                 child: Consumer<ValuableNotifier>(
-                                    builder: (_, value, __) =>
-                                        Text(
+                                    builder: (_, value, __) => Text(
                                           valuable._date.toString(),
                                           style: TextStyle(
                                               color: value._date == 'تاریخ تولد'
@@ -192,40 +190,35 @@ class _CompleteFormState extends State<CompleteForm> {
                           child: Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: Consumer<ValuableNotifier>(
-                              builder: (_, value, __) =>
-                                  AnimatedContainer(
-                                    decoration: BoxDecoration(
-                                        border: value._selectedGender ==
-                                            Gender.man
-                                            ? selectedGenderBorder
-                                            : unselectedGenderBorder,
-                                        color: Colors.white,
-                                        borderRadius: BorderRadius.circular(10),
-                                        boxShadow: []),
-                                    duration: Duration(milliseconds: 200),
-                                    child: TextButton(
-                                      child: Text(
-                                        'مرد',
-                                        style: TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            color:
+                              builder: (_, value, __) => AnimatedContainer(
+                                decoration: BoxDecoration(
+                                    border: value._selectedGender == Gender.man
+                                        ? selectedGenderBorder
+                                        : unselectedGenderBorder,
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(10),
+                                    boxShadow: []),
+                                duration: Duration(milliseconds: 200),
+                                child: TextButton(
+                                  child: Text(
+                                    'مرد',
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color:
                                             value._selectedGender == Gender.man
-                                                ? Theme
-                                                .of(context)
-                                                .accentColor
+                                                ? Theme.of(context).accentColor
                                                 : Colors.grey,
-                                            fontSize: 16),
-                                      ),
-                                      onPressed: () {
-                                        if (valuable._selectedGender ==
-                                            Gender.man)
-                                          return null;
-                                        else {
-                                          valuable.changeGender(Gender.man);
-                                        }
-                                      },
-                                    ),
+                                        fontSize: 16),
                                   ),
+                                  onPressed: () {
+                                    if (valuable._selectedGender == Gender.man)
+                                      return null;
+                                    else {
+                                      valuable.changeGender(Gender.man);
+                                    }
+                                  },
+                                ),
+                              ),
                             ),
                           ),
                         ),
@@ -233,37 +226,34 @@ class _CompleteFormState extends State<CompleteForm> {
                           child: Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: Consumer<ValuableNotifier>(
-                              builder: (_, value, __) =>
-                                  AnimatedContainer(
-                                    decoration: BoxDecoration(
-                                        color: Colors.white,
-                                        border:
+                              builder: (_, value, __) => AnimatedContainer(
+                                decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    border:
                                         value._selectedGender == Gender.woman
                                             ? selectedGenderBorder
                                             : unselectedGenderBorder,
-                                        borderRadius: BorderRadius.circular(10),
-                                        boxShadow: []),
-                                    duration: Duration(milliseconds: 200),
-                                    child: TextButton(
-                                      child: Text('زن',
-                                          style: TextStyle(
-                                              color: value._selectedGender ==
+                                    borderRadius: BorderRadius.circular(10),
+                                    boxShadow: []),
+                                duration: Duration(milliseconds: 200),
+                                child: TextButton(
+                                  child: Text('زن',
+                                      style: TextStyle(
+                                          color: value._selectedGender ==
                                                   Gender.woman
-                                                  ? Theme
-                                                  .of(context)
-                                                  .accentColor
-                                                  : Colors.grey,
-                                              fontSize: 16)),
-                                      onPressed: () {
-                                        if (valuable._selectedGender ==
-                                            Gender.woman)
-                                          return null;
-                                        else {
-                                          valuable.changeGender(Gender.woman);
-                                        }
-                                      },
-                                    ),
-                                  ),
+                                              ? Theme.of(context).accentColor
+                                              : Colors.grey,
+                                          fontSize: 16)),
+                                  onPressed: () {
+                                    if (valuable._selectedGender ==
+                                        Gender.woman)
+                                      return null;
+                                    else {
+                                      valuable.changeGender(Gender.woman);
+                                    }
+                                  },
+                                ),
+                              ),
                             ),
                           ),
                         )
@@ -296,9 +286,7 @@ class _CompleteFormState extends State<CompleteForm> {
                           padding: const EdgeInsets.all(8.0),
                           child: Container(
                               decoration: BoxDecoration(
-                                  color: Theme
-                                      .of(context)
-                                      .accentColor,
+                                  color: Theme.of(context).accentColor,
                                   borderRadius: BorderRadius.circular(10)),
                               child: TextButton(
                                 onPressed: () {},
@@ -321,8 +309,8 @@ class _CompleteFormState extends State<CompleteForm> {
   }
 }
 
-_fieldFocusChange(BuildContext context, FocusNode currentFocus,
-    FocusNode nextFocus) {
+_fieldFocusChange(
+    BuildContext context, FocusNode currentFocus, FocusNode nextFocus) {
   currentFocus.unfocus();
   FocusScope.of(context).requestFocus(nextFocus);
 }

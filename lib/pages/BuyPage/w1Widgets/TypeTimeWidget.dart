@@ -25,7 +25,7 @@ List<Widget> typeTimeWidget(BuildContext context) {
         Expanded(
           child: Padding(
             padding: const EdgeInsets.only(right: 32, left: 16),
-            child: Selector<BuyValuableNotifier, TypeTime>(
+            child: Selector<BuyValuableNotifier, TypeTime?>(
                 selector: (_, changeNotifier) =>
                     changeNotifier.selectedTypeTime,
                 builder: (context, value, child) => serviceTypeTime(
@@ -40,7 +40,7 @@ List<Widget> typeTimeWidget(BuildContext context) {
         Expanded(
           child: Padding(
             padding: const EdgeInsets.only(left: 16, right: 16),
-            child: Selector<BuyValuableNotifier, TypeTime>(
+            child: Selector<BuyValuableNotifier, TypeTime?>(
                 selector: (_, changeNotifier) =>
                     changeNotifier.selectedTypeTime,
                 builder: (context, value, child) => serviceTypeTime(
@@ -55,7 +55,7 @@ List<Widget> typeTimeWidget(BuildContext context) {
         Expanded(
           child: Padding(
             padding: const EdgeInsets.only(right: 16, left: 32),
-            child: Selector<BuyValuableNotifier, TypeTime>(
+            child: Selector<BuyValuableNotifier, TypeTime?>(
                 selector: (_, changeNotifier) =>
                     changeNotifier.selectedTypeTime,
                 builder: (context, value, child) => serviceTypeTime(
@@ -63,7 +63,7 @@ List<Widget> typeTimeWidget(BuildContext context) {
                       value: value,
                       title: '24 ساعته',
                       type: TypeTime.twentyFourHour,
-                      icon: EvaIcons.moreHorizotnalOutline,
+                      icon: EvaIcons.moreHorizontalOutline,
                     )),
           ),
         ),

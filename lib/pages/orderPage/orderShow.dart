@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:poopak_app/classes/order.dart';
-import 'package:poopak_app/helpers/ScreenSize.dart';
 import 'package:poopak_app/helpers/getAddress.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:poopak_app/main.dart';
+
 class OrderShow extends StatefulWidget {
   OrderShow(this._order);
 
@@ -17,11 +17,11 @@ class OrderShow extends StatefulWidget {
 }
 
 class _OrderShowState extends State<OrderShow> {
-  MapController controller= MapController();
+  MapController controller = MapController();
+
   @override
   void initState() {
     super.initState();
-
   }
 
   @override
@@ -35,7 +35,6 @@ class _OrderShowState extends State<OrderShow> {
       textDirection: TextDirection.rtl,
       child: Scaffold(
         backgroundColor: Theme.of(context).backgroundColor,
-
         resizeToAvoidBottomInset: false,
         appBar: AppBar(
           title: Text("مشخصات سرویس"),
@@ -61,11 +60,19 @@ class _OrderShowState extends State<OrderShow> {
                             ? Container(
                                 height: 20,
                                 width: 20,
-                                child: Icon(Icons.circle,color: Colors.red,size: 16,))
+                                child: Icon(
+                                  Icons.circle,
+                                  color: Colors.red,
+                                  size: 16,
+                                ))
                             : Container(
-                        height: 20,
-                        width: 20,
-                        child: Icon(Icons.check_box,color: Colors.green,size: 24,)),
+                                height: 20,
+                                width: 20,
+                                child: Icon(
+                                  Icons.check_box,
+                                  color: Colors.green,
+                                  size: 24,
+                                )),
                     SizedBox(
                       width: 6,
                     ),
@@ -107,14 +114,14 @@ class _OrderShowState extends State<OrderShow> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text("آدرس : "),
-                    FutureBuilder(
+                    FutureBuilder<Map<String, dynamic>>(
                         future: getAddress(
                             long: widget._order.location.longitude,
                             lat: widget._order.location.latitude),
                         builder: (context, snapshot) =>
                             snapshot.connectionState == ConnectionState.waiting
                                 ? CupertinoActivityIndicator()
-                                : Text(snapshot.data)),
+                                : Text(snapshot.data!["postal_address"])),
                   ],
                 ),
                 IgnorePointer(
@@ -124,18 +131,18 @@ class _OrderShowState extends State<OrderShow> {
                     child: FlutterMap(
                       mapController: controller,
                       options: MapOptions(
-
-                          center: LatLng(widget._order.location.latitude,widget._order.location.longitude)
-                      ),
+                          center: LatLng(widget._order.location.latitude,
+                              widget._order.location.longitude)),
                       layers: [
                         TileLayerOptions(
                             urlTemplate:
-                            'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+                                'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
                             subdomains: ['a', 'b', 'c']),
                       ],
                     ),
                   ),
-                ),              ],
+                ),
+              ],
             ),
           ),
         ),

@@ -9,7 +9,7 @@ class TimePickerWidget extends StatefulWidget {
   final Function(Clock) onChange;
   final String initial;
 
-  const TimePickerWidget({Key key, this.onChange, this.initial})
+  const TimePickerWidget({Key? key,required this.onChange,required this.initial})
       : super(key: key);
 
   @override
@@ -18,7 +18,7 @@ class TimePickerWidget extends StatefulWidget {
 
 class _TimePickerWidgetState extends State<TimePickerWidget> {
   Widget durationPicker(
-      {bool inMinutes = false, int initialHour, int initialMin}) {
+      {bool inMinutes = false,required int initialHour,required int initialMin}) {
     return CupertinoPicker(
       diameterRatio: 1,
       scrollController: FixedExtentScrollController(

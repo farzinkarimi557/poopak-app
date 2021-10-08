@@ -42,26 +42,29 @@ class FirstPage extends StatelessWidget {
     ];
 
     print('first page build called');
-    return CustomDrawer(
-        innerDrawerKey: Scrolls.innerDrawerKey,
-        scaffold: Scaffold(
-          backgroundColor: Theme.of(context).backgroundColor,
-            key: ScaffoldKeys.homePageScaffoldKey,
-            extendBody: true,
-            bottomNavigationBar: Consumer<DrawerOffsetNotifier>(
-              builder: (_, value, child) =>
-                  value.page == DrawerIndex.HOME ? child : Container(),
-              child: MyNavigationBar(),
-            ),
-            body: Consumer<DrawerOffsetNotifier>(
-              builder: (_, value, __) {
-                return value.page == DrawerIndex.HOME
-                    ? Consumer<CurrentTab>(
-                        builder: (_, value, __) => tabs[value.currentTab])
-                    : drawerScreen;
-              },
-            )),
-        changeDrawerCallBack: changeIndex);
+    return SafeArea(
+
+      child: CustomDrawer(
+          innerDrawerKey: Scrolls.innerDrawerKey,
+          scaffold: Scaffold(
+            backgroundColor: Theme.of(context).backgroundColor,
+              key: ScaffoldKeys.homePageScaffoldKey,
+              extendBody: true,
+              bottomNavigationBar: Consumer<DrawerOffsetNotifier>(
+                builder: (_, value, child) =>
+                    value.page == DrawerIndex.HOME ? child! : Container(),
+                child: MyNavigationBar(),
+              ),
+              body: Consumer<DrawerOffsetNotifier>(
+                builder: (_, value, __) {
+                  return value.page == DrawerIndex.HOME
+                      ? Consumer<CurrentTab>(
+                          builder: (_, value, __) => tabs[value.currentTab])
+                      : drawerScreen;
+                },
+              )),
+          changeDrawerCallBack: changeIndex),
+    );
   }
 
   void changeIndex(DrawerIndex drawerIndexdata, BuildContext context) {

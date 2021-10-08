@@ -6,11 +6,9 @@ class UserAddress {
   String name;
   LatLng latLng;
 
-  UserAddress({String address, LatLng latLng,String name,String provinceCity}) {
-    addressEntered = address;
-    this.latLng = latLng;
-    this.name=name;
-    this.provinceCity=provinceCity;
-  }
-
+  UserAddress(
+      {required this.addressEntered,
+      required this.latLng,
+      required this.name,
+      required String this.provinceCity});
 }

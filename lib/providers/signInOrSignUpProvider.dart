@@ -4,12 +4,12 @@ import 'package:poopak_app/models/Design/AuthPopUpDesign.dart';
 
 class SigninSignUpNotifier extends ChangeNotifier {
   LoginType _loginType = LoginType.SignIn;
-  int _cachePin ;
-  String cacheNumber;
+  int? _cachePin ;
+  String? cacheNumber;
   bool _hasError=false;
   LoginType get loginType => _loginType;
   bool get hasError=>_hasError;
-  int get cachePin => _cachePin;
+  int? get cachePin => _cachePin;
 
   void changeError (bool bOol){
     _hasError=bOol;

@@ -21,7 +21,7 @@ List<Widget> BuildingWidget(BuildContext context){
         Expanded(
           child: Padding(
             padding: const EdgeInsets.only(right: 32, left: 16),
-            child: Selector<BuyValuableNotifier, Building>(
+            child: Selector<BuyValuableNotifier, Building?>(
                 selector: (_, changeNotifier) =>
                 changeNotifier.selectedBuilding,
                 builder: (context, value, child) =>
@@ -39,7 +39,7 @@ List<Widget> BuildingWidget(BuildContext context){
         Expanded(
           child: Padding(
             padding: const EdgeInsets.only(left: 32, right: 16),
-            child: Selector<BuyValuableNotifier, Building>(
+            child: Selector<BuyValuableNotifier, Building?>(
                 selector: (_, changeNotifier) =>
                 changeNotifier.selectedBuilding,
                 builder: (context, value, child) =>

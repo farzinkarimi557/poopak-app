@@ -28,6 +28,6 @@ Widget button1(BuildContext context) {
         borderRadius: BorderRadius.all(
           Radius.circular(50),
         ),
-        border: Border.all(color: Colors.grey[600])),
+        border: Border.all(color: Colors.grey.shade600)),
   );
 }

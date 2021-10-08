@@ -17,12 +17,11 @@ void main() {
 
 class MyApp extends StatelessWidget {
   // This widget is the root of your application.
-  const MyApp({Key key}) : super(key: key);
+  const MyApp({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
         theme: ThemeData(
-
           primaryColor: Color(0xFF5f51ba),
           backgroundColor: Colors.blueGrey[50],
           accentColor: Color(0xFF5f51ba),
@@ -32,7 +31,6 @@ class MyApp extends StatelessWidget {
         home: Builder(
           builder: (BuildContext context) {
             ResponsiveApp.setMq(context);
-
             return Directionality(
                 textDirection: TextDirection.rtl,
                 child: MultiProvider(providers: [
@@ -50,9 +48,9 @@ class MyApp extends StatelessWidget {
 }
 
 class ResponsiveApp {
-  static MediaQueryData _mediaQueryData;
+  static MediaQueryData? _mediaQueryData;
 
-  MediaQueryData get mq => _mediaQueryData;
+  MediaQueryData get mq => _mediaQueryData!;
 
   static void setMq(BuildContext context) {
     _mediaQueryData = MediaQuery.of(context);

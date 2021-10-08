@@ -3,25 +3,27 @@ import 'package:poopak_app/classes/Time.dart';
 import 'package:poopak_app/helpers/const.dart';
 
 class BuyValuableNotifier extends ChangeNotifier {
-  List<String> validator=[];
+  List<String> validator = [];
   int _pageCounter = 0;
-  Building _selectedBuilding ;
-  Gender _selectedGender ;
-  Gender _selectedGenderCustomer ;
-  TypeTime _selectedTypeTime;
-  bool _isEmptyRoom;
-  int _selectedCountOfProf;
-  int _numberOfBuildingFloors;
-  String _location;
-  int _periodicCount;
+  Building? _selectedBuilding;
+
+  Gender? _selectedGender;
+
+  Gender? _selectedGenderCustomer;
+
+  TypeTime? _selectedTypeTime;
+  bool? _isEmptyRoom;
+  int? _selectedCountOfProf;
+  int? _numberOfBuildingFloors;
+  String? _location;
+  int? _periodicCount;
+  int? _selectedHourTime;
+  String? _caption;
   Map<String, String> _singleWidget = {};
   Map<String, List<String>> _multiSelectWidget = {};
   List<String> _dateTime = [];
-  String _caption;
   List<String> _extraServiceWidget = [];
-  Clock _time=Clock();
-  int _selectedHourTime;
-
+  Clock _time = Clock(hour: 8,minute: 0);
 
 //  List<dynamic> _cacheOption=[];
 
@@ -32,6 +34,7 @@ class BuyValuableNotifier extends ChangeNotifier {
 //  }
 //
   List<String> get dateTime => _dateTime;
+
   String getSingleDateTime(int index) {
     if (_dateTime.length <= index)
       return "";
@@ -39,16 +42,18 @@ class BuyValuableNotifier extends ChangeNotifier {
       return _dateTime[index];
   }
 
-  get selectedHourTime=>_selectedHourTime;
+  int? get selectedHourTime => _selectedHourTime;
+
 //
 
-  set selectedHourTime(int time){
-    _selectedHourTime=time;
+  set selectedHourTime(int? time) {
+    _selectedHourTime = time;
     notifyListeners();
   }
 
-  int get pageCounter=>_pageCounter;
-  String get caption => _caption;
+  int get pageCounter => _pageCounter;
+
+  String? get caption => _caption;
 
   Map<String, List<String>> get multiSelectWidget => _multiSelectWidget;
 
@@ -58,38 +63,37 @@ class BuyValuableNotifier extends ChangeNotifier {
 
   Map<String, String> get singleWidget => _singleWidget;
 
-  String get location => _location;
+  String? get location => _location;
 
-  int get periodicCount => _periodicCount;
+  int? get periodicCount => _periodicCount;
 
-  int get numberOfBuildingFloors => _numberOfBuildingFloors;
+  int? get numberOfBuildingFloors => _numberOfBuildingFloors;
 
-  Building get selectedBuilding => _selectedBuilding;
+  Building? get selectedBuilding => _selectedBuilding;
 
+  int? get selectedCountOfProf => _selectedCountOfProf;
 
-  int get selectedCountOfProf => _selectedCountOfProf;
+  Gender? get selectedGender => _selectedGender;
 
-  Gender get selectedGender => _selectedGender;
+  Gender? get selectedGenderCustomer => _selectedGenderCustomer;
 
-  Gender get selectedGenderCustomer => _selectedGenderCustomer;
+  TypeTime? get selectedTypeTime => _selectedTypeTime;
 
-  TypeTime get selectedTypeTime => _selectedTypeTime;
-
-  bool get isEmptyRoom => _isEmptyRoom;
+  bool? get isEmptyRoom => _isEmptyRoom;
 
 //
 
-
-  set pageCounter(int index){
-    _pageCounter=index;
+  set pageCounter(int index) {
+    _pageCounter = index;
     notifyListeners();
   }
-  set location(String l) {
+
+  set location(String? l) {
     _location = l;
     notifyListeners();
   }
 
-  set caption(String c) {
+  set caption(String? c) {
     _caption = c;
     notifyListeners();
   }
@@ -129,12 +133,12 @@ class BuyValuableNotifier extends ChangeNotifier {
   }
 
   void multiSelectWidgetSet(String string, String key) {
-    multiSelectWidget[key].add(string);
+    multiSelectWidget[key]!.add(string);
     notifyListeners();
   }
 
   void multiSelectWidgetDelete(String string, String key) {
-    multiSelectWidget[key].remove(string);
+    multiSelectWidget[key]!.remove(string);
     notifyListeners();
   }
 
@@ -161,32 +165,32 @@ class BuyValuableNotifier extends ChangeNotifier {
   }
 
 //
-  set periodicCount(int index) {
+  set periodicCount(int? index) {
     _periodicCount = index;
     notifyListeners();
   }
 
-  set numberOfBuildingFloors(int index) {
+  set numberOfBuildingFloors(int? index) {
     _numberOfBuildingFloors = index;
     notifyListeners();
   }
 
-  set isEmptyRoom(bool booll) {
+  set isEmptyRoom(bool? booll) {
     _isEmptyRoom = booll;
     notifyListeners();
   }
 
-  set selectedTypeTime(TypeTime time) {
+  set selectedTypeTime(TypeTime? time) {
     _selectedTypeTime = time;
     notifyListeners();
   }
 
-  set selectedGender(Gender gender) {
+  set selectedGender(Gender? gender) {
     _selectedGender = gender;
     notifyListeners();
   }
 
-  set selectedGenderCustomer(Gender gender) {
+  set selectedGenderCustomer(Gender? gender) {
     _selectedGenderCustomer = gender;
     notifyListeners();
   }
@@ -196,8 +200,7 @@ class BuyValuableNotifier extends ChangeNotifier {
     notifyListeners();
   }
 
-
-  set selectedCountOfProf(int index) {
+  set selectedCountOfProf(int? index) {
     _selectedCountOfProf = index;
     notifyListeners();
   }

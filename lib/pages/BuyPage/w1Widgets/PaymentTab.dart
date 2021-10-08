@@ -9,7 +9,7 @@ class PaymentTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final GlobalKey<NavigatorState> args =
-        ModalRoute.of(context).settings.arguments;
+        ModalRoute.of(context)!.settings.arguments as GlobalKey<NavigatorState>;
 
     var valuable = Provider.of<PaymentTabProvider>(context, listen: false);
     return Directionality(
@@ -47,8 +47,7 @@ class PaymentTab extends StatelessWidget {
                           icon: Icons.payment,
                           value: valuable.payMethod,
                           name: "پرداخت اینترنتی",
-                          onTap: () =>
-                              valuable.payMethod = "پرداخت اینترنتی"),
+                          onTap: () => valuable.payMethod = "پرداخت اینترنتی"),
                       Padding(
                         padding: const EdgeInsets.only(bottom: 8),
                         child: _button(
@@ -56,8 +55,7 @@ class PaymentTab extends StatelessWidget {
                             icon: FontAwesomeIcons.home,
                             value: valuable.payMethod,
                             name: "پرداخت در منزل",
-                            onTap: () =>
-                                valuable.payMethod = "پرداخت در منزل"),
+                            onTap: () => valuable.payMethod = "پرداخت در منزل"),
                       ),
                     ],
                   ),
@@ -137,8 +135,7 @@ class PaymentTab extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10)),
                 margin: const EdgeInsets.all(2),
                 child: Container(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   child: Column(
                     children: [
                       Align(
@@ -193,7 +190,11 @@ class PaymentTab extends StatelessWidget {
   }
 
   Widget _button(
-      {String value, String name, Function onTap, Color color, IconData icon}) {
+      {required String value,
+      required String name,
+      required  void Function()? onTap,
+      required Color color,
+      required IconData icon}) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4),
       child: ListTile(
@@ -209,7 +210,7 @@ class PaymentTab extends StatelessWidget {
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(5),
             side: BorderSide(
-                color: value == name ? color : Colors.blueGrey[200])),
+                color: value == name ? color : Colors.blueGrey.shade200)),
         title: Row(
           children: [
             Padding(

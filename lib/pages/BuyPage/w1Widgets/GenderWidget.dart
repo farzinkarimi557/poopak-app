@@ -21,7 +21,7 @@ List<Widget> GenderWidget(BuildContext context){
       Expanded(
         child: Padding(
           padding: const EdgeInsets.only(right: 32, left: 16),
-          child: Selector<BuyValuableNotifier, Gender>(
+          child: Selector<BuyValuableNotifier, Gender?>(
               selector: (_, changeNotifier) =>
               changeNotifier.selectedGender,
               builder: (context, value, child) => genderSelect(
@@ -38,7 +38,7 @@ List<Widget> GenderWidget(BuildContext context){
       Expanded(
         child: Padding(
           padding: const EdgeInsets.only(left: 16, right: 16),
-          child: Selector<BuyValuableNotifier, Gender>(
+          child: Selector<BuyValuableNotifier, Gender?>(
               selector: (_, changeNotifier) =>
               changeNotifier.selectedGender,
               builder: (context, value, child) => genderSelect(
@@ -56,14 +56,14 @@ List<Widget> GenderWidget(BuildContext context){
       Expanded(
         child: Padding(
           padding: const EdgeInsets.only(right: 16, left: 32),
-          child: Selector<BuyValuableNotifier, Gender>(
+          child: Selector<BuyValuableNotifier, Gender?>(
               selector: (_, changeNotifier) =>
               changeNotifier.selectedGender,
               builder: (context, value, child) => genderSelect(
                 value: value,
                 title: 'فرقی نمیکند',
                 gender: null,
-                icon: EvaIcons.moreHorizotnalOutline,
+                icon: EvaIcons.moreHorizontalOutline,
                   set: (){
                     return valuable.selectedGender=null;
                   }

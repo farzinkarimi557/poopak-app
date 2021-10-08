@@ -4,23 +4,19 @@ import 'package:poopak_app/helpers/const.dart';
 
 class User {
   String name;
-  String email;
-  String birthDay;
-  Gender gender;
+  String? email;
+  String? birthDay;
+  Gender? gender;
   String mobile;
+  UserAddress? address;
+  String? uniqueId;
 
   User(
-      {String name,
-      String email,
-      String birthDay,
-      Gender gender,
-      int mobile,
-      UserAddress address,
-      String uniqueId}) {
-    this.name = name;
-    this.email = email;
-    this.birthDay = birthDay;
-    this.gender = gender;
-    this.mobile = mobile.toString();
-  }
+      {required this.name,
+      this.email,
+      this.birthDay,
+      this.gender,
+      required this.mobile,
+      this.address,
+      this.uniqueId});
 }

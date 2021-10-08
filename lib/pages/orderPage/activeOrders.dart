@@ -28,31 +28,35 @@ class _Tap1State extends State<Tap1> {
                   child: ListView(
                     children: List.generate(
                       _ordersProvider.orders.length,
-                      (index) => Card(
-                        elevation: 5,
-                        margin:
-                            EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                        shape: RoundedRectangleBorder(
-                            side: BorderSide(
-                                color: Theme.of(context)
-                                    .accentColor
-                                    .withOpacity(0.2)),
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(15))),
-                        child: ListTile(
-                            onTap: () {
-                              Navigator.of(context).push(MaterialPageRoute(
-                                builder: (context) => OrderShow(
-                                    _ordersProvider.indexOfOrder(index)),
-                              ));
-                            },
-                            subtitle: Text(
-                                _ordersProvider.indexOfOrder(index).status),
-                            trailing: Text(
-                                "${_ordersProvider.indexOfOrder(index).price} هزار تومان "),
-                            title:
-                                Text(_ordersProvider.indexOfOrder(index).type)),
-                      ),
+                      (index) {
+                        final tempOrder = _ordersProvider.indexOfOrder(index);
+                        if (tempOrder != null)
+                          return Card(
+                            elevation: 5,
+                            margin: EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 10),
+                            shape: RoundedRectangleBorder(
+                                side: BorderSide(
+                                    color: Theme.of(context)
+                                        .accentColor
+                                        .withOpacity(0.2)),
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(15))),
+                            child: ListTile(
+                                onTap: () {
+                                  Navigator.of(context).push(MaterialPageRoute(
+                                    builder: (context) => OrderShow(tempOrder),
+                                  ));
+                                },
+                                subtitle: Text(tempOrder.status),
+                                trailing:
+                                    Text("${tempOrder.price} هزار تومان "),
+                                title: Text(tempOrder.type)),
+                          );
+                        else {
+                          return Container();
+                        }
+                      },
                     ),
                   ),
                 )

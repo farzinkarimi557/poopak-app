@@ -8,17 +8,24 @@ class Order {
   String status;
   String key;
   String payType;
-  Position location;
+  late Position location;
 
-  Order({String type, String date, int price, String status, String key,
-      String payType, dynamic location}) {
-    this.type = type;
-    this.date = date;
-    this.price = price.toString();
-    this.status = status;
-    this.key = key;
-    this.payType = payType;
-    this.location =
-        Position(longitude: location["long"], latitude: location["lat"]);
+  Order(
+      {required this.type,
+      required this.date,
+      required this.price,
+      required this.status,
+      required this.key,
+      required this.payType,
+      required dynamic location}) {
+    this.location = Position(
+        accuracy: 0,
+        altitude: 0,
+        heading: 0,
+        speed: 0,
+        speedAccuracy: 0,
+        timestamp: DateTime.now(),
+        longitude: location["long"],
+        latitude: location["lat"]);
   }
 }

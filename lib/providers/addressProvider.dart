@@ -30,7 +30,7 @@ class AddressProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  UserAddress getSingleAddress(int index) {
+  UserAddress? getSingleAddress(int index) {
     try {
       return _address[index];
     } catch (e) {
@@ -61,7 +61,7 @@ class AddressProvider extends ChangeNotifier {
         _address.add(
           UserAddress(
             provinceCity: singleAddresses["provinceCity"],
-            address: singleAddresses["address"],
+            addressEntered: singleAddresses["address"],
             name: singleAddresses["name"],
             latLng: LatLng(singleAddresses["lat"], singleAddresses["lng"]),
           ),

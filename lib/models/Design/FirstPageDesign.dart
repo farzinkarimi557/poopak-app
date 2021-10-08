@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_swiper/flutter_swiper.dart';
+import 'package:flutter_swiper_plus/flutter_swiper_plus.dart';
 import 'package:poopak_app/main.dart';
 import 'package:poopak_app/pages/CategoryList.dart';
 import 'package:poopak_app/providers/FirstPageOffsetProvider.dart';
@@ -62,43 +62,34 @@ class CategoryFirstWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     var products = Provider.of<ProductsProvider>(context, listen: false);
 
-    return Consumer < PageOffsetAndDrawerNotifier > (
-        builder: (context, notifier, child)
-    =>
-        AnimatedPositioned(
-          duration: Duration(milliseconds: 25),
-          top: ResponsiveApp().mq.size.height * 0.12 - notifier.offset,
-          height: ResponsiveApp().mq.size.height * 0.35,
-          child: Container(
-            width: ResponsiveApp().mq.size.width,
-            padding: EdgeInsets.symmetric(horizontal: 12),
-            child: Card(
-              color: Colors.white,
-              shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-              elevation: 2,
-              child: Swiper(
-                itemCount: 1,
-                loop: false,
-                pagination: SwiperPagination(margin: const EdgeInsets.all(5.0)),
-                itemBuilder: (context, index) =>
-                    GridView.count(
-                        physics: NeverScrollableScrollPhysics(),
-                        crossAxisCount: 4,
-                        children: List.generate(
-                          products.categoryItem.length,
-                              (index) =>
-                              ListTile(
-
+    return Consumer<PageOffsetAndDrawerNotifier>(
+        builder: (context, notifier, child) => AnimatedPositioned(
+              duration: Duration(milliseconds: 25),
+              top: ResponsiveApp().mq.size.height * 0.12 - notifier.offset,
+              height: ResponsiveApp().mq.size.height * 0.32,
+              child: Container(
+                width: ResponsiveApp().mq.size.width,
+                padding: EdgeInsets.symmetric(horizontal: 12),
+                child: Card(
+                  color: Colors.white,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15)),
+                  elevation: 2,
+                  child: Swiper(
+                      itemBuilder: (context, index) => GridView.count(
+                            physics: NeverScrollableScrollPhysics(),
+                            crossAxisCount: 4,
+                            children: List.generate(
+                              products.categoryItem.length,
+                              (index) => ListTile(
                                 onTap: () {
-                                  return Navigator.of(context).push(
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                            ChangeNotifierProvider.value(
-                                                value: products,
-                                                child: CategoryList(products
-                                                    .categoryItem[index])),
-                                      ));
+                                  Navigator.of(context).push(MaterialPageRoute(
+                                    builder: (context) =>
+                                        ChangeNotifierProvider.value(
+                                            value: products,
+                                            child: CategoryList(
+                                                products.categoryItem[index])),
+                                  ));
                                 },
                                 subtitle: FittedBox(
                                   fit: BoxFit.scaleDown,
@@ -108,17 +99,21 @@ class CategoryFirstWidget extends StatelessWidget {
                                   ),
                                 ),
                                 title: Card(
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(4.0),
-                                      child: Image.asset(
-                                          products.categoryItem[index].image),
-                                    )),
-                              )
-
-                        )),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(4.0),
+                                    child: Image.asset(
+                                        products.categoryItem[index].image),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                      loop: false,
+                      pagination:
+                          SwiperPagination(margin: const EdgeInsets.all(5)),
+                      itemCount: 1),
+                ),
               ),
-            ),
-          ),
-        ));
+            ));
   }
 }

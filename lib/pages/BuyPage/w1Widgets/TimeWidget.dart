@@ -26,7 +26,7 @@ class TimeWidget extends StatelessWidget {
                 onPress: () {
                   if (valuable.time.hasData() &&
                       valuable.selectedHourTime != null){
-                    if(valuable.time.hour+valuable.selectedHourTime>20)
+                    if(valuable.time.hour+valuable.selectedHourTime!>20)
                      { Fluttertoast.showToast(
                           msg: "ساعت باید انتخاب شود",
                           textColor: Colors.white,
@@ -87,7 +87,7 @@ class TimeWidget extends StatelessWidget {
                   scrollDirection: Axis.horizontal,
                   children: List.generate(
                       9,
-                      (index) => Selector<BuyValuableNotifier, int>(
+                      (index) => Selector<BuyValuableNotifier, int?>(
                             selector: (_, changeNotifier) =>
                                 changeNotifier.selectedHourTime,
                             shouldRebuild: (previous, next) => next!=previous,

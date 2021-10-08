@@ -6,7 +6,7 @@ import 'package:dio/dio.dart';
 
 class OrdersProvider extends ChangeNotifier {
   List<Order> _orders = [];
-  bool showSpinner;
+  bool? showSpinner;
   List<Order> get orders => _orders;
 
   set orders(List<Order> order) {
@@ -14,7 +14,7 @@ class OrdersProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Order indexOfOrder(int index) {
+  Order? indexOfOrder(int index) {
     try {
       return _orders[index];
     } catch (e) {

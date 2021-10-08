@@ -17,7 +17,7 @@ import 'package:poopak_app/services/AuthProvider.dart';
 import 'package:provider/provider.dart';
 
 class NextPrevWidget extends StatelessWidget {
-  NextPrevWidget({@required this.materialKey});
+  NextPrevWidget({required this.materialKey});
 
   final GlobalKey<NavigatorState> materialKey;
 
@@ -50,7 +50,7 @@ class NextPrevWidget extends StatelessWidget {
               switch (valuable.pageCounter) {
                 case 0:
                   Navigator.push(
-                    materialKey.currentContext,
+                    materialKey.currentContext!,
                     PageTransition(
                       settings: RouteSettings(arguments: materialKey),
                       type: PageTransitionType.fade,
@@ -59,13 +59,13 @@ class NextPrevWidget extends StatelessWidget {
                         ChangeNotifierProvider(
                           create: (_) => AddressProvider(),
                         ),
-                      ], child: LocationAndTime(user.user.name)),
+                      ], child: LocationAndTime(user.user!.name)),
                     ),
                   );
                   break;
                 case 1:
                   Navigator.push(
-                    materialKey.currentContext,
+                    materialKey.currentContext!,
                     PageTransition(
                       settings: RouteSettings(arguments: materialKey),
                       type: PageTransitionType.fade,
@@ -79,7 +79,7 @@ class NextPrevWidget extends StatelessWidget {
                   break;
                 case 2:
                   Navigator.push(
-                    materialKey.currentContext,
+                    materialKey.currentContext!,
                     PageTransition(
                       settings: RouteSettings(arguments: materialKey),
                       type: PageTransitionType.fade,

@@ -27,14 +27,14 @@ class SingleWidget extends StatelessWidget {
           BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           itemBuilder: (context, index) {
 
-            return Selector<BuyValuableNotifier, String>(
+            return Selector<BuyValuableNotifier, String?>(
               selector: (_, changeNotifier) =>
                   changeNotifier.singleWidget[buildWidget['title']],
               builder: (context, value, child) {
                 return singleWidgetListTile(
                     title: choose[index],
 
-                    value: valuable.singleWidget[buildWidget['title']],
+                    value: valuable.singleWidget[buildWidget['title']]!,
                     set: () {
                       valuable.validator.remove("listTile");
 

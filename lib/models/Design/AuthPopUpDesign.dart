@@ -1,18 +1,16 @@
-
 import 'package:flutter/material.dart';
 import 'package:poopak_app/main.dart';
-import 'file:///I:/pflutter/poopak_app/lib/providers/AuthOfssetProvider.dart';
-import 'file:///I:/pflutter/poopak_app/lib/providers/ShowSpinnerProvider.dart';
+import 'package:poopak_app/providers/AuthOfssetProvider.dart';
+import 'package:poopak_app/providers/ShowSpinnerProvider.dart';
+
 import 'package:poopak_app/pages/auth/CompleteForm.dart';
-import 'file:///I:/pflutter/poopak_app/lib/pages/auth/AuthPopUp.dart';
+import 'package:poopak_app/pages/auth/AuthPopUp.dart';
 import 'package:poopak_app/pages/auth/MobileEnter.dart';
 import 'package:poopak_app/pages/auth/SignInOrSignUp.dart';
 import 'package:poopak_app/providers/signInOrSignUpProvider.dart';
 import 'package:provider/provider.dart';
 
 enum LoginType { SignIn, SignUp }
-
-
 
 class AuthPopUpDesign extends StatelessWidget {
   AuthPopUpDesign(
@@ -32,7 +30,7 @@ class AuthPopUpDesign extends StatelessWidget {
           builder: (_, notifier, child) {
             return Transform.translate(
                 offset: notifier.offset != null
-                    ? Offset((notifier.offset) * 0.3, 0)
+                    ? Offset((notifier.offset)! * 0.3, 0)
                     : Offset(0, 0),
                 child:
 //                Transform.scale(
@@ -49,18 +47,24 @@ class AuthPopUpDesign extends StatelessWidget {
                 ChangeNotifierProvider(
                   create: (context) => SpinnerShow(),
                 ),
-
               ],
-              child: MobileEnter(
-                  pageController, editingController, scaffoldKey)),
+              child:
+                  MobileEnter(pageController, editingController, scaffoldKey)),
         ),
         Consumer<PageOffsetNotifier>(
           builder: (_, notifier, child) {
             return Transform.translate(
                 offset: notifier.offset != null
-                    ? notifier.offset < ResponsiveApp().mq.size.width*0.8
-                        ? Offset(notifier.offset - ResponsiveApp().mq.size.width*0.78, 0)
-                        : Offset((notifier.offset- ResponsiveApp().mq.size.width*0.8)*0.7, 0)
+                    ? notifier.offset! < ResponsiveApp().mq.size.width * 0.8
+                        ? Offset(
+                            notifier.offset! -
+                                ResponsiveApp().mq.size.width * 0.78,
+                            0)
+                        : Offset(
+                            (notifier.offset! -
+                                    ResponsiveApp().mq.size.width * 0.8) *
+                                0.7,
+                            0)
                     : Offset(-ResponsiveApp().mq.size.width, 0),
                 child: child);
           },
@@ -68,17 +72,21 @@ class AuthPopUpDesign extends StatelessWidget {
         ),
         Consumer<SigninSignUpNotifier>(
           builder: (_, __, child) =>
-              signUpCreate.loginType == LoginType.SignUp
-                  ? child
-                  : Container(),
+              signUpCreate.loginType == LoginType.SignUp ? child! : Container(),
           child: Consumer<PageOffsetNotifier>(
             builder: (_, value, child) {
               print(value.offset);
               return Transform.translate(
-                  offset:value.offset!=null?
-                       value.offset <(ResponsiveApp().mq.size.width*0.78)*2
-                          ? Offset(value.offset-(ResponsiveApp().mq.size.width*0.8)*2, 0)
-                          : Offset(0,0):Offset((ResponsiveApp().mq.size.width*0.8)*2, 0),child: child,);
+                offset: value.offset != null
+                    ? value.offset! < (ResponsiveApp().mq.size.width * 0.78) * 2
+                        ? Offset(
+                            value.offset! -
+                                (ResponsiveApp().mq.size.width * 0.8) * 2,
+                            0)
+                        : Offset(0, 0)
+                    : Offset((ResponsiveApp().mq.size.width * 0.8) * 2, 0),
+                child: child,
+              );
             },
             child: ChangeNotifierProvider(
                 create: (context) => ValuableNotifier(),

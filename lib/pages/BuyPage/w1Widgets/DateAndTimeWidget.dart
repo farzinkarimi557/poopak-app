@@ -111,7 +111,7 @@ class DateAndTimeWidget extends StatelessWidget {
                 SizedBox(
                   width: 12,
                 ),
-                Selector<BuyValuableNotifier, int>(
+                Selector<BuyValuableNotifier, int?>(
                   selector: (_, v) => v.selectedHourTime,
                   builder: (context, value, child) =>
                       Selector<BuyValuableNotifier, Clock>(
@@ -125,7 +125,7 @@ class DateAndTimeWidget extends StatelessWidget {
                     },
                     selector: (_, va) => va.time,
                     builder: (context, _, child) {
-                      return valuable?.time?.hasData() ?? false
+                      return valuable.time.hasData()
                           ? Text(
                               "${valuable.time.showClock()} تا ${valuable.time.showClock(hour: valuable.selectedHourTime ?? 0)}",
                               style: TextStyle(color: Colors.black),

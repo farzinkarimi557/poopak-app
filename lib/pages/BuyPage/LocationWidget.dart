@@ -41,7 +41,7 @@ class LocationWidget extends StatelessWidget {
               text: "تائید آدرس",
               textColor: Colors.white,
               onPress: () {
-                if (valuable.location.isEmpty) {
+            if (valuable.location!.isEmpty) {
                   Fluttertoast.showToast(
                       msg: "ساعت باید انتخاب شود",
                       textColor: Colors.white,
@@ -129,7 +129,7 @@ class LocationWidget extends StatelessWidget {
                                 shrinkWrap: true,
                                 physics: NeverScrollableScrollPhysics(),
                                 itemBuilder: (context, index) {
-                                  return Selector<BuyValuableNotifier, String>(
+                                  return Selector<BuyValuableNotifier, String?>(
                                     selector: (_, changeNotifier) =>
                                         changeNotifier.location,
                                     builder: (_, value, __) {
@@ -164,7 +164,7 @@ class LocationWidget extends StatelessWidget {
                                                           index.toString()
                                                       ? Theme.of(context)
                                                           .accentColor
-                                                      : Colors.blueGrey[200])),
+                                                      : Colors.blueGrey.shade200)),
                                           title: FittedBox(
                                             child: Row(
                                               children: [

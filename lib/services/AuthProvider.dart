@@ -8,7 +8,7 @@ import 'package:poopak_app/models/Design/AuthPopUpDesign.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class UserServices extends ChangeNotifier {
-  User user;
+  User? user;
 
   bool _isAuthenticated = false;
 
@@ -45,7 +45,7 @@ class UserServices extends ChangeNotifier {
     if ((response.statusCode == 200 || response.statusCode == 201) &&
         returnedMassageSendPin >= 2000) {
       var checkEnteredMobileMassage = await checkEnteredMobile(mobile);
-      if (checkEnteredMobileMassage== "login") {
+      if (checkEnteredMobileMassage == "login") {
         return {
           'success': true,
           'massage': 'موبایل معتبر',
@@ -71,20 +71,17 @@ class UserServices extends ChangeNotifier {
   Future<String> checkEnteredMobile(String mobile) async {
     http.Response response;
     try {
-      response = await http
-          .get(
-            Uri.parse(
-                "https://api.json-generator.com/templates/hdjD8EyVtqR8/data",),
+      response = await http.get(
+          Uri.parse(
+            "https://api.json-generator.com/templates/hdjD8EyVtqR8/data",
+          ),
           headers: {
             "Authorization": "Bearer 71f3ii0o09eshcs49425vr8jpiz4wdlupqj9yls8"
-          }
-          )
-          .timeout(Duration(seconds: 10));
+          }).timeout(Duration(seconds: 10));
     } catch (e) {
       return "false";
     }
-    final bool checkEnteredMobile =
-        jsonDecode(response.body);
+    final bool checkEnteredMobile = jsonDecode(response.body);
     if (response.statusCode == 200 || response.statusCode == 201) {
       if (checkEnteredMobile == true) {
         return "login";
@@ -98,9 +95,9 @@ class UserServices extends ChangeNotifier {
 
   void autoAuthenticate() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final String token = prefs.getString('token');
+    final String? token = prefs.getString('token');
     if (token != null) {
-      final String mobile = prefs.getString('mobile');
+      final String? mobile = prefs.getString('mobile');
       await this.requestSignIn(mobile);
     }
   }
@@ -113,9 +110,11 @@ class UserServices extends ChangeNotifier {
     prefs.remove('mobile');
   }
 
-  saveInStorage({@required String key, @required String value}) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString(key, value);
+  saveInStorage({@required String? key, @required String? value}) async {
+    if (key != null && value != null) {
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      await prefs.setString(key, value);
+    }
   }
 
   Future<String> requestSignUp(User tempUser) async {
@@ -136,7 +135,8 @@ class UserServices extends ChangeNotifier {
     if (response.statusCode == 200 || response.statusCode == 201) {
       this.user = tempUser;
       saveInStorage(key: "token", value: returnedMassageSignUp['idToken']);
-      saveInStorage(key: "mobile", value: user.mobile);
+      saveInStorage(key: "mobile", value: user!.mobile);
+
       this.changeAuth(true);
       return "success";
     } else {
@@ -144,41 +144,39 @@ class UserServices extends ChangeNotifier {
     }
   }
 
-Future<String> requestSignIn(String mobile) async {
-  http.Response response;
+  Future<String?> requestSignIn(String? mobile) async {
+    http.Response response;
 //  todo camyar
-  try {
-    response = await http
-        .get(
-        Uri.parse(
-            "https://api.json-generator.com/templates/Cp9tr29p2gKl/data"),
-        headers: {
-          "Authorization": "Bearer 71f3ii0o09eshcs49425vr8jpiz4wdlupqj9yls8"
-        }
-        )
-        .timeout(Duration(seconds: 10));
-  } catch (e) {
-    print(e);
-    return "خطا در ارسال اطلاعات";
+    try {
+      response = await http.get(
+          Uri.parse(
+              "https://api.json-generator.com/templates/Cp9tr29p2gKl/data"),
+          headers: {
+            "Authorization": "Bearer 71f3ii0o09eshcs49425vr8jpiz4wdlupqj9yls8"
+          }).timeout(Duration(seconds: 10));
+    } catch (e) {
+      print(e);
+      return "خطا در ارسال اطلاعات";
+    }
+    final Map<String, dynamic> returnedMassageSignIn =
+        jsonDecode(response.body);
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      this.user = User(
+          mobile: returnedMassageSignIn['mobile'],
+          gender: returnedMassageSignIn['gender'] == 'man'
+              ? Gender.man
+              : Gender.woman,
+          email: returnedMassageSignIn['email'],
+          birthDay: returnedMassageSignIn['birthday'],
+          name: returnedMassageSignIn['name']);
+      saveInStorage(key: "token", value: returnedMassageSignIn['idToken']);
+      saveInStorage(
+          key: "mobile", value: returnedMassageSignIn['mobile'].toString());
+      this.changeAuth(true);
+      return "success";
+    } else {
+      return "خطا در ارسال اطلاعات";
+    }
   }
-  final Map<String, dynamic> returnedMassageSignIn =
-  jsonDecode(response.body);
-  if (response.statusCode == 200 || response.statusCode == 201) {
-    this.user = User(
-        mobile: returnedMassageSignIn['mobile'],
-        gender: returnedMassageSignIn['gender'] == 'man'
-            ? Gender.man
-            : Gender.woman,
-        email: returnedMassageSignIn['email'],
-        birthDay: returnedMassageSignIn['birthday'],
-        name: returnedMassageSignIn['name']);
-    saveInStorage(key: "token", value: returnedMassageSignIn['idToken']);
-    saveInStorage(key: "mobile", value: returnedMassageSignIn['mobile'].toString());
-    this.changeAuth(true);
-    return "success";
-  } else {
-    return "خطا در ارسال اطلاعات";
-  }
-}
 }
 //selected product

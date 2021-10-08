@@ -4,12 +4,11 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:persian_number_utility/persian_number_utility.dart';
 import 'package:poopak_app/helpers/EnsureVisible.dart';
 import 'package:poopak_app/main.dart';
-import 'file:///I:/pflutter/poopak_app/lib/providers/ShowSpinnerProvider.dart';
+import 'package:poopak_app/providers/ShowSpinnerProvider.dart';
 import 'package:poopak_app/models/Design/AuthPopUpDesign.dart';
 import 'package:poopak_app/services/AuthProvider.dart';
 import 'package:provider/provider.dart';
 import 'package:poopak_app/providers/signInOrSignUpProvider.dart';
-
 
 class MobileEnter extends StatefulWidget {
   MobileEnter(this.pageController, this.editingController, this.scaffoldKey);
@@ -28,22 +27,23 @@ class _MobileEnterState extends State<MobileEnter> {
   final _mobileFocusNode = FocusNode();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
-  Future<String> _submitForm() async {
-    if (!_formKey.currentState.validate()) {
+  Future<String?> _submitForm() async {
+    if (!_formKey.currentState!.validate()) {
       return null;
     }
-    _formKey.currentState.save();
+    _formKey.currentState!.save();
     Map<String, dynamic> successCache;
-    var userService=Provider.of<UserServices>(context,listen: false);
-    successCache = await userService.sendPin(cacheUser['mobile']);
+    var userService = Provider.of<UserServices>(context, listen: false);
+    successCache = await userService.sendPin(cacheUser['mobile']!);
 //successCache=await fakeAuth.fakeMobile(cacheUser['mobile']);
     if (successCache['success'] == true) {
       FocusScope.of(context).unfocus();
-      var loginType=Provider.of<SigninSignUpNotifier>(context,listen: false);
-      loginType.setCachePin( successCache['pin']);
+      var loginType = Provider.of<SigninSignUpNotifier>(context, listen: false);
+      loginType.setCachePin(successCache['pin']);
       print(successCache['pin']);
-      loginType.changeLoginType(successCache['isLogin']?LoginType.SignIn:LoginType.SignUp);
-      loginType.cacheNumber=successCache['mobile'];
+      loginType.changeLoginType(
+          successCache['isLogin'] ? LoginType.SignIn : LoginType.SignUp);
+      loginType.cacheNumber = successCache['mobile'];
       widget.pageController.nextPage(
           duration: Duration(milliseconds: 400), curve: Curves.linearToEaseOut);
     } else {
@@ -68,7 +68,6 @@ class _MobileEnterState extends State<MobileEnter> {
     return EnsureVisibleWhenFocused(
       focusNode: _mobileFocusNode,
       child: TextFormField(
-
         style: TextStyle(fontSize: 12),
         textAlignVertical: TextAlignVertical.center,
         textDirection: TextDirection.ltr,
@@ -79,7 +78,6 @@ class _MobileEnterState extends State<MobileEnter> {
         controller: widget.editingController,
         textAlign: TextAlign.right,
         decoration: InputDecoration(
-
             helperText: ' ',
             hintText: '۰۰۰۰ ۳۴۵ ۰۹۱۲',
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
@@ -87,7 +85,8 @@ class _MobileEnterState extends State<MobileEnter> {
             labelText: 'شماره موبایل'),
         validator: (value) {
           String buffer;
-          if (value.isEmpty) return 'لطفا یک شماره موبایل وارد نمایید';
+          if (value != null) if (value.isEmpty)
+            return 'لطفا یک شماره موبایل وارد نمایید';
           if (widget.editingController.text[0] != '0') {
             buffer = '0' + widget.editingController.text;
           } else {
@@ -98,15 +97,14 @@ class _MobileEnterState extends State<MobileEnter> {
               .toEnglishDigit()
               .isValidIranianMobileNumber());
 
-          if(!buffer
+          if (!buffer
               .extractNumber()
               .toEnglishDigit()
               .isValidIranianMobileNumber())
             return 'لطفا یک شماره موبایل صحیح وارد کنید';
-
         },
         onSaved: (newValue) {
-          cacheUser['mobile'] = newValue.toEnglishDigit();
+          cacheUser['mobile'] = newValue!.toEnglishDigit();
         },
       ),
     );
@@ -136,7 +134,7 @@ class _MobileEnterState extends State<MobileEnter> {
                       alignment: Alignment.topCenter,
                       child: Image.asset(
                         'assets/images/AuthPageVector.png',
-                        width: ResponsiveApp().mq.size.width*0.3,
+                        width: ResponsiveApp().mq.size.width * 0.3,
                       ),
                     ),
                     Container(
@@ -144,14 +142,14 @@ class _MobileEnterState extends State<MobileEnter> {
                       padding: EdgeInsets.only(top: 20),
                       child: Image.asset(
                         'assets/images/AuthPageHand.png',
-                        width: ResponsiveApp().mq.size.width*0.28,
+                        width: ResponsiveApp().mq.size.width * 0.28,
                       ),
                     ),
                     Positioned(
                         right: 5,
                         top: 5,
                         child: IconButton(
-                            icon: Icon(EvaIcons.closeOutline),
+                            icon: Icon(EvaIcons.closeCircleOutline),
                             onPressed: () {
                               Navigator.of(context).pop();
                             }))
@@ -171,22 +169,20 @@ class _MobileEnterState extends State<MobileEnter> {
                   child: Directionality(
                     textDirection: TextDirection.rtl,
                     child: Stack(
-
                       children: [
-                        Container( child: _buildMobileTextField()),
+                        Container(child: _buildMobileTextField()),
                         Positioned(
                           left: 8,
                           top: 8,
                           child: Container(
                             height: 45,
-                            width: ResponsiveApp().mq.size.width*0.22,
+                            width: ResponsiveApp().mq.size.width * 0.22,
                             child: Consumer<SpinnerShow>(
-                              builder: (_, notifier, __) =>
-                                  RaisedButton(
+                              builder: (_, notifier, __) => RaisedButton(
                                 onPressed: () async {
                                   notifier.spinChange();
                                   notifier.errorMassageShow(null);
-                                  String massage = await _submitForm();
+                                  String? massage = await _submitForm();
                                   notifier.spinChange();
                                   notifier.errorMassageShow(massage);
                                 },
@@ -207,30 +203,26 @@ class _MobileEnterState extends State<MobileEnter> {
                                     borderRadius: BorderRadius.circular(10),
                                     borderSide: BorderSide(width: 0)),
                               ),
-                              
                             ),
                           ),
                         ),
                         Positioned(
                           bottom: 1,
                           child: Consumer<SpinnerShow>(
-                              builder: (_, value, __) =>
-                                  AnimatedSwitcher(
-                                      duration: Duration(milliseconds: 500),
-                                      child: value.errorMassage != null
-                                          ? Padding(
-                                              padding: const EdgeInsets.only(
-                                                  right: 8.0),
-                                              child: Text(
-                                                value.errorMassage,
-                                                style: TextStyle(
-                                                    color: Colors.red,
-                                                    fontSize: 12),
-                                              ),
-                                            )
-                                          : Container())
-
-                          ),
+                              builder: (_, value, __) => AnimatedSwitcher(
+                                  duration: Duration(milliseconds: 500),
+                                  child: value.errorMassage != null
+                                      ? Padding(
+                                          padding:
+                                              const EdgeInsets.only(right: 8.0),
+                                          child: Text(
+                                            value.errorMassage!,
+                                            style: TextStyle(
+                                                color: Colors.red,
+                                                fontSize: 12),
+                                          ),
+                                        )
+                                      : Container())),
                         )
                       ],
                     ),

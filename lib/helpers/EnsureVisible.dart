@@ -2,13 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
-import 'package:meta/meta.dart';
 
 class EnsureVisibleWhenFocused extends StatefulWidget {
   const EnsureVisibleWhenFocused({
-    Key key,
-    @required this.child,
-    @required this.focusNode,
+    Key? key,
+    required this.child,
+    required this.focusNode,
     this.curve: Curves.ease,
     this.duration: const Duration(milliseconds: 100),
   }) : super(key: key);
@@ -55,11 +54,11 @@ class EnsureVisibleWhenFocusedState extends State<EnsureVisibleWhenFocused> {
     if (!widget.focusNode.hasFocus)
       return;
 
-    final RenderObject object = context.findRenderObject();
-    final RenderAbstractViewport viewport = RenderAbstractViewport.of(object);
+    final RenderObject object = context.findRenderObject()!;
+    final RenderAbstractViewport viewport = RenderAbstractViewport.of(object)!;
     assert(viewport != null);
 
-    ScrollableState scrollableState = Scrollable.of(context);
+    ScrollableState scrollableState = Scrollable.of(context)!;
     assert(scrollableState != null);
 
     ScrollPosition position = scrollableState.position;

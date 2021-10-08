@@ -23,7 +23,7 @@ List<Widget> countOfFloors(BuildContext context){
         scrollDirection: Axis.horizontal,
         children: List.generate(
             7,
-                (index) => Selector<BuyValuableNotifier, int>(
+                (index) => Selector<BuyValuableNotifier, int?>(
               selector: (_, changeNotifier) =>
               changeNotifier.numberOfBuildingFloors,
               builder: (context, value, child) {

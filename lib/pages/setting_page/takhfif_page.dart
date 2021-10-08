@@ -1,0 +1,53 @@
+import 'package:flutter/material.dart';
+
+class TakhfifPage extends StatelessWidget {
+  TakhfifPage({@required this.gifts, @required this.offs});
+
+  final List<String>? offs;
+  final List<String>? gifts;
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+        length: 2,
+        child: Scaffold(
+          backgroundColor: Theme.of(context).backgroundColor,
+          resizeToAvoidBottomInset: false,
+          appBar: TabBar(
+            labelColor: Colors.black,
+            tabs: [
+              Tab(
+                text: 'تخفیف ها',
+              ),
+              Tab(
+                text: 'جایزه ها',
+              )
+            ],
+            indicatorColor: Colors.black,
+            automaticIndicatorColorAdjustment: true,
+          ),
+          body: TabBarView(
+              physics: BouncingScrollPhysics(), children: [tab1(), tab2()]),
+        ));
+  }
+
+  Widget tab1() {
+    return ListView.builder(
+      shrinkWrap: true,
+
+      itemBuilder: (context, index) => ListTile(
+        title: Text(offs![index]),
+      ),
+    );
+  }
+
+  Widget tab2() {
+    return ListView.builder(
+      shrinkWrap: true,
+
+      itemBuilder: (context, index) => ListTile(
+        title: Text(gifts![index]),
+      ),
+    );
+  }
+}

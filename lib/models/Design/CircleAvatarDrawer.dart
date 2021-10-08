@@ -4,7 +4,6 @@ import 'package:poopak_app/models/Scaffolds.dart';
 import 'package:poopak_app/services/AuthProvider.dart';
 import 'package:provider/provider.dart';
 
-
 class AuthedDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -13,9 +12,9 @@ class AuthedDrawer extends StatelessWidget {
       width: double.maxFinite,
       height: 80,
       child: ListTile(
-        onTap: (){},
-        subtitle: Text(user.user.mobile),
-        title: Text(user.user.name),
+        onTap: () {},
+        subtitle: Text(user.user!.mobile),
+        title: Text(user.user!.name),
         leading: CircleAvatar(
           radius: 20,
           backgroundColor: Colors.purple,
@@ -32,9 +31,8 @@ class AuthDrawer extends StatelessWidget {
       width: double.maxFinite,
       height: 80,
       child: ListTile(
-        onTap: ()async{
-                  await customAlartDialog(context,ScaffoldKeys.homePageScaffoldKey);
-
+        onTap: () async {
+          await customAlartDialog(context, ScaffoldKeys.homePageScaffoldKey);
         },
         subtitle: Text('لطفا وارد شوید'),
         title: Text('خوش امدید!'),

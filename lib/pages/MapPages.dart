@@ -1,38 +1,33 @@
-import 'dart:convert';
 import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:flutter_map/src/geo/crs/crs.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
-import 'package:poopak_app/classes/address.dart';
-import 'package:poopak_app/helpers/ScreenSize.dart';
+
 import 'package:poopak_app/helpers/getAddress.dart';
 import 'package:poopak_app/helpers/location.dart';
 import 'package:poopak_app/main.dart';
 import 'package:poopak_app/models/location/BiggerPage.dart';
 import 'package:poopak_app/models/location/littlePage.dart';
 import 'package:poopak_app/pages/BuyPage/w1Widgets/UserNewLocationModal.dart';
-import 'package:poopak_app/providers/CityProvider.dart';
 import 'package:poopak_app/providers/MapPageProvider.dart';
 import 'package:poopak_app/providers/addressProvider.dart';
-import 'package:poopak_app/providers/buyValuebleNotifier.dart';
 import 'package:poopak_app/providers/searchLocationProvider.dart';
-import 'package:poopak_app/services/AuthProvider.dart';
 import 'package:provider/provider.dart';
 
 class MapPage extends StatelessWidget {
-  MapPage({this.selectedCityCode,this.userName});
-  final String userName;
-  final int selectedCityCode;
+  MapPage({this.selectedCityCode, this.userName});
+
+  final String? userName;
+  final int? selectedCityCode;
 
   @override
   Widget build(BuildContext context) {
-    var addressProvider=Provider.of<AddressProvider>(context,listen: false);
+    var addressProvider = Provider.of<AddressProvider>(context, listen: false);
     var valuable = Provider.of<MapPageProvider>(context, listen: false);
 
     final spinKit = SpinKitFadingCircle(
@@ -46,7 +41,6 @@ class MapPage extends StatelessWidget {
     return SafeArea(
       child: Scaffold(
         backgroundColor: Theme.of(context).backgroundColor,
-
         resizeToAvoidBottomInset: false,
         floatingActionButton: Selector<MapPageProvider, bool>(
           selector: (_, getting) => getting.gettingLocation,
@@ -77,28 +71,32 @@ class MapPage extends StatelessWidget {
                     selector: (_, verify) => verify.verifyingLocation,
                     builder: (context, value, child) => TextButton(
                       onPressed: () async {
-                        valuable.verifyingLocation = true;
-                        bool cache =
-                            await valuable.verifyLocation(selectedCityCode);
-                        valuable.verifyingLocation = false;
+                        if (selectedCityCode != null) {
+                          valuable.verifyingLocation = true;
 
-                        if (cache == true) {
-                          var address = await getAddress(
-                              lat: valuable.controller.center.latitude,
-                              long: valuable.controller.center.longitude);
-                          address["userName"]=userName;
-                          showCupertinoModalBottomSheet(
-                            expand: false,
-                            bounce: true,
-                            context: context,
-                            builder: (context) => ChangeNotifierProvider.value(
-                                value: addressProvider,
-                                child: UserNewLocationModal(address)),
-                          );
-                        } else
-                          Fluttertoast.showToast(
-                              msg: "مکان انتخاب شده با شهر شما مغایرت دارد",
-                              backgroundColor: Colors.red);
+                          bool cache =
+                              await valuable.verifyLocation(selectedCityCode!);
+                          valuable.verifyingLocation = false;
+
+                          if (cache == true) {
+                            var address = await getAddress(
+                                lat: valuable.controller.center.latitude,
+                                long: valuable.controller.center.longitude);
+                            address["userName"] = userName;
+                            showCupertinoModalBottomSheet(
+                              expand: false,
+                              bounce: true,
+                              context: context,
+                              builder: (context) =>
+                                  ChangeNotifierProvider.value(
+                                      value: addressProvider,
+                                      child: UserNewLocationModal(address)),
+                            );
+                          } else
+                            Fluttertoast.showToast(
+                                msg: "مکان انتخاب شده با شهر شما مغایرت دارد",
+                                backgroundColor: Colors.red);
+                        }
                       },
                       child: value == true
                           ? spinKit2

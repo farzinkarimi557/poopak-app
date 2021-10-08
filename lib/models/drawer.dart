@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_inner_drawer/inner_drawer.dart';
 import 'package:poopak_app/classes/drawerClass.dart';
 import 'package:poopak_app/main.dart';
-import 'file:///I:/pflutter/poopak_app/lib/providers/CurrentTabProvider.dart';
 import 'package:poopak_app/providers/drawerOffsetProvider.dart';
 import 'package:poopak_app/models/CustomShowDialog.dart';
 import 'package:poopak_app/models/Design/CircleAvatarDrawer.dart';
@@ -15,7 +14,7 @@ import 'package:poopak_app/services/AuthProvider.dart';
 import 'package:provider/provider.dart';
 
 class CustomDrawer extends StatelessWidget {
-  CustomDrawer({this.scaffold, this.innerDrawerKey, this.changeDrawerCallBack});
+  CustomDrawer({required this.scaffold,required this.innerDrawerKey,required this.changeDrawerCallBack});
 
   final Function changeDrawerCallBack;
   final Scaffold scaffold;
@@ -41,7 +40,7 @@ class CustomDrawer extends StatelessWidget {
       colorTransitionScaffold: Colors.transparent,
       colorTransitionChild: Colors.grey[200],
       boxShadow: [
-        BoxShadow(color: Colors.grey[400], offset: Offset(1, 5), blurRadius: 10)
+        BoxShadow(color: Colors.grey.shade400, offset: Offset(1, 5), blurRadius: 10)
       ],
       scale: IDOffset.horizontal(0.95),
       leftChild: ChangeNotifierProvider.value(
@@ -155,7 +154,7 @@ Widget drawerItem(
         highlightColor: Colors.transparent,
         onTap: () {
           callback(listData.index,context);
-          Scrolls.innerDrawerKey.currentState
+          Scrolls.innerDrawerKey.currentState!
               .toggle(direction: InnerDrawerDirection.start);
         },
         child: Stack(

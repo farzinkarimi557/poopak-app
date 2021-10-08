@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 
-
 class SpinnerShow extends ChangeNotifier {
   bool showSpinner;
-  String errorMassage='';
-  SpinnerShow() {
-    showSpinner = false;
-  }
+  String? errorMassage = '';
 
-  void errorMassageShow(String error){
-    errorMassage=error;
+  SpinnerShow() : showSpinner = false;
+
+  void errorMassageShow(String? error) {
+    errorMassage = error;
     notifyListeners();
   }
 

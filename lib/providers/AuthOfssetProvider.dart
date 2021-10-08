@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 
 class PageOffsetNotifier with ChangeNotifier {
-  double _offset;
+  double? _offset;
 
-  double _page;
+  double? _page;
 
   PageOffsetNotifier(PageController pageController) {
     pageController.addListener(() {
@@ -14,7 +14,7 @@ class PageOffsetNotifier with ChangeNotifier {
     });
   }
 
-  double get offset => _offset;
+  double? get offset => _offset;
 
-  double get page => _page;
+  double? get page => _page;
 }

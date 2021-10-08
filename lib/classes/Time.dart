@@ -5,7 +5,7 @@ class Clock {
   int hour;
   int minute;
 
-  Clock({ this.hour, this.minute});
+  Clock({required this.hour,required this.minute});
 
   Clock addHour(int hour){
     this.hour=(hour+this.hour)%24;

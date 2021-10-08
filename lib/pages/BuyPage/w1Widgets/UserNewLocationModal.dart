@@ -23,22 +23,22 @@ class _UserNewLocationModalState extends State<UserNewLocationModal> {
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
-  TextEditingController address;
+  late TextEditingController address;
 
-  TextEditingController provence;
+  late TextEditingController provence;
 
-  TextEditingController city;
+  late TextEditingController city;
 
-  TextEditingController postalCode;
+  late TextEditingController postalCode;
 
-  TextEditingController pelak;
+  late TextEditingController pelak;
 
-  TextEditingController userName;
-  Future<String> _submitForm() async {
-    if (!_formKey.currentState.validate()) {
+  late TextEditingController userName;
+  Future<String?> _submitForm() async {
+    if (!_formKey.currentState!.validate()) {
       return null;
     }
-    _formKey.currentState.save();
+    _formKey.currentState!.save();
     Map<String, dynamic> successCache;
     var userService=Provider.of<AddressProvider>(context,listen: false);
 //    successCache = await userService.sendPin(cacheUser['mobile']);
@@ -63,12 +63,12 @@ class _UserNewLocationModalState extends State<UserNewLocationModal> {
 //      return;
 //    }
   }  Widget _buildTextField(
-      {@required TextEditingController controller,
-      @required String hint,
-      @required String label,
-      @required Icon icon,
-      @required Function validator,
-      @required TextInputAction textInputAction,
+      {@required TextEditingController? controller,
+      @required String? hint,
+      @required String? label,
+      @required Icon? icon,
+      @required  String? Function(String?)? validator,
+      @required TextInputAction? textInputAction,
       int line = 1}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0),
@@ -150,7 +150,7 @@ class _UserNewLocationModalState extends State<UserNewLocationModal> {
                         hint: 'کردستان',
                         label: 'استان',
                         validator: (value) {
-                          if (value.isEmpty)
+                          if (value!.isEmpty)
                             return 'لطفا یک استان را وارد کنید';
                         },
                         textInputAction: TextInputAction.next),
@@ -160,7 +160,7 @@ class _UserNewLocationModalState extends State<UserNewLocationModal> {
                         hint: 'مریوان',
                         label: 'شهر',
                         validator: (value) {
-                          if (value.isEmpty) return 'لطفا یک شهر را وارد کنید';
+                          if (value!.isEmpty) return 'لطفا یک شهر را وارد کنید';
                         },
                         textInputAction: TextInputAction.next),
                     _buildTextField(
@@ -170,7 +170,7 @@ class _UserNewLocationModalState extends State<UserNewLocationModal> {
                         label: 'آدرس',
                         line: 2,
                         validator: (value) {
-                          if (value.isEmpty)
+                          if (value!.isEmpty)
                             return 'لطفا یک آدرس صحیح وارد کنید';
                         },
                         textInputAction: TextInputAction.next),
@@ -180,7 +180,7 @@ class _UserNewLocationModalState extends State<UserNewLocationModal> {
                         hint: '123',
                         label: 'پلاک',
                         validator: (value) {
-                          if (value.isEmpty) return 'لطفا یک پلاک را وارد کنید';
+                          if (value!.isEmpty) return 'لطفا یک پلاک را وارد کنید';
                         },
                         textInputAction: TextInputAction.next),
                     _buildTextField(
@@ -189,7 +189,7 @@ class _UserNewLocationModalState extends State<UserNewLocationModal> {
                         hint: '1234567890',
                         label: 'گد پستی',
                         validator: (value) {
-                          if (value.isEmpty && value.length == 10)
+                          if (value!.isEmpty && value.length == 10)
                             return 'لطفا یک کد پستی را وارد کنید';
                         },
                         textInputAction: TextInputAction.next),
@@ -199,7 +199,7 @@ class _UserNewLocationModalState extends State<UserNewLocationModal> {
                         hint: 'محمد محمدی',
                         label: 'نام و نام خانوادگی',
                         validator: (value) {
-                          if (value.isEmpty) return 'وارد کردن نام الزامی است';
+                          if (value!.isEmpty) return 'وارد کردن نام الزامی است';
                         },
                         textInputAction: TextInputAction.done),
                     Container(
@@ -233,6 +233,6 @@ extension Utility on BuildContext {
   void nextEditableTextFocus() {
     do {
       FocusScope.of(this).nextFocus();
-    } while (FocusScope.of(this).focusedChild.context.widget is! EditableText);
+    } while (FocusScope.of(this).focusedChild!.context!.widget is! EditableText);
   }
 }

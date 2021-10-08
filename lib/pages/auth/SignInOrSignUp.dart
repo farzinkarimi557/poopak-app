@@ -2,9 +2,6 @@ import 'dart:async';
 
 import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:poopak_app/helpers/pinField.dart';
 import 'package:poopak_app/providers/signInOrSignUpProvider.dart';
 
@@ -30,10 +27,10 @@ class _SignInOrSignUpState extends State<SignInOrSignUp> {
   Future<void> _submitForm() async {
     var errorCheck = Provider.of<SigninSignUpNotifier>(context, listen: false);
     var userService = Provider.of<UserServices>(context, listen: false);
-    if (!formKey.currentState.validate()) {
+    if (!formKey.currentState!.validate()) {
       return null;
     }
-    formKey.currentState.save();
+    formKey.currentState!.save();
     if (errorCheck.loginType == LoginType.SignIn) {
       var response = await userService.requestSignIn(errorCheck.cacheNumber);
       if (response == "success" &&

@@ -11,10 +11,10 @@ enum DrawerIndex {
 
 class DrawerList {
   DrawerList({
-    this.isAssetsImage = false,
+     this.isAssetsImage = false,
     this.labelName = '',
-    this.icon,
-    this.index,
+    required this.icon,
+    required this.index,
     this.imageName = '',
   });
 

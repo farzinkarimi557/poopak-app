@@ -49,9 +49,9 @@ class BuyPage extends StatefulWidget {
 
 class _BuyPageState extends State<BuyPage> with SingleTickerProviderStateMixin {
   GlobalKey<NavigatorState> materialKey = GlobalKey<NavigatorState>();
-  List<dynamic> singleSelect;
-  List<dynamic> multiSelect;
-  int initialPage;
+  late List<dynamic> singleSelect;
+  late List<dynamic> multiSelect;
+  late int initialPage;
   ScrollController scrollController = ScrollController();
 
   @override
@@ -64,7 +64,7 @@ class _BuyPageState extends State<BuyPage> with SingleTickerProviderStateMixin {
     var valuable = Provider.of<BuyValuableNotifier>(context, listen: false);
 
     // <<<<< Note this change for the return type
-    List listings = List<Widget>();
+    List<Widget> listings = [];
     var temp = isSingle ? singleSelect : multiSelect;
 
     for (int i = 0; i < temp.length; i++) {
@@ -81,8 +81,8 @@ class _BuyPageState extends State<BuyPage> with SingleTickerProviderStateMixin {
         Consumer<BuyValuableNotifier>(
           builder: (_, __, ___) {
             int bufferSize = isSingle
-                ? valuable.singleWidget[temp[i]['title']].length
-                : valuable.multiSelectWidget[temp[i]['title']].length;
+                ? valuable.singleWidget[temp[i]['title']]!.length
+                : valuable.multiSelectWidget[temp[i]['title']]!.length;
             return Card(
               margin: EdgeInsets.all(6),
               shape: RoundedRectangleBorder(
@@ -121,7 +121,7 @@ class _BuyPageState extends State<BuyPage> with SingleTickerProviderStateMixin {
                           color: Colors.grey,
                         ),
                   onTap: () {
-                    return showCupertinoModalBottomSheet(
+                    showCupertinoModalBottomSheet(
                       expand: false,
                       context: context,
                       builder: (context) => Container(
@@ -206,8 +206,8 @@ class _BuyPageState extends State<BuyPage> with SingleTickerProviderStateMixin {
           child: WillPopScope(
             onWillPop: () {
               valuable.pageCounter--;
-              materialKey.currentState.canPop()
-                  ? materialKey.currentState.pop()
+              materialKey.currentState!.canPop()
+                  ? materialKey.currentState!.pop()
                   : Navigator.of(context).pop();
               return Future.value(false);
             },

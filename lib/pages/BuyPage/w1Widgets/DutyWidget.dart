@@ -26,7 +26,7 @@ List<Widget> workerNumber(BuildContext context){
         scrollDirection: Axis.horizontal,
         children: List.generate(
             3,
-                (index) => Selector<BuyValuableNotifier, int>(
+                (index) => Selector<BuyValuableNotifier, int?>(
               selector: (_, changeNotifier) =>
               changeNotifier.selectedCountOfProf,
               builder: (context, value, child) {
