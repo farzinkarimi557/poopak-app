@@ -12,7 +12,7 @@ class ProductsProvider extends ChangeNotifier {
   List<CategoryItem> categoryItem = [];
   bool showSpinner = true;
 
-  Future<Null> getProducts() async {
+  Future<void> getProducts() async {
     showSpinner = true;
     http.Response response;
     try {

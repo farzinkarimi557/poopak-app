@@ -5,7 +5,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:geolocator/geolocator.dart';
+import 'package:location/location.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 import 'package:poopak_app/helpers/getAddress.dart';
@@ -51,10 +51,12 @@ class MapPage extends StatelessWidget {
               FloatingActionButton(
                 onPressed: () async {
                   valuable.gettingLocation = true;
-                  Position cache = await determinePosition();
+                  LocationData? cache = await getLoc();
                   valuable.gettingLocation = false;
-                  valuable.controller
-                      .move(LatLng(cache.latitude, cache.longitude), 10);
+                  if (cache == null)
+                    return;
+                    valuable.controller
+                        .move(LatLng(cache.latitude!, cache.longitude!), 10);
                 },
                 child: value ? spinKit : Icon(Icons.my_location),
               ),

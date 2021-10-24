@@ -14,7 +14,10 @@ import 'package:poopak_app/services/AuthProvider.dart';
 import 'package:provider/provider.dart';
 
 class CustomDrawer extends StatelessWidget {
-  CustomDrawer({required this.scaffold,required this.innerDrawerKey,required this.changeDrawerCallBack});
+  CustomDrawer(
+      {required this.scaffold,
+      required this.innerDrawerKey,
+      required this.changeDrawerCallBack});
 
   final Function changeDrawerCallBack;
   final Scaffold scaffold;
@@ -40,7 +43,8 @@ class CustomDrawer extends StatelessWidget {
       colorTransitionScaffold: Colors.transparent,
       colorTransitionChild: Colors.grey[200],
       boxShadow: [
-        BoxShadow(color: Colors.grey.shade400, offset: Offset(1, 5), blurRadius: 10)
+        BoxShadow(
+            color: Colors.grey.shade400, offset: Offset(1, 5), blurRadius: 10)
       ],
       scale: IDOffset.horizontal(0.95),
       leftChild: ChangeNotifierProvider.value(
@@ -88,7 +92,7 @@ class DrawerDesign extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-          resizeToAvoidBottomInset: false,
+        resizeToAvoidBottomInset: false,
         body: Container(
             padding: EdgeInsets.only(top: 10),
             height: ResponsiveApp().mq.size.height - 50,
@@ -153,7 +157,7 @@ Widget drawerItem(
         splashColor: Colors.grey.withOpacity(0.1),
         highlightColor: Colors.transparent,
         onTap: () {
-          callback(listData.index,context);
+          callback(listData.index, context);
           Scrolls.innerDrawerKey.currentState!
               .toggle(direction: InnerDrawerDirection.start);
         },
@@ -167,7 +171,10 @@ Widget drawerItem(
                   return drawerOffset.page == listData.index
                       ? Transform(
                           transform: Matrix4.translationValues(
-                              (ResponsiveApp().mq.size.width * 0.55) - (notifier.offset * ResponsiveApp().mq.size.width / 2),
+                              (ResponsiveApp().mq.size.width * 0.55) -
+                                  (notifier.offset *
+                                      ResponsiveApp().mq.size.width /
+                                      2),
                               0.0,
                               0.0),
                           child: child,
@@ -186,7 +193,7 @@ Widget blueBoxAroundSelceted(BuildContext context) {
   return Padding(
     padding: EdgeInsets.only(top: 8, bottom: 8),
     child: Container(
-      width: ResponsiveApp().mq.size.width* 0.5,
+      width: ResponsiveApp().mq.size.width * 0.5,
       height: 46,
       decoration: BoxDecoration(
         color: Colors.blue.withOpacity(0.2),

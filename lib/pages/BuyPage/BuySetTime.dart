@@ -1,7 +1,5 @@
 import 'dart:ui';
-import 'package:date_time_picker/date_time_picker.dart';
-import 'package:animations/animations.dart';
-import 'package:dotted_border/dotted_border.dart';
+
 import 'package:dotted_line/dotted_line.dart';
 import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:expansion_tile_card/expansion_tile_card.dart';
@@ -9,16 +7,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
-import 'package:page_transition/page_transition.dart';
-import 'package:poopak_app/classes/address.dart';
 
-import 'package:poopak_app/helpers/DateLine.dart';
-import 'package:poopak_app/helpers/ScreenSize.dart';
-import 'package:poopak_app/helpers/TimePicker.dart';
-import 'package:poopak_app/helpers/const.dart';
 import 'package:poopak_app/classes/Products.dart';
-import 'package:poopak_app/helpers/monthNumberToString.dart';
-import 'package:poopak_app/helpers/selectDate.dart';
+import 'package:poopak_app/helpers/const.dart';
+
 import 'package:poopak_app/main.dart';
 import 'package:poopak_app/pages/BuyPage/LocationWidget.dart';
 import 'package:poopak_app/pages/BuyPage/MultiSelectWidget.dart';
@@ -126,19 +118,36 @@ class _BuyPageState extends State<BuyPage> with SingleTickerProviderStateMixin {
                       context: context,
                       builder: (context) => Container(
                         height: ResponsiveApp().mq.size.height * 0.5,
-                        child: SingleChildScrollView(
-                          child: Column(
-                            children: [
-                              ChangeNotifierProvider.value(
+                        child: Directionality(
+                          textDirection: TextDirection.rtl,
+                          child: Scaffold(
+                            appBar: AppBar(
+                              title: Text(
+                                temp[i]["title"].toString(),
+
+                              ),
+                              elevation: 0,
+                              backgroundColor: Colors.transparent,
+                              foregroundColor: Colors.black,
+                              centerTitle: true,
+                            ),
+                            bottomNavigationBar: nextPrevButton(
+                                onPress: () => Navigator.pop(context),
+                                color: Theme.of(context).accentColor,
+                                textColor: Colors.white,
+                                text: "تایید"),
+                            body: SingleChildScrollView(
+                              child: ChangeNotifierProvider.value(
                                 value: valuable,
-                                child: Directionality(
-                                  textDirection: TextDirection.rtl,
+                                child: Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 16),
                                   child: isSingle
                                       ? SingleWidget(temp, i)
                                       : MultiSelectWidget(temp, i),
                                 ),
                               ),
-                            ],
+                            ),
                           ),
                         ),
                       ),

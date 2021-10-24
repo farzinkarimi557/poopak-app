@@ -44,7 +44,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
         .getCities()
         .then((value) => products.listProducts.isEmpty
             ? products.getProducts().then((value) {
-                return animationController.forward().catchError((e) {
+                animationController.forward().catchError((e) {
                   print(e);
                 });
               })
@@ -139,8 +139,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                           childAspectRatio: 16 / 9,
                           crossAxisCount: 3,
                           children: [
-
-
                             Container(
                               margin:
                                   const EdgeInsets.symmetric(horizontal: 8.0),
@@ -432,10 +430,12 @@ class ListShow extends StatelessWidget {
     var user = Provider.of<UserServices>(context, listen: false);
 
     return GestureDetector(
-      onTap: () => Navigator.of(context).push(MaterialPageRoute(
-        builder: (context) => ChangeNotifierProvider.value(
-            value: user, child: ProductPeek(product)),
-      )),
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (context) => ChangeNotifierProvider.value(
+              value: user, child: ProductPeek(product)),
+        ),
+      ),
       child: AnimatedBuilder(
         animation: animationController,
         builder: (context, child) {
@@ -470,6 +470,11 @@ class ListShow extends StatelessWidget {
                               child: Image.network(
                                 product.image,
                                 fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => Center(
+                                    child: Icon(
+                                  FontAwesomeIcons.images,
+                                  color: Colors.red.shade900,
+                                )),
                               ),
                             ),
                             Expanded(

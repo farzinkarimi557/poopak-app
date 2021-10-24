@@ -35,9 +35,10 @@ class UserServices extends ChangeNotifier {
           .get(
             Uri.parse(
                 'https://raygansms.com/SendMessageWithCode.ashx?Username=farzinkarimi&Password=1539574862&Mobile=$mobile&Message=$message/'),
+
           )
           .timeout(Duration(seconds: 5));
-      print(response.body);
+      print("${response.body}sdfjk");
     } catch (e) {
       return {'success': false, 'massage': 'خطا در اتصال'};
     }
@@ -47,6 +48,7 @@ class UserServices extends ChangeNotifier {
       var checkEnteredMobileMassage = await checkEnteredMobile(mobile);
       if (checkEnteredMobileMassage == "login") {
         return {
+          "mobile":mobile,
           'success': true,
           'massage': 'موبایل معتبر',
           'isLogin': true,
@@ -54,6 +56,7 @@ class UserServices extends ChangeNotifier {
         };
       } else if (checkEnteredMobileMassage == "signup") {
         return {
+          "mobile":mobile,
           'success': true,
           'massage': 'موبایل معتبر',
           'isLogin': false,
@@ -81,7 +84,7 @@ class UserServices extends ChangeNotifier {
     } catch (e) {
       return "false";
     }
-    final bool checkEnteredMobile = jsonDecode(response.body);
+    final bool checkEnteredMobile = jsonDecode(response.body)[0];
     if (response.statusCode == 200 || response.statusCode == 201) {
       if (checkEnteredMobile == true) {
         return "login";
@@ -120,12 +123,12 @@ class UserServices extends ChangeNotifier {
   Future<String> requestSignUp(User tempUser) async {
     http.Response response;
     try {
-      response = await http
-          .post(
-              Uri.parse(
-                  "http://www.json-generator.com/api/json/get/cfGpSwsnkO?indent=2"),
-              body: tempUser)
-          .timeout(Duration(seconds: 10));
+      response = await http.get(
+          Uri.parse(
+              "https://api.json-generator.com/templates/Cp9tr29p2gKl/data"),
+          headers: {
+            "Authorization": "Bearer 71f3ii0o09eshcs49425vr8jpiz4wdlupqj9yls8"
+          }).timeout(Duration(seconds: 10));
     } catch (e) {
       print(e);
       return "خطا در ارسال اطلاعات";
@@ -133,7 +136,14 @@ class UserServices extends ChangeNotifier {
     final Map<String, dynamic> returnedMassageSignUp =
         jsonDecode(response.body);
     if (response.statusCode == 200 || response.statusCode == 201) {
-      this.user = tempUser;
+      this.user = User(
+          mobile: returnedMassageSignUp['mobile'].toString(),
+          gender: returnedMassageSignUp['gender'] == 'man'
+              ? Gender.man
+              : Gender.woman,
+          email: returnedMassageSignUp['email'],
+          birthDay: returnedMassageSignUp['birthday'],
+          name: returnedMassageSignUp['name']);
       saveInStorage(key: "token", value: returnedMassageSignUp['idToken']);
       saveInStorage(key: "mobile", value: user!.mobile);
 
@@ -162,7 +172,7 @@ class UserServices extends ChangeNotifier {
         jsonDecode(response.body);
     if (response.statusCode == 200 || response.statusCode == 201) {
       this.user = User(
-          mobile: returnedMassageSignIn['mobile'],
+          mobile: returnedMassageSignIn['mobile'].toString(),
           gender: returnedMassageSignIn['gender'] == 'man'
               ? Gender.man
               : Gender.woman,

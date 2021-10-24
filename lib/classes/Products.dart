@@ -23,7 +23,7 @@ class ProductItem {
     title = parsedJson['title'];
     image = parsedJson['image'];
     key = parsedJson["key"] as int;
-    fullDetails = parsedJson['fullDetails'];
+    fullDetails = parsedJson['details'];
     index = int.parse(parsedJson['index']);
     option = parsedJson['options'];
   }

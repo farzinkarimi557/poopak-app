@@ -1,8 +1,10 @@
 import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:persian_datetime_picker/persian_datetime_picker.dart';
 import 'package:persian_number_utility/persian_number_utility.dart';
+import 'package:poopak_app/classes/user.dart';
 import 'package:poopak_app/helpers/const.dart';
 import 'package:poopak_app/main.dart';
 import 'package:poopak_app/services/AuthProvider.dart';
@@ -28,9 +30,10 @@ class ValuableNotifier extends ChangeNotifier {
 }
 
 class CompleteForm extends StatefulWidget {
-  CompleteForm(this.mobileNumber);
+  CompleteForm(this.mobileNumber, this.ctx);
 
   final String mobileNumber;
+  final BuildContext ctx;
 
   @override
   _CompleteFormState createState() => _CompleteFormState();
@@ -49,18 +52,19 @@ class _CompleteFormState extends State<CompleteForm> {
       return;
     }
     _formKey.currentState!.save();
-    Map<String, dynamic> cache={};
+    String cache = "";
     var valuable = Provider.of<ValuableNotifier>(context, listen: false);
     var userService = Provider.of<UserServices>(context, listen: false);
 
-//    cache = await userService.sendRequastSignUp(emailController.text, nameController.text,valuable._date=='تاریخ تولد'?'':valuable._date,this.mobileNumber);
-    if (cache['success'] == true) {
-      Navigator.of(context).pop();
+   cache= await userService.requestSignUp(User(
+        email: emailController.text,
+        name: nameController.text,
+        birthDay: valuable._date == 'تاریخ تولد' ? '' : valuable._date,
+        mobile: widget.mobileNumber));
+    if (cache == "success") {
+      Navigator.of(widget.ctx).pop();
     } else {
-      SnackBar m = SnackBar(
-        content: Text(cache['message'].toString()),
-        backgroundColor: Colors.white,
-      );
+      Fluttertoast.showToast(msg: cache);
     }
   }
 
@@ -83,6 +87,7 @@ class _CompleteFormState extends State<CompleteForm> {
       child: Directionality(
         textDirection: TextDirection.rtl,
         child: Form(
+          key: _formKey,
           child: SingleChildScrollView(
             child: Container(
               height: ResponsiveApp().mq.size.width * 0.99,
@@ -107,7 +112,8 @@ class _CompleteFormState extends State<CompleteForm> {
                             labelText: 'نام و نام خانوادگی'),
                         focusNode: focusNodeName,
                         validator: (value) {
-                          if (value!.length < 5) return 'اسم وارد شده صحیح نیست';
+                          if (value!.length < 5)
+                            return 'اسم وارد شده صحیح نیست';
                         },
                         controller: nameController,
                       ),
@@ -289,7 +295,7 @@ class _CompleteFormState extends State<CompleteForm> {
                                   color: Theme.of(context).accentColor,
                                   borderRadius: BorderRadius.circular(10)),
                               child: TextButton(
-                                onPressed: () {},
+                                onPressed: _submitForm,
                                 child: Text(
                                   'ثبت نام',
                                   style: TextStyle(color: Colors.white),

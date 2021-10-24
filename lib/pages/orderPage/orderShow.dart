@@ -131,8 +131,8 @@ class _OrderShowState extends State<OrderShow> {
                     child: FlutterMap(
                       mapController: controller,
                       options: MapOptions(
-                          center: LatLng(widget._order.location.latitude,
-                              widget._order.location.longitude)),
+                          center: LatLng(widget._order.location.latitude!,
+                              widget._order.location.longitude!)),
                       layers: [
                         TileLayerOptions(
                             urlTemplate:

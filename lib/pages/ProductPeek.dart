@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:poopak_app/classes/Products.dart';
 import 'package:poopak_app/main.dart';
 import 'package:poopak_app/pages/BuyPage/BuySetTime.dart';
@@ -31,9 +32,12 @@ class ProductPeek extends StatelessWidget {
                     background: Container(
                       color: Theme.of(context).accentColor,
                       child: FadeInImage.assetNetwork(
+
                         placeholder: 'assets/images/grey.jpg',
                         fit: BoxFit.cover,
                         placeholderCacheHeight: 230,
+                        imageErrorBuilder: (_,__,___)=>Center(child: Icon(FontAwesomeIcons.images),),
+
                         fadeInCurve: Curves.easeOutSine,
                         placeholderCacheWidth:
                             (ResponsiveApp().mq.size.width).toInt(),

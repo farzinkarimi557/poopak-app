@@ -18,38 +18,33 @@ class MultiSelectWidget extends StatelessWidget {
     List<dynamic> choose = buildWidget['choose'];
     return Directionality(
       textDirection: TextDirection.rtl,
-      child: Container(
-        child: Container(
+      child: ListView.builder(
+        shrinkWrap: true,
+        physics:
+            BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+        itemBuilder: (context, index) {
+          return Selector<BuyValuableNotifier, int>(
+            selector: (_, changeNotifier) => changeNotifier
+                .multiSelectWidget[buildWidget['title']]!.length,
+            builder: (context, value, child) {
+              return multiWidgetListTile(
+                  title: choose[index],
+                  value: valuable.multiSelectWidget[buildWidget['title']]!,
+                  set: () {
+                    valuable.validator.remove("listTile");
+                    valuable.multiSelectWidgetSet(
+                        choose[index], buildWidget['title']);
+                  },
+                  delete: () {
+                    valuable.validator.add("listTile");
 
-          child: ListView.builder(
-            shrinkWrap: true,
-            physics:
-                BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-            itemBuilder: (context, index) {
-              return Selector<BuyValuableNotifier, int>(
-                selector: (_, changeNotifier) => changeNotifier
-                    .multiSelectWidget[buildWidget['title']]!.length,
-                builder: (context, value, child) {
-                  return multiWidgetListTile(
-                      title: choose[index],
-                      value: valuable.multiSelectWidget[buildWidget['title']]!,
-                      set: () {
-                        valuable.validator.remove("listTile");
-                        valuable.multiSelectWidgetSet(
-                            choose[index], buildWidget['title']);
-                      },
-                      delete: () {
-                        valuable.validator.add("listTile");
-
-                        valuable.multiSelectWidgetDelete(
-                            choose[index], buildWidget['title']);
-                      });
-                },
-              );
+                    valuable.multiSelectWidgetDelete(
+                        choose[index], buildWidget['title']);
+                  });
             },
-            itemCount: choose.length,
-          ),
-        ),
+          );
+        },
+        itemCount: choose.length,
       ),
     );
   }

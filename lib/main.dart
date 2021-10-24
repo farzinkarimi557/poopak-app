@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:poopak_app/pages/BuyPage/BuySetTime.dart';
-import 'package:poopak_app/providers/CityProvider.dart';
+
 import 'package:poopak_app/providers/CurrentTabProvider.dart';
-import 'package:poopak_app/providers/FirstPageOffsetProvider.dart';
-import 'package:poopak_app/providers/buyValuebleNotifier.dart';
+
 import 'package:poopak_app/providers/drawerOffsetProvider.dart';
+import 'package:poopak_app/routes/setting_route.gr.dart';
 import 'providers/CurrentTabProvider.dart';
 import 'package:poopak_app/pages/FirstPage.dart';
-import 'package:poopak_app/providers/ProductService.dart';
 import 'package:poopak_app/services/AuthProvider.dart';
 import 'package:provider/provider.dart';
 
@@ -21,6 +19,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+
         theme: ThemeData(
           primaryColor: Color(0xFF5f51ba),
           backgroundColor: Colors.blueGrey[50],

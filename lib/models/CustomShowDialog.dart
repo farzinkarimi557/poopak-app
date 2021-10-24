@@ -6,7 +6,7 @@ import 'package:poopak_app/services/AuthProvider.dart';
 import 'package:provider/provider.dart';
 
 Future<void> customAlartDialog(
-    BuildContext context, final GlobalKey<ScaffoldState> scaffoldKey) async {
+    BuildContext context) async {
   var userService = Provider.of<UserServices>(context, listen: false);
   await showGeneralDialog(
     context: context,
@@ -24,7 +24,7 @@ Future<void> customAlartDialog(
     ),
     pageBuilder: (context, animation, secondaryAnimation) =>
         ChangeNotifierProvider.value(
-      child: AuthBuild(scaffoldKey),
+      child: AuthBuild(),
       value: userService,
     ),
   );

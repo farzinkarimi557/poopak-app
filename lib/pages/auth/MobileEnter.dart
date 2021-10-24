@@ -1,9 +1,11 @@
 import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:page_transition/page_transition.dart';
 import 'package:persian_number_utility/persian_number_utility.dart';
 import 'package:poopak_app/helpers/EnsureVisible.dart';
 import 'package:poopak_app/main.dart';
+import 'package:poopak_app/pages/auth/SignInOrSignUp.dart';
 import 'package:poopak_app/providers/ShowSpinnerProvider.dart';
 import 'package:poopak_app/models/Design/AuthPopUpDesign.dart';
 import 'package:poopak_app/services/AuthProvider.dart';
@@ -11,12 +13,11 @@ import 'package:provider/provider.dart';
 import 'package:poopak_app/providers/signInOrSignUpProvider.dart';
 
 class MobileEnter extends StatefulWidget {
-  MobileEnter(this.pageController, this.editingController, this.scaffoldKey);
-
-  final GlobalKey<ScaffoldState> scaffoldKey;
+  MobileEnter(this.keyOne, this.editingController,this.ctx);
 
   final TextEditingController editingController;
-  final PageController pageController;
+  final GlobalKey<NavigatorState> keyOne;
+  final BuildContext ctx;
 
   @override
   _MobileEnterState createState() => _MobileEnterState();
@@ -43,9 +44,12 @@ class _MobileEnterState extends State<MobileEnter> {
       print(successCache['pin']);
       loginType.changeLoginType(
           successCache['isLogin'] ? LoginType.SignIn : LoginType.SignUp);
+
       loginType.cacheNumber = successCache['mobile'];
-      widget.pageController.nextPage(
-          duration: Duration(milliseconds: 400), curve: Curves.linearToEaseOut);
+      widget.keyOne.currentState!.push(
+        PageTransition(
+            child: SignInOrSignUp(widget.keyOne,widget.ctx), type: PageTransitionType.leftToRight),
+      );
     } else {
       return successCache['massage'];
     }

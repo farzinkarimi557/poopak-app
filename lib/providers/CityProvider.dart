@@ -37,7 +37,7 @@ class CityProvider extends ChangeNotifier {
     } catch (e) {
       print(e);
       notifyListeners();
-      return;
+      return ;
     }
     if (response.body.isNotEmpty) {
       final parsedCities =

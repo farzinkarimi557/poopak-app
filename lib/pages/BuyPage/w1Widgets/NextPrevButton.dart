@@ -41,8 +41,7 @@ class NextPrevWidget extends StatelessWidget {
               }
               if (user.user == null) {
                 Fluttertoast.showToast(msg: "ابتدا وارد شوید");
-                await customAlartDialog(
-                    context, ScaffoldKeys.homePageScaffoldKey);
+                await customAlartDialog(context);
 
                 return;
               }
