@@ -3,7 +3,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:poopak_app/classes/address.dart';
 import 'package:poopak_app/helpers/EnsureVisible.dart';
 import 'package:poopak_app/helpers/ScreenSize.dart';
-import 'package:poopak_app/main.dart';
+import '../../../view/main.dart';
 import 'package:poopak_app/providers/addressProvider.dart';
 import 'package:poopak_app/services/AuthProvider.dart';
 import 'package:provider/provider.dart';

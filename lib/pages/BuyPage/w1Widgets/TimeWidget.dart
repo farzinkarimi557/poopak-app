@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:poopak_app/helpers/TimePicker.dart';
 import 'package:poopak_app/helpers/const.dart';
-import 'package:poopak_app/main.dart';
+import '../../../view/main.dart';
 import 'package:poopak_app/providers/buyValuebleNotifier.dart';
 import 'package:provider/provider.dart';
 

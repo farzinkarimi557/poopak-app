@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:poopak_app/main.dart';
+import '../../view/main.dart';
 import 'package:poopak_app/providers/AuthOfssetProvider.dart';
 import 'package:poopak_app/providers/ShowSpinnerProvider.dart';
 

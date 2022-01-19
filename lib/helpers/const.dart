@@ -62,7 +62,7 @@ Widget buildingSelect(
 }
 
 Widget timeButtonSelect(
-    { int? value,
+    {int? value,
     required int index,
     required String type,
     required Function set}) {
@@ -94,16 +94,16 @@ Widget timeButtonSelect(
 }
 
 Widget genderSelect({
-  required var value,
+  required String value,
   required String title,
-  required var gender,
   required IconData icon,
   required Function set,
 }) {
+  final bool boolean = value == title;
   return AnimatedContainer(
     decoration: BoxDecoration(
-      border: value == gender ? selectedGenderBorder : unselectedGenderBorder,
-      color: value == gender ? Colors.deepPurple : Colors.transparent,
+      border: boolean ? selectedGenderBorder : unselectedGenderBorder,
+      color: boolean ? Colors.deepPurple : Colors.transparent,
       borderRadius: BorderRadius.circular(15),
     ),
     duration: Duration(milliseconds: 200),
@@ -112,7 +112,7 @@ Widget genderSelect({
         children: [
           Icon(
             icon,
-            color: value == gender ? Colors.white : Colors.grey,
+            color: boolean ? Colors.white : Colors.grey,
             size: 45,
           ),
           FittedBox(
@@ -120,14 +120,14 @@ Widget genderSelect({
               title,
               style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: value == gender ? Colors.white : Colors.grey,
+                  color: boolean ? Colors.white : Colors.grey,
                   fontSize: 18),
             ),
           ),
         ],
       ),
       onPressed: () {
-        if (value == gender)
+        if (boolean)
           return null;
         else
           set();
@@ -181,7 +181,7 @@ Widget genderSelectCustomer(
 
 Widget serviceTypeTime({
   required BuildContext context,
-   TypeTime? value,
+  TypeTime? value,
   required String title,
   required TypeTime type,
   required IconData icon,
@@ -249,7 +249,7 @@ Widget singleWidgetListTile({
           style: TextStyle(
               fontWeight: FontWeight.bold,
               color: value == title ? Colors.white : Colors.grey,
-              fontSize: 16),
+              fontSize: 12),
         ),
       ),
       onPressed: () {
@@ -269,8 +269,8 @@ Widget multiWidgetListTile(
     required List<String> value}) {
   return AnimatedContainer(
     margin: value.contains(title)
-        ? EdgeInsets.only(bottom: 5, top: 5, right: 20, left: 20)
-        : EdgeInsets.only(bottom: 6, top: 6, right: 36, left: 36),
+        ? EdgeInsets.only(bottom: 5, top: 5, right: 30, left: 30)
+        : EdgeInsets.only(bottom: 6, top: 6, right: 48, left: 48),
     decoration: BoxDecoration(
       border:
           value.contains(title) ? selectedGenderBorder : unselectedGenderBorder,
@@ -285,7 +285,7 @@ Widget multiWidgetListTile(
           style: TextStyle(
               fontWeight: FontWeight.bold,
               color: value.contains(title) ? Colors.white : Colors.grey,
-              fontSize: 16),
+              fontSize: 12),
         ),
       ),
       onPressed: () {

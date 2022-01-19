@@ -2,7 +2,7 @@ import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:poopak_app/main.dart';
+import '../../view/main.dart';
 import 'package:poopak_app/providers/searchLocationProvider.dart';
 import 'package:provider/provider.dart';
 import 'package:latlong2/latlong.dart';

@@ -22,28 +22,31 @@ class SingleWidget extends StatelessWidget {
       child: Container(
         child: ListView.builder(
           shrinkWrap: true,
-
           physics:
-          BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+              BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           itemBuilder: (context, index) {
-
-            return Selector<BuyValuableNotifier, String?>(
+            return Selector<BuyValuableNotifier, String>(
               selector: (_, changeNotifier) =>
-                  changeNotifier.singleWidget[buildWidget['title']],
+                  changeNotifier.session["تک گزینه ای"][buildWidget["title"]],
               builder: (context, value, child) {
                 return singleWidgetListTile(
                     title: choose[index],
-
-                    value: valuable.singleWidget[buildWidget['title']]!,
+                    value: value,
                     set: () {
-                      valuable.validator.remove("listTile");
-
-                      valuable.singleWidgetSet(choose[index],buildWidget['title']);
-                    }, delete: () {
-                  valuable.validator.add("listTile");
-
-                  valuable.singleWidgetDelete(buildWidget['title']);
-                });
+                      if (valuable.validator.any((element) =>
+                          element == "تک گزینه ای ${buildWidget["title"]}"))
+                        valuable.validator
+                            .remove("تک گزینه ای ${buildWidget["title"]}");
+                      return valuable.addSession(
+                          "تک گزینه ای", {buildWidget["title"]: choose[index]});
+                    },
+                    delete: () {
+                      if (!valuable.validator.any((element) =>
+                      element == "تک گزینه ای ${buildWidget["title"]}"))
+                        valuable.validator
+                            .add("تک گزینه ای ${buildWidget["title"]}");
+                      return valuable.deleteSessionSingleSelectListTile("تک گزینه ای", buildWidget["title"]);
+                    });
               },
             );
           },
@@ -53,4 +56,3 @@ class SingleWidget extends StatelessWidget {
     );
   }
 }
-

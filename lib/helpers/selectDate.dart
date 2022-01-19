@@ -2,13 +2,11 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
-import 'package:persian_datetime_picker/persian_datetime_picker.dart';
+
 import 'package:poopak_app/helpers/DateWidget.dart';
-import 'package:poopak_app/helpers/ScreenSize.dart';
-import 'package:poopak_app/helpers/TimePicker.dart';
+
 import 'package:poopak_app/helpers/const.dart';
-import 'package:poopak_app/main.dart';
+import '../view/main.dart';
 import 'package:poopak_app/pages/auth/CompleteForm.dart';
 import 'package:poopak_app/providers/buyValuebleNotifier.dart';
 import 'package:provider/provider.dart';

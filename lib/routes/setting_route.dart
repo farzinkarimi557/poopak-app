@@ -1,5 +1,8 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:poopak_app/pages/FirstPage.dart';
+import 'package:poopak_app/pages/AutoScaffoldPage.dart';
+
+import 'package:poopak_app/pages/CategoryList.dart';
+
 import 'package:poopak_app/pages/ProductPeek.dart';
 import 'package:poopak_app/pages/SettingPage.dart';
 import 'package:poopak_app/pages/homePage.dart';
@@ -11,8 +14,15 @@ import 'package:poopak_app/pages/setting_page/takhfif_page.dart';
 
 @MaterialAutoRouter(
   routes: <AutoRoute>[
+
+    CustomRoute(
+      path: "product",
+      name: 'productRouter',
+      page: ProductPeek,
+      transitionsBuilder: TransitionsBuilders.fadeIn,
+    ),
     AutoRoute(
-      page: FirstPage,
+      page: FPage,
       name: "firstRouter",
       initial: true,
       path: "/",
@@ -22,25 +32,28 @@ import 'package:poopak_app/pages/setting_page/takhfif_page.dart';
           page: EmptyRouterPage,
           name: "homeRouter",
           children: [
+            AutoRoute(
+                page: CategoryList, path: "categoty", name: "categotyRouter"),
             AutoRoute(path: "", page: HomePage),
-            AutoRoute(name: 'productPeek', page: ProductPeek),
           ],
         ),
+        AutoRoute(page: OrderPage, path: "order", name: "orderRouter"),
         AutoRoute(
             path: "setting",
             name: "settingRouter",
             page: EmptyRouterPage,
             children: [
-              AutoRoute(
+              CustomRoute(
                 path: "",
                 page: SettingPage,
               ),
-              AutoRoute(path: "settingId", page: InboxPage )
+              CustomRoute(path: "inbox", page: InboxPage),
+              CustomRoute(path: "rule", page: RulesPage),
+              CustomRoute(path: "support", page: SupportPage),
+              CustomRoute(path: "takhfif", page: TakhfifPage)
             ]),
       ],
     ),
-
-    AutoRoute(page: OrderPage,path: "order",name: "orderRouter"),
   ],
 )
 class $AppRouter {}

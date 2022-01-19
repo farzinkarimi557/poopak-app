@@ -3,7 +3,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:poopak_app/classes/user.dart';
 import 'package:poopak_app/helpers/const.dart';
-import 'package:poopak_app/main.dart';
+import '../../../view/main.dart';
 import 'package:poopak_app/models/CustomShowDialog.dart';
 import 'package:poopak_app/models/Scaffolds.dart';
 import 'package:poopak_app/pages/BuyPage/LocationWidget.dart';

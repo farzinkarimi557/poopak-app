@@ -4,7 +4,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:poopak_app/classes/address.dart';
-import 'package:poopak_app/main.dart';
+import '../../../view/main.dart';
 import 'package:poopak_app/pages/BuyPage/LocationWidget.dart';
 import 'package:poopak_app/pages/BuyPage/w1Widgets/DateAndTimeWidget.dart';
 import 'package:poopak_app/pages/BuyPage/w1Widgets/NextPrevButton.dart';

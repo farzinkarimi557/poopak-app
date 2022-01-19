@@ -5,14 +5,17 @@ import 'package:provider/provider.dart';
 
 List<Widget> IsEmptyRoomWidget(BuildContext context) {
   var valuable = Provider.of<BuyValuableNotifier>(context, listen: false);
-  valuable.validator.add("isEmptyRoom");
-
+  if (valuable.session["خالی از سکونت"] == null) {
+    valuable.validator.add("خالی از سکونت");
+  }
   return [
     Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Text(
         'آیا محل شما خالی از سکونت است؟',
-        style: TextStyle(fontWeight: FontWeight.bold,),
+        style: TextStyle(
+          fontWeight: FontWeight.bold,
+        ),
       ),
     ),
     Row(
@@ -21,7 +24,8 @@ List<Widget> IsEmptyRoomWidget(BuildContext context) {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Selector<BuyValuableNotifier, bool?>(
-                selector: (_, changeNotifier) => changeNotifier.isEmptyRoom,
+                selector: (_, changeNotifier) =>
+                    changeNotifier.session["خالی از سکونت"],
                 builder: (context, value, child) => buildingSelect(
                     value: value,
                     title: 'بله',
@@ -29,9 +33,10 @@ List<Widget> IsEmptyRoomWidget(BuildContext context) {
                     outlineIcon: Icons.check_box_outline_blank,
                     icon: Icons.check_box,
                     set: () {
-                      valuable.validator.remove("isEmptyRoom");
+                      valuable.deleteSession("خالی از سکونت");
 
-                      return valuable.isEmptyRoom = true;
+                      valuable.validator.remove("خالی از سکونت");
+                      return valuable.addSession("خالی از سکونت", true);
                     })),
           ),
         ),
@@ -39,18 +44,20 @@ List<Widget> IsEmptyRoomWidget(BuildContext context) {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Selector<BuyValuableNotifier, bool?>(
-                selector: (_, changeNotifier) => changeNotifier.isEmptyRoom,
+                selector: (_, changeNotifier) =>
+                    changeNotifier.session["خالی از سکونت"],
                 builder: (context, value, child) {
                   return buildingSelect(
-                    outlineIcon: Icons.check_box_outline_blank,
+                      outlineIcon: Icons.check_box_outline_blank,
                       icon: Icons.check_box,
                       value: value,
                       title: 'خیر',
                       building: false,
                       set: () {
-                        valuable.validator.remove("isEmptyRoom");
+                        valuable.deleteSession("خالی از سکونت");
 
-                        return valuable.isEmptyRoom = false;
+                        valuable.validator.remove("خالی از سکونت");
+                        return valuable.addSession("خالی از سکونت", false);
                       });
                 }),
           ),

@@ -5,7 +5,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:poopak_app/classes/order.dart';
 import 'package:poopak_app/helpers/getAddress.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:poopak_app/main.dart';
+import '../../view/main.dart';
 
 class OrderShow extends StatefulWidget {
   OrderShow(this._order);

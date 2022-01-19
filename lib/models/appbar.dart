@@ -28,7 +28,6 @@ class CustomAppbar extends SliverPersistentHeaderDelegate {
     final appBarSize = maxExtent - shrinkOffset;
     final proportion = 2 - (maxExtent / appBarSize);
     final percent = proportion < 0 || proportion > 1 ? 0.0 : proportion;
-    print(proportion);
     return Theme(
       data: ThemeData.dark(),
       child: ConstrainedBox(

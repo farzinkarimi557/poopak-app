@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class RulesPage extends StatelessWidget {
-  RulesPage(this.rules);
+  RulesPage( this.rules);
 
   final String rules;
 

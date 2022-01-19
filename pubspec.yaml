@@ -47,6 +47,8 @@ dependencies:
   styled_widget: ^0.4.0+1
   auto_route: ^3.0.3
   analyzer: any
+  rive: ^0.7.22
+
   flutter_inner_drawer:
     git:
       url: https://github.com/kenjishiromajp/flutter_inner_drawer
@@ -76,6 +78,7 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/
+    - assets/rive/
 
   fonts:
     - family: NotoArabic

@@ -1,7 +1,7 @@
 import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
 
-Widget button1(BuildContext context) {
+Widget plusAndMinusButton(BuildContext context) {
   return Container(
     child: Row(
       children: [

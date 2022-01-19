@@ -4,7 +4,7 @@ import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inner_drawer/inner_drawer.dart';
 import 'package:poopak_app/classes/drawerClass.dart';
-import 'package:poopak_app/main.dart';
+import '../view/main.dart';
 import 'package:poopak_app/providers/drawerOffsetProvider.dart';
 import 'package:poopak_app/models/CustomShowDialog.dart';
 import 'package:poopak_app/models/Design/CircleAvatarDrawer.dart';
@@ -16,12 +16,11 @@ import 'package:provider/provider.dart';
 class CustomDrawer extends StatelessWidget {
   CustomDrawer(
       {required this.scaffold,
-      required this.innerDrawerKey,
+
       required this.changeDrawerCallBack});
 
   final Function changeDrawerCallBack;
-  final Scaffold scaffold;
-  final GlobalKey<InnerDrawerState> innerDrawerKey;
+  final Widget scaffold;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +30,7 @@ class CustomDrawer extends StatelessWidget {
         Provider.of<DrawerOffsetNotifier>(context, listen: false);
     return InnerDrawer(
       rightAnimationType: InnerDrawerAnimation.quadratic,
-      key: innerDrawerKey,
+      key: Scrolls.innerDrawerKey,
       swipeChild: true,
       offset: IDOffset.only(right: 0.2),
       onDragUpdate: (double offset, index) {
@@ -47,8 +46,12 @@ class CustomDrawer extends StatelessWidget {
             color: Colors.grey.shade400, offset: Offset(1, 5), blurRadius: 10)
       ],
       scale: IDOffset.horizontal(0.95),
-      leftChild: ChangeNotifierProvider.value(
-          value: userService, child: DrawerDesign(changeDrawerCallBack)),
+      rightChild: Directionality(
+        textDirection: TextDirection.rtl,
+
+        child: ChangeNotifierProvider.value(
+            value: userService, child: DrawerDesign(changeDrawerCallBack)),
+      ),
       onTapClose: true,
       borderRadius: 35,
       scaffold: scaffold,
@@ -62,6 +65,7 @@ class DrawerDesign extends StatelessWidget {
   final changeDrawerCallBack;
   final List<DrawerList> drawerList = <DrawerList>[
     DrawerList(
+
       index: DrawerIndex.HOME,
       labelName: 'صفحه ی اصلی',
       icon: Icon(Icons.home),
@@ -129,14 +133,14 @@ class DrawerDesign extends StatelessWidget {
                     EvaIcons.logOutOutline,
                     color: Colors.red[700],
                   ),
-                  title: Text('خروج از حساب کاربری'),
+                  title: Text('خروج از حساب کاربری',style: Theme.of(context).textTheme.headline1,),
                 ),
                 ListTile(
                   leading: Icon(
                     EvaIcons.powerOutline,
                     color: Colors.red[700],
                   ),
-                  title: Text('خروج از برنامه'),
+                  title: Text('خروج از برنامه',style: Theme.of(context).textTheme.headline1,),
                 ),
               ],
             )),
@@ -157,9 +161,9 @@ Widget drawerItem(
         splashColor: Colors.grey.withOpacity(0.1),
         highlightColor: Colors.transparent,
         onTap: () {
-          callback(listData.index, context);
+          callback(listData.index);
           Scrolls.innerDrawerKey.currentState!
-              .toggle(direction: InnerDrawerDirection.start);
+              .toggle(direction: InnerDrawerDirection.end);
         },
         child: Stack(
           children: <Widget>[
@@ -244,7 +248,7 @@ Widget buildIconWidgets(BuildContext context, DrawerList listData) {
           listData.labelName,
           style: TextStyle(
             fontWeight: FontWeight.w500,
-            fontSize: 16,
+            fontSize: 12,
             color: drawerOffset.page == listData.index
                 ? Colors.blue
                 : Theme.of(context).accentColor,

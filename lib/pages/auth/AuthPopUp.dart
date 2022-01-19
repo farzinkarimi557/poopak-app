@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:poopak_app/main.dart';
+import '../../view/main.dart';
 import 'package:poopak_app/pages/auth/MobileEnter.dart';
 import 'package:poopak_app/pages/auth/SignInOrSignUp.dart';
 import 'package:poopak_app/providers/AuthOfssetProvider.dart';

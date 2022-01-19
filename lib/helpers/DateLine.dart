@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:poopak_app/helpers/ScreenSize.dart';
-import 'package:poopak_app/main.dart';
+import '../view/main.dart';
 import 'package:poopak_app/providers/buyValuebleNotifier.dart';
 import 'package:provider/provider.dart';
 import 'package:shamsi_date/shamsi_date.dart';

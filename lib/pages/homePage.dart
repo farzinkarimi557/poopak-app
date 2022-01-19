@@ -1,14 +1,17 @@
 import 'dart:ui';
 
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_inner_drawer/inner_drawer.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:poopak_app/classes/Products.dart';
+import 'package:poopak_app/routes/setting_route.gr.dart';
 
-import 'package:poopak_app/main.dart';
+import '../view/main.dart';
 import 'package:poopak_app/models/Design/FirstPageDesign.dart';
 import 'package:poopak_app/models/ScrollControllers.dart';
 import 'package:poopak_app/pages/ProductPeek.dart';
@@ -29,6 +32,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
+    Scrolls.scrollControllerHomePage = ScrollController();
 
     animationController = AnimationController(
         duration: const Duration(milliseconds: 2000), vsync: this);
@@ -45,7 +49,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
         .then((value) => products.listProducts.isEmpty
             ? products.getProducts().then((value) {
                 animationController.forward().catchError((e) {
-                  print(e);
                 });
               })
             : animationController.forward())
@@ -70,7 +73,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
       child: Consumer<ProductsProvider>(builder: (_, value, __) {
         if (value.showSpinner) {
           return Center(
-            child: CircularProgressIndicator(),
+            child: SpinKitFadingFour(color: Colors.grey),
           );
         } else {
           return value.listProducts.isEmpty
@@ -108,7 +111,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                             icon: Icon(Icons.menu),
                             onPressed: () {
                               Scrolls.innerDrawerKey.currentState!
-                                  .open(direction: InnerDrawerDirection.start);
+                                  .open(direction: InnerDrawerDirection.end);
                             },
                           ),
                           actions: [
@@ -427,15 +430,8 @@ class ListShow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var user = Provider.of<UserServices>(context, listen: false);
-
     return GestureDetector(
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => ChangeNotifierProvider.value(
-              value: user, child: ProductPeek(product)),
-        ),
-      ),
+      onTap: () => AutoRouter.of(context).push(ProductRouter(product: product)),
       child: AnimatedBuilder(
         animation: animationController,
         builder: (context, child) {
@@ -467,14 +463,17 @@ class ListShow extends StatelessWidget {
                           children: <Widget>[
                             Expanded(
                               flex: 2,
-                              child: Image.network(
-                                product.image,
-                                fit: BoxFit.cover,
-                                errorBuilder: (_, __, ___) => Center(
-                                    child: Icon(
-                                  FontAwesomeIcons.images,
-                                  color: Colors.red.shade900,
-                                )),
+                              child: Hero(
+                                tag: product.title,
+                                child: Image.network(
+                                  product.image,
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (_, __, ___) => Center(
+                                      child: Icon(
+                                    FontAwesomeIcons.images,
+                                    color: Colors.red.shade900,
+                                  )),
+                                ),
                               ),
                             ),
                             Expanded(

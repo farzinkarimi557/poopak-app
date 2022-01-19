@@ -10,7 +10,7 @@ class DrawerOffsetNotifier with ChangeNotifier {
   DrawerIndex _page=DrawerIndex.HOME;
 
 
-  void updateOffset(double newOffset){   
+  void updateOffset(double newOffset){
       _offset = newOffset;
       notifyListeners();
     }

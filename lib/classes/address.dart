@@ -10,5 +10,5 @@ class UserAddress {
       {required this.addressEntered,
       required this.latLng,
       required this.name,
-      required String this.provinceCity});
+      required this.provinceCity});
 }

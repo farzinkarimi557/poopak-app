@@ -7,7 +7,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:poopak_app/helpers/ScreenSize.dart';
 import 'package:poopak_app/helpers/const.dart';
-import 'package:poopak_app/main.dart';
+import '../../view/main.dart';
 import 'package:poopak_app/pages/BuyPage/w1Widgets/NextPrevButton.dart';
 import 'package:poopak_app/pages/MapPages.dart';
 import 'package:poopak_app/providers/CityProvider.dart';

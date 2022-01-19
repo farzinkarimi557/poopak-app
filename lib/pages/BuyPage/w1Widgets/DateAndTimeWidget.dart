@@ -7,7 +7,7 @@ import 'package:poopak_app/classes/Time.dart';
 import 'package:poopak_app/helpers/ScreenSize.dart';
 import 'package:poopak_app/helpers/monthNumberToString.dart';
 import 'package:poopak_app/helpers/selectDate.dart';
-import 'package:poopak_app/main.dart';
+import '../../../view/main.dart';
 import 'package:poopak_app/pages/BuyPage/w1Widgets/TimeWidget.dart';
 import 'package:poopak_app/providers/buyValuebleNotifier.dart';
 import 'package:provider/provider.dart';

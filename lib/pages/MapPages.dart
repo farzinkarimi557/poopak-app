@@ -10,7 +10,7 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 import 'package:poopak_app/helpers/getAddress.dart';
 import 'package:poopak_app/helpers/location.dart';
-import 'package:poopak_app/main.dart';
+import '../view/main.dart';
 import 'package:poopak_app/models/location/BiggerPage.dart';
 import 'package:poopak_app/models/location/littlePage.dart';
 import 'package:poopak_app/pages/BuyPage/w1Widgets/UserNewLocationModal.dart';

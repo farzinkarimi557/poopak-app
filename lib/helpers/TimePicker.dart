@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:poopak_app/classes/Time.dart';
-import 'package:poopak_app/main.dart';
+import '../view/main.dart';
 import 'package:poopak_app/providers/buyValuebleNotifier.dart';
 import 'package:provider/provider.dart';
 
@@ -45,11 +45,13 @@ class _TimePickerWidgetState extends State<TimePickerWidget> {
           inMinutes ? 2 : 13,
           (index) => Padding(
                 padding: const EdgeInsets.only(top: 8.0),
-                child: Column(
-                  children: [
-                    Text(inMinutes ? '${index * 30}' : '${index + 8}',
-                        style: TextStyle(color: Theme.of(context).accentColor)),
-                  ],
+                child: FittedBox(
+                  child: Column(
+                    children: [
+                      Text(inMinutes ? '${index * 30}' : '${index + 8}',
+                          style: TextStyle(color: Theme.of(context).accentColor)),
+                    ],
+                  ),
                 ),
               )),
       itemExtent: 40,

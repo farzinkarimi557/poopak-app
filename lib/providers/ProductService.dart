@@ -31,7 +31,6 @@ class ProductsProvider extends ChangeNotifier {
     if (response.body != null) {
       final List<dynamic> parsed =
           convert.jsonDecode(response.body).cast<Map<String, dynamic>>();
-      print(parsed.length);
       for(int i=0;i<parsed.length;i++){
         if(parsed[i]["key"]!=null)
           listProducts.add(ProductItem.fromJson(parsed[i]));

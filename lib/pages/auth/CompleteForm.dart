@@ -6,7 +6,7 @@ import 'package:persian_datetime_picker/persian_datetime_picker.dart';
 import 'package:persian_number_utility/persian_number_utility.dart';
 import 'package:poopak_app/classes/user.dart';
 import 'package:poopak_app/helpers/const.dart';
-import 'package:poopak_app/main.dart';
+import '../../view/main.dart';
 import 'package:poopak_app/services/AuthProvider.dart';
 import 'package:provider/provider.dart';
 

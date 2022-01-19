@@ -15,17 +15,17 @@ class CategoryList extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-
-        appBar: AppBar(title: Text(_category.title),centerTitle: true,),
+        appBar: AppBar(
+          title: Text(_category.title),
+          centerTitle: true,
+        ),
         body: ListView.builder(
           itemCount: _category.products.length,
           itemBuilder: (context, index) {
             ProductItem temp = products.listProducts.firstWhere(
                 (element) => element.key == _category.products[index]);
             return Card(
-
               child: ListTile(
-
                 title: Text(temp.title),
               ),
             );

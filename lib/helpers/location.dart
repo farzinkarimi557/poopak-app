@@ -32,7 +32,6 @@ Future<LocationData?> getLoc() async {
   var _initialcameraposition =
       LatLng(_currentPosition.latitude!, _currentPosition.longitude!);
   location.onLocationChanged.listen((LocationData currentLocation) {
-    print("${currentLocation.longitude} : ${currentLocation.longitude}");
 
     _currentPosition = currentLocation;
     _initialcameraposition =

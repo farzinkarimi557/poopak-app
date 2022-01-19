@@ -33,7 +33,6 @@ class FirstPage extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) => ProductsProvider(),
         ),
-
         ChangeNotifierProvider(
           create: (_) => CityProvider(),
         ),
@@ -44,11 +43,9 @@ class FirstPage extends StatelessWidget {
 
     print('first page build called');
     return SafeArea(
-
       child: CustomDrawer(
-          innerDrawerKey: Scrolls.innerDrawerKey,
           scaffold: Scaffold(
-            backgroundColor: Theme.of(context).backgroundColor,
+              backgroundColor: Theme.of(context).backgroundColor,
               key: ScaffoldKeys.homePageScaffoldKey,
               extendBody: true,
               bottomNavigationBar: Consumer<DrawerOffsetNotifier>(

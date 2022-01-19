@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:poopak_app/helpers/ScreenSize.dart';
 import 'package:poopak_app/helpers/const.dart';
 import 'package:poopak_app/providers/buyValuebleNotifier.dart';
 import 'package:provider/provider.dart';
@@ -20,26 +19,32 @@ class MultiSelectWidget extends StatelessWidget {
       textDirection: TextDirection.rtl,
       child: ListView.builder(
         shrinkWrap: true,
-        physics:
-            BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+        physics: BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         itemBuilder: (context, index) {
-          return Selector<BuyValuableNotifier, int>(
+          return Selector<BuyValuableNotifier, List<String>>(
             selector: (_, changeNotifier) => changeNotifier
-                .multiSelectWidget[buildWidget['title']]!.length,
+                .session["چند گزینه ای"][buildWidget["title"]]
+                .cast<String>(),
             builder: (context, value, child) {
               return multiWidgetListTile(
                   title: choose[index],
-                  value: valuable.multiSelectWidget[buildWidget['title']]!,
+                  value: value,
                   set: () {
-                    valuable.validator.remove("listTile");
-                    valuable.multiSelectWidgetSet(
-                        choose[index], buildWidget['title']);
+                    if (valuable.validator.any((element) =>
+                        element == "چند گزینه ای ${buildWidget["title"]}"))
+                      valuable.validator
+                          .remove("چند گزینه ای ${buildWidget["title"]}");
+                    return valuable.addSession("چند گزینه ای", {
+                      buildWidget["title"]: [...value, choose[index]]
+                    });
                   },
                   delete: () {
-                    valuable.validator.add("listTile");
-
-                    valuable.multiSelectWidgetDelete(
-                        choose[index], buildWidget['title']);
+                    if (!valuable.validator.any((element) =>
+                        element == "چند گزینه ای ${buildWidget["title"]}"))
+                      valuable.validator
+                          .add("چند گزینه ای ${buildWidget["title"]}");
+                    return valuable.deleteSessionMultiSelectListTile(
+                        "چند گزینه ای", buildWidget["title"], choose[index]);
                   });
             },
           );

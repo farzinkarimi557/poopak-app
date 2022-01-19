@@ -1,12 +1,14 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper_plus/flutter_swiper_plus.dart';
-import 'package:poopak_app/main.dart';
+import '../../view/main.dart';
 import 'package:poopak_app/pages/CategoryList.dart';
 import 'package:poopak_app/providers/FirstPageOffsetProvider.dart';
 import 'package:poopak_app/helpers/ScreenSize.dart';
 import 'package:poopak_app/helpers/pathRender.dart';
 import 'package:poopak_app/helpers/searchTextField.dart';
 import 'package:poopak_app/providers/ProductService.dart';
+import 'package:poopak_app/routes/setting_route.gr.dart';
 import 'package:provider/provider.dart';
 import 'package:styled_widget/styled_widget.dart';
 
@@ -63,57 +65,56 @@ class CategoryFirstWidget extends StatelessWidget {
     var products = Provider.of<ProductsProvider>(context, listen: false);
 
     return Consumer<PageOffsetAndDrawerNotifier>(
-        builder: (context, notifier, child) => AnimatedPositioned(
-              duration: Duration(milliseconds: 25),
-              top: ResponsiveApp().mq.size.height * 0.12 - notifier.offset,
-              height: ResponsiveApp().mq.size.height * 0.32,
-              child: Container(
-                width: ResponsiveApp().mq.size.width,
-                padding: EdgeInsets.symmetric(horizontal: 12),
-                child: Card(
-                  color: Colors.white,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15)),
-                  elevation: 2,
-                  child: Swiper(
-                      itemBuilder: (context, index) => GridView.count(
-                            physics: NeverScrollableScrollPhysics(),
-                            crossAxisCount: 4,
-                            children: List.generate(
-                              products.categoryItem.length,
-                              (index) => ListTile(
-                                onTap: () {
-                                  Navigator.of(context).push(MaterialPageRoute(
-                                    builder: (context) =>
-                                        ChangeNotifierProvider.value(
-                                            value: products,
-                                            child: CategoryList(
-                                                products.categoryItem[index])),
-                                  ));
-                                },
-                                subtitle: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    products.categoryItem[index].title,
-                                    style: TextStyle(fontSize: 10),
-                                  ),
-                                ),
-                                title: Card(
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(4.0),
-                                    child: Image.asset(
-                                        products.categoryItem[index].image),
-                                  ),
-                                ),
-                              ),
-                            ),
+      builder: (context, notifier, child) => AnimatedPositioned(
+        duration: Duration(milliseconds: 25),
+        top: ResponsiveApp().mq.size.height * 0.12 - notifier.offset,
+        height: ResponsiveApp().mq.size.width * 0.55,
+        child: child!,
+      ),
+      child: Container(
+        width: ResponsiveApp().mq.size.width,
+        padding: EdgeInsets.symmetric(horizontal: 12),
+        child: Card(
+          color: Colors.white,
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+          elevation: 2,
+          child: Swiper(
+              itemBuilder: (context, index) => GridView.count(
+                    padding: EdgeInsets.all(5),
+                    physics: NeverScrollableScrollPhysics(),
+                    crossAxisCount: 4,
+                    children: List.generate(
+                      products.categoryItem.length,
+                      (index) => ListTile(
+                        onTap: () {
+                          AutoRouter.of(context).push(CategotyRouter(
+                              category: products.categoryItem[index]));
+                        },
+                        subtitle: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            products.categoryItem[index].title,
+                            style: TextStyle(fontSize: 10),
                           ),
-                      loop: false,
-                      pagination:
-                          SwiperPagination(margin: const EdgeInsets.all(5)),
-                      itemCount: 1),
-                ),
+                        ),
+                        title: Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(4.0),
+                            child:
+                                Image.asset(products.categoryItem[index].image),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              loop: false,
+              pagination: SwiperPagination(
+                margin: const EdgeInsets.all(5),
               ),
-            ));
+              itemCount: 1),
+        ),
+      ),
+    );
   }
 }

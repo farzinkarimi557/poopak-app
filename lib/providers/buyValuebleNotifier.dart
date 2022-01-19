@@ -3,6 +3,7 @@ import 'package:poopak_app/classes/Time.dart';
 import 'package:poopak_app/helpers/const.dart';
 
 class BuyValuableNotifier extends ChangeNotifier {
+  Map<String, dynamic> _session = {};
   List<String> validator = [];
   int _pageCounter = 0;
   Building? _selectedBuilding;
@@ -23,7 +24,7 @@ class BuyValuableNotifier extends ChangeNotifier {
   Map<String, List<String>> _multiSelectWidget = {};
   List<String> _dateTime = [];
   List<String> _extraServiceWidget = [];
-  Clock _time = Clock(hour: 8,minute: 0);
+  Clock _time = Clock(hour: 8, minute: 0);
 
 //  List<dynamic> _cacheOption=[];
 
@@ -33,6 +34,41 @@ class BuyValuableNotifier extends ChangeNotifier {
 //    notifyListeners();
 //  }
 //
+
+  Map<String, dynamic> get session => _session;
+
+  set session(Map<String, dynamic> s) {
+    _session = s;
+    notifyListeners();
+  }
+
+  void addSession(String key, dynamic value) {
+    Map<String, dynamic> buffer = {key: value};
+
+    _session.addEntries(buffer.entries);
+
+    notifyListeners();
+  }
+
+  void deleteSession(String key) {
+    _session.remove(key);
+
+    notifyListeners();
+  }
+
+  void deleteSessionSingleSelectListTile(String key, String key2) {
+    _session[key][key2] = "";
+
+    notifyListeners();
+  }
+
+  void deleteSessionMultiSelectListTile(String key, String key2, String value) {
+    _session[key][key2] = [..._session[key][key2]];
+    _session[key][key2].remove(value);
+
+    notifyListeners();
+  }
+
   List<String> get dateTime => _dateTime;
 
   String getSingleDateTime(int index) {

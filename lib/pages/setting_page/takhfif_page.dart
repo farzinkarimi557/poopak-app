@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 class TakhfifPage extends StatelessWidget {
-  TakhfifPage({@required this.gifts, @required this.offs});
+  TakhfifPage({required this.gifts, required this.offs});
 
-  final List<String>? offs;
-  final List<String>? gifts;
+  final List<String> offs;
+  final List<String> gifts;
 
   @override
   Widget build(BuildContext context) {
@@ -34,9 +34,9 @@ class TakhfifPage extends StatelessWidget {
   Widget tab1() {
     return ListView.builder(
       shrinkWrap: true,
-
+itemCount: offs.length,
       itemBuilder: (context, index) => ListTile(
-        title: Text(offs![index]),
+        title: Text(offs[index]),
       ),
     );
   }
@@ -44,9 +44,10 @@ class TakhfifPage extends StatelessWidget {
   Widget tab2() {
     return ListView.builder(
       shrinkWrap: true,
+      itemCount: gifts.length,
 
       itemBuilder: (context, index) => ListTile(
-        title: Text(gifts![index]),
+        title: Text(gifts[index]),
       ),
     );
   }
