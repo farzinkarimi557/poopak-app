@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:poopak_app/helpers/ScreenSize.dart';
+import 'package:poopak_app/view/date_and_time/date/date_vmodel.dart';
 import '../view/main.dart';
-import 'package:poopak_app/providers/buyValuebleNotifier.dart';
 import 'package:provider/provider.dart';
 import 'package:shamsi_date/shamsi_date.dart';
 
 class DateLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    var valuable = Provider.of<BuyValuableNotifier>(context, listen: false);
-    return Selector<BuyValuableNotifier, int>(
-      selector: (_, v) => v.dateTime.length,
+    var valuable = Provider.of<DateVModel>(context, listen: false);
+    return Selector<DateVModel, int>(
+      selector: (_, v) => v.date.length,
       builder: (context, value, child) =>Container(
 
         height: 90,
@@ -19,7 +18,7 @@ class DateLine extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           children: List.generate(30, (index) {
             var date = Jalali.now().addDays(index);
-            bool isSelected=valuable.dateTime.any((element) => element!=date.toString());
+            bool isSelected=valuable.date.any((element) => element!=date.toString());
             return Container(
 
               margin: EdgeInsets.symmetric(horizontal: 32),
@@ -29,7 +28,7 @@ class DateLine extends StatelessWidget {
 
                 color: isSelected
                     ? Colors.white
-                    : Theme.of(context).accentColor,
+                    : Theme.of(context).colorScheme.secondary,
                 child: FittedBox(
                   child: isSelected
                       ? Column(
@@ -53,7 +52,7 @@ class DateLine extends StatelessWidget {
                               ],
                             ),
                             InkWell(
-                              onTap: () => valuable.dateTime.add(date.toString()),
+                              onTap: () => valuable.date.add(date.toString()),
                               child: date == Jalali.now()
                                   ? Text(
                                       "امروز",

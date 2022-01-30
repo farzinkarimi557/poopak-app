@@ -8,96 +8,92 @@
 // AutoRouteGenerator
 // **************************************************************************
 
-import 'package:auto_route/auto_route.dart' as _i3;
+import 'package:auto_route/auto_route.dart' as _i6;
 import 'package:flutter/material.dart' as _i12;
 
-import '../classes/CategoryItem.dart' as _i14;
-import '../classes/Products.dart' as _i13;
-import '../pages/AutoScaffoldPage.dart' as _i2;
-import '../pages/CategoryList.dart' as _i5;
-import '../pages/homePage.dart' as _i6;
-import '../pages/orderPage/OrderPage.dart' as _i4;
-import '../pages/ProductPeek.dart' as _i1;
-import '../pages/setting_page/inbox_page.dart' as _i8;
-import '../pages/setting_page/rules_page.dart' as _i9;
-import '../pages/setting_page/support.dart' as _i10;
-import '../pages/setting_page/takhfif_page.dart' as _i11;
-import '../pages/SettingPage.dart' as _i7;
+import '../model/CategoryItem.dart' as _i14;
+import '../model/Products.dart' as _i13;
+import '../view/buy/product_peek.dart' as _i1;
+import '../view/category/category_page.dart' as _i2;
+import '../view/home/home_parent.dart' as _i3;
+import '../view/home/homePage.dart' as _i4;
+import '../view/order/order_page.dart' as _i5;
+import '../view/setting/page/inbox_page.dart' as _i8;
+import '../view/setting/page/rules_page.dart' as _i9;
+import '../view/setting/page/support_page.dart' as _i10;
+import '../view/setting/page/takhfif_page.dart' as _i11;
+import '../view/setting/setting_page.dart' as _i7;
 
-class AppRouter extends _i3.RootStackRouter {
+class AppRouter extends _i6.RootStackRouter {
   AppRouter([_i12.GlobalKey<_i12.NavigatorState>? navigatorKey])
       : super(navigatorKey);
 
   @override
-  final Map<String, _i3.PageFactory> pagesMap = {
+  final Map<String, _i6.PageFactory> pagesMap = {
     ProductRouter.name: (routeData) {
       final args = routeData.argsAs<ProductRouterArgs>();
-      return _i3.CustomPage<dynamic>(
+      return _i6.CustomPage<dynamic>(
           routeData: routeData,
           child: _i1.ProductPeek(args.product),
-          transitionsBuilder: _i3.TransitionsBuilders.fadeIn,
+          transitionsBuilder: _i6.TransitionsBuilders.fadeIn,
           opaque: true,
           barrierDismissible: false);
     },
+    CategoryRoute.name: (routeData) {
+      final args = routeData.argsAs<CategoryRouteArgs>();
+      return _i6.MaterialPageX<dynamic>(
+          routeData: routeData, child: _i2.CategoryPage(args.category));
+    },
     FirstRouter.name: (routeData) {
-      return _i3.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i2.FPage());
+      return _i6.MaterialPageX<dynamic>(
+          routeData: routeData, child: _i3.HomeParent());
     },
     HomeRouter.name: (routeData) {
-      return _i3.MaterialPageX<dynamic>(
-          routeData: routeData, child: const _i3.EmptyRouterPage());
+      return _i6.MaterialPageX<dynamic>(
+          routeData: routeData, child: _i4.HomePage());
     },
     OrderRouter.name: (routeData) {
-      return _i3.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i4.OrderPage());
+      return _i6.MaterialPageX<dynamic>(
+          routeData: routeData, child: _i5.OrderPage());
     },
     SettingRouter.name: (routeData) {
-      return _i3.MaterialPageX<dynamic>(
-          routeData: routeData, child: const _i3.EmptyRouterPage());
+      return _i6.MaterialPageX<dynamic>(
+          routeData: routeData, child: const _i6.EmptyRouterPage());
     },
-    CategotyRouter.name: (routeData) {
-      final args = routeData.argsAs<CategotyRouterArgs>();
-      return _i3.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i5.CategoryList(args.category));
-    },
-    HomePageRoute.name: (routeData) {
-      return _i3.MaterialPageX<dynamic>(
-          routeData: routeData, child: _i6.HomePage());
-    },
-    SettingPageRoute.name: (routeData) {
-      return _i3.CustomPage<dynamic>(
+    SettingRoute.name: (routeData) {
+      return _i6.CustomPage<dynamic>(
           routeData: routeData,
           child: _i7.SettingPage(),
           opaque: true,
           barrierDismissible: false);
     },
-    InboxPageRoute.name: (routeData) {
-      final args = routeData.argsAs<InboxPageRouteArgs>();
-      return _i3.CustomPage<dynamic>(
+    InboxRoute.name: (routeData) {
+      final args = routeData.argsAs<InboxRouteArgs>();
+      return _i6.CustomPage<dynamic>(
           routeData: routeData,
           child: _i8.InboxPage(key: args.key, massages: args.massages),
           opaque: true,
           barrierDismissible: false);
     },
-    RulesPageRoute.name: (routeData) {
-      final args = routeData.argsAs<RulesPageRouteArgs>();
-      return _i3.CustomPage<dynamic>(
+    RulesRoute.name: (routeData) {
+      final args = routeData.argsAs<RulesRouteArgs>();
+      return _i6.CustomPage<dynamic>(
           routeData: routeData,
           child: _i9.RulesPage(args.rules),
           opaque: true,
           barrierDismissible: false);
     },
-    SupportPageRoute.name: (routeData) {
-      final args = routeData.argsAs<SupportPageRouteArgs>();
-      return _i3.CustomPage<dynamic>(
+    SupportRoute.name: (routeData) {
+      final args = routeData.argsAs<SupportRouteArgs>();
+      return _i6.CustomPage<dynamic>(
           routeData: routeData,
           child: _i10.SupportPage(args.options, args.title),
           opaque: true,
           barrierDismissible: false);
     },
-    TakhfifPageRoute.name: (routeData) {
-      final args = routeData.argsAs<TakhfifPageRouteArgs>();
-      return _i3.CustomPage<dynamic>(
+    TakhfifRoute.name: (routeData) {
+      final args = routeData.argsAs<TakhfifRouteArgs>();
+      return _i6.CustomPage<dynamic>(
           routeData: routeData,
           child: _i11.TakhfifPage(gifts: args.gifts, offs: args.offs),
           opaque: true,
@@ -106,33 +102,27 @@ class AppRouter extends _i3.RootStackRouter {
   };
 
   @override
-  List<_i3.RouteConfig> get routes => [
-        _i3.RouteConfig(ProductRouter.name, path: 'product'),
-        _i3.RouteConfig(FirstRouter.name, path: '/', children: [
-          _i3.RouteConfig(HomeRouter.name,
-              path: 'home',
-              parent: FirstRouter.name,
-              children: [
-                _i3.RouteConfig(CategotyRouter.name,
-                    path: 'categoty', parent: HomeRouter.name),
-                _i3.RouteConfig(HomePageRoute.name,
-                    path: '', parent: HomeRouter.name)
-              ]),
-          _i3.RouteConfig(OrderRouter.name,
+  List<_i6.RouteConfig> get routes => [
+        _i6.RouteConfig(ProductRouter.name, path: 'product'),
+        _i6.RouteConfig(CategoryRoute.name, path: 'category'),
+        _i6.RouteConfig(FirstRouter.name, path: '/', children: [
+          _i6.RouteConfig(HomeRouter.name,
+              path: 'home', parent: FirstRouter.name),
+          _i6.RouteConfig(OrderRouter.name,
               path: 'order', parent: FirstRouter.name),
-          _i3.RouteConfig(SettingRouter.name,
+          _i6.RouteConfig(SettingRouter.name,
               path: 'setting',
               parent: FirstRouter.name,
               children: [
-                _i3.RouteConfig(SettingPageRoute.name,
+                _i6.RouteConfig(SettingRoute.name,
                     path: '', parent: SettingRouter.name),
-                _i3.RouteConfig(InboxPageRoute.name,
+                _i6.RouteConfig(InboxRoute.name,
                     path: 'inbox', parent: SettingRouter.name),
-                _i3.RouteConfig(RulesPageRoute.name,
+                _i6.RouteConfig(RulesRoute.name,
                     path: 'rule', parent: SettingRouter.name),
-                _i3.RouteConfig(SupportPageRoute.name,
+                _i6.RouteConfig(SupportRoute.name,
                     path: 'support', parent: SettingRouter.name),
-                _i3.RouteConfig(TakhfifPageRoute.name,
+                _i6.RouteConfig(TakhfifRoute.name,
                     path: 'takhfif', parent: SettingRouter.name)
               ])
         ])
@@ -140,7 +130,7 @@ class AppRouter extends _i3.RootStackRouter {
 }
 
 /// generated route for [_i1.ProductPeek]
-class ProductRouter extends _i3.PageRouteInfo<ProductRouterArgs> {
+class ProductRouter extends _i6.PageRouteInfo<ProductRouterArgs> {
   ProductRouter({required _i13.ProductItem product})
       : super(name, path: 'product', args: ProductRouterArgs(product: product));
 
@@ -153,78 +143,69 @@ class ProductRouterArgs {
   final _i13.ProductItem product;
 }
 
-/// generated route for [_i2.FPage]
-class FirstRouter extends _i3.PageRouteInfo<void> {
-  const FirstRouter({List<_i3.PageRouteInfo>? children})
+/// generated route for [_i2.CategoryPage]
+class CategoryRoute extends _i6.PageRouteInfo<CategoryRouteArgs> {
+  CategoryRoute({required _i14.CategoryItem category})
+      : super(name,
+            path: 'category', args: CategoryRouteArgs(category: category));
+
+  static const String name = 'CategoryRoute';
+}
+
+class CategoryRouteArgs {
+  const CategoryRouteArgs({required this.category});
+
+  final _i14.CategoryItem category;
+}
+
+/// generated route for [_i3.HomeParent]
+class FirstRouter extends _i6.PageRouteInfo<void> {
+  const FirstRouter({List<_i6.PageRouteInfo>? children})
       : super(name, path: '/', initialChildren: children);
 
   static const String name = 'FirstRouter';
 }
 
-/// generated route for [_i3.EmptyRouterPage]
-class HomeRouter extends _i3.PageRouteInfo<void> {
-  const HomeRouter({List<_i3.PageRouteInfo>? children})
-      : super(name, path: 'home', initialChildren: children);
+/// generated route for [_i4.HomePage]
+class HomeRouter extends _i6.PageRouteInfo<void> {
+  const HomeRouter() : super(name, path: 'home');
 
   static const String name = 'HomeRouter';
 }
 
-/// generated route for [_i4.OrderPage]
-class OrderRouter extends _i3.PageRouteInfo<void> {
+/// generated route for [_i5.OrderPage]
+class OrderRouter extends _i6.PageRouteInfo<void> {
   const OrderRouter() : super(name, path: 'order');
 
   static const String name = 'OrderRouter';
 }
 
-/// generated route for [_i3.EmptyRouterPage]
-class SettingRouter extends _i3.PageRouteInfo<void> {
-  const SettingRouter({List<_i3.PageRouteInfo>? children})
+/// generated route for [_i6.EmptyRouterPage]
+class SettingRouter extends _i6.PageRouteInfo<void> {
+  const SettingRouter({List<_i6.PageRouteInfo>? children})
       : super(name, path: 'setting', initialChildren: children);
 
   static const String name = 'SettingRouter';
 }
 
-/// generated route for [_i5.CategoryList]
-class CategotyRouter extends _i3.PageRouteInfo<CategotyRouterArgs> {
-  CategotyRouter({required _i14.CategoryItem category})
-      : super(name,
-            path: 'categoty', args: CategotyRouterArgs(category: category));
-
-  static const String name = 'CategotyRouter';
-}
-
-class CategotyRouterArgs {
-  const CategotyRouterArgs({required this.category});
-
-  final _i14.CategoryItem category;
-}
-
-/// generated route for [_i6.HomePage]
-class HomePageRoute extends _i3.PageRouteInfo<void> {
-  const HomePageRoute() : super(name, path: '');
-
-  static const String name = 'HomePageRoute';
-}
-
 /// generated route for [_i7.SettingPage]
-class SettingPageRoute extends _i3.PageRouteInfo<void> {
-  const SettingPageRoute() : super(name, path: '');
+class SettingRoute extends _i6.PageRouteInfo<void> {
+  const SettingRoute() : super(name, path: '');
 
-  static const String name = 'SettingPageRoute';
+  static const String name = 'SettingRoute';
 }
 
 /// generated route for [_i8.InboxPage]
-class InboxPageRoute extends _i3.PageRouteInfo<InboxPageRouteArgs> {
-  InboxPageRoute({_i12.Key? key, required List<String> massages})
+class InboxRoute extends _i6.PageRouteInfo<InboxRouteArgs> {
+  InboxRoute({_i12.Key? key, required List<String> massages})
       : super(name,
-            path: 'inbox',
-            args: InboxPageRouteArgs(key: key, massages: massages));
+            path: 'inbox', args: InboxRouteArgs(key: key, massages: massages));
 
-  static const String name = 'InboxPageRoute';
+  static const String name = 'InboxRoute';
 }
 
-class InboxPageRouteArgs {
-  const InboxPageRouteArgs({this.key, required this.massages});
+class InboxRouteArgs {
+  const InboxRouteArgs({this.key, required this.massages});
 
   final _i12.Key? key;
 
@@ -232,31 +213,31 @@ class InboxPageRouteArgs {
 }
 
 /// generated route for [_i9.RulesPage]
-class RulesPageRoute extends _i3.PageRouteInfo<RulesPageRouteArgs> {
-  RulesPageRoute({required String rules})
-      : super(name, path: 'rule', args: RulesPageRouteArgs(rules: rules));
+class RulesRoute extends _i6.PageRouteInfo<RulesRouteArgs> {
+  RulesRoute({required String rules})
+      : super(name, path: 'rule', args: RulesRouteArgs(rules: rules));
 
-  static const String name = 'RulesPageRoute';
+  static const String name = 'RulesRoute';
 }
 
-class RulesPageRouteArgs {
-  const RulesPageRouteArgs({required this.rules});
+class RulesRouteArgs {
+  const RulesRouteArgs({required this.rules});
 
   final String rules;
 }
 
 /// generated route for [_i10.SupportPage]
-class SupportPageRoute extends _i3.PageRouteInfo<SupportPageRouteArgs> {
-  SupportPageRoute({required List<dynamic> options, required String title})
+class SupportRoute extends _i6.PageRouteInfo<SupportRouteArgs> {
+  SupportRoute({required List<dynamic> options, required String title})
       : super(name,
             path: 'support',
-            args: SupportPageRouteArgs(options: options, title: title));
+            args: SupportRouteArgs(options: options, title: title));
 
-  static const String name = 'SupportPageRoute';
+  static const String name = 'SupportRoute';
 }
 
-class SupportPageRouteArgs {
-  const SupportPageRouteArgs({required this.options, required this.title});
+class SupportRouteArgs {
+  const SupportRouteArgs({required this.options, required this.title});
 
   final List<dynamic> options;
 
@@ -264,17 +245,16 @@ class SupportPageRouteArgs {
 }
 
 /// generated route for [_i11.TakhfifPage]
-class TakhfifPageRoute extends _i3.PageRouteInfo<TakhfifPageRouteArgs> {
-  TakhfifPageRoute({required List<String> gifts, required List<String> offs})
+class TakhfifRoute extends _i6.PageRouteInfo<TakhfifRouteArgs> {
+  TakhfifRoute({required List<String> gifts, required List<String> offs})
       : super(name,
-            path: 'takhfif',
-            args: TakhfifPageRouteArgs(gifts: gifts, offs: offs));
+            path: 'takhfif', args: TakhfifRouteArgs(gifts: gifts, offs: offs));
 
-  static const String name = 'TakhfifPageRoute';
+  static const String name = 'TakhfifRoute';
 }
 
-class TakhfifPageRouteArgs {
-  const TakhfifPageRouteArgs({required this.gifts, required this.offs});
+class TakhfifRouteArgs {
+  const TakhfifRouteArgs({required this.gifts, required this.offs});
 
   final List<String> gifts;
 

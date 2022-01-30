@@ -1,41 +1,38 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:poopak_app/pages/AutoScaffoldPage.dart';
+import 'package:poopak_app/view/category/category_page.dart';
+import '../view/home/home_parent.dart';
 
-import 'package:poopak_app/pages/CategoryList.dart';
-
-import 'package:poopak_app/pages/ProductPeek.dart';
-import 'package:poopak_app/pages/SettingPage.dart';
-import 'package:poopak_app/pages/homePage.dart';
-import 'package:poopak_app/pages/orderPage/OrderPage.dart';
-import 'package:poopak_app/pages/setting_page/inbox_page.dart';
-import 'package:poopak_app/pages/setting_page/rules_page.dart';
-import 'package:poopak_app/pages/setting_page/support.dart';
-import 'package:poopak_app/pages/setting_page/takhfif_page.dart';
+import '../view/buy/product_peek.dart';
+import '../view/setting/setting_page.dart';
+import '../view/home/homePage.dart';
+import 'package:poopak_app/view/order/order_page.dart';
+import '../view/setting/page/inbox_page.dart';
+import '../view/setting/page/rules_page.dart';
+import '../view/setting/page/support_page.dart';
+import '../view/setting/page/takhfif_page.dart';
 
 @MaterialAutoRouter(
+  replaceInRouteName: 'Page,Route',
   routes: <AutoRoute>[
-
     CustomRoute(
       path: "product",
       name: 'productRouter',
       page: ProductPeek,
       transitionsBuilder: TransitionsBuilders.fadeIn,
     ),
+    AutoRoute(page: CategoryPage, path: "category"),
+
     AutoRoute(
-      page: FPage,
+      page: HomeParent,
       name: "firstRouter",
       initial: true,
       path: "/",
       children: [
         AutoRoute(
           path: "home",
-          page: EmptyRouterPage,
+          page: HomePage,
           name: "homeRouter",
-          children: [
-            AutoRoute(
-                page: CategoryList, path: "categoty", name: "categotyRouter"),
-            AutoRoute(path: "", page: HomePage),
-          ],
+
         ),
         AutoRoute(page: OrderPage, path: "order", name: "orderRouter"),
         AutoRoute(

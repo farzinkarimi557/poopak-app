@@ -26,7 +26,7 @@ dependencies:
   shared_preferences: any
   pin_code_fields: ^7.3.0
   lite_rolling_switch: ^0.1.1
-  persian_datetime_picker: ^2.3.0
+  persian_datetime_picker: ^2.4.0
   font_awesome_flutter: ^9.1.0
   shamsi_date: ^0.16.0
   flutter_typeahead: ^3.2.1
@@ -48,6 +48,7 @@ dependencies:
   auto_route: ^3.0.3
   analyzer: any
   rive: ^0.7.22
+  tuple: ^2.0.0
 
   flutter_inner_drawer:
     git:
