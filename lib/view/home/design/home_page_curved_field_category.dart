@@ -27,7 +27,7 @@ class HomePageCurveField extends StatelessWidget {
                     bottomLeft: Radius.circular(notifier.offset >= 0
                         ? 20
                         : 20 + notifier.offset / 4.5))),
-            width: ResponsiveApp().mq.size.width,
+            width: MediaQuery.of(context).size.width,
             alignment: Alignment.topCenter,
             child: Container(
               alignment: Alignment.bottomLeft,
@@ -44,55 +44,62 @@ class CategoryHomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var products = Provider.of<ProductsVModel>(context, listen: false);
-
+    int swiperLength=(products.categoryItems.length / 8).ceil();
     return Consumer<HomeVModel>(
       builder: (context, notifier, child) => AnimatedPositioned(
         duration: Duration(milliseconds: 25),
-        top: ResponsiveApp().mq.size.height * 0.12 - notifier.offset,
-        height: ResponsiveApp().mq.size.width * 0.55,
+        top: MediaQuery.of(context).size.height * 0.13 - notifier.offset,
+        height: MediaQuery.of(context).size.height * 0.3,
         child: child!,
       ),
       child: Container(
-        width: ResponsiveApp().mq.size.width,
+        width: MediaQuery.of(context).size.width,
         padding: EdgeInsets.symmetric(horizontal: 12),
         child: Card(
           color: Theme.of(context).colorScheme.surface,
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-          elevation: 2,
+          elevation: 6,
           child: Swiper(
-              itemBuilder: (context, index) => GridView.count(
-                    padding: EdgeInsets.all(5),
-                    physics: NeverScrollableScrollPhysics(),
-                    crossAxisCount: 4,
-                    children: List.generate(
-                      products.categoryItems.length,
-                      (index) => ListTile(
-                        onTap: () {
-                          AutoRouter.of(context).push(CategoryRoute(category: products.categoryItems[index]));
-                        },
-                        subtitle: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            products.categoryItems[index].title,
-                            style: TextStyle(fontSize: 10),
-                          ),
-                        ),
-                        title: Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(4.0),
-                            child:
-                                Image.asset(products.categoryItems[index].image),
-                          ),
-                        ),
-                      ),
+            itemBuilder: (context, i) {
+
+              return GridView.count(
+              padding: EdgeInsets.all(5),
+              physics: NeverScrollableScrollPhysics(),
+              crossAxisCount: 4,
+              children: List.generate(
+                products.categoryItems.length-(8*i)>=8?8:products.categoryItems.length-(8*i),
+                (index) {
+                  final j=index+(8*i);
+                  return ListTile(
+                  onTap: () {
+                    AutoRouter.of(context).push(
+                        CategoryRoute(category: products.categoryItems[j]));
+                  },
+                  subtitle: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      products.categoryItems[j].title,
+                      style: TextStyle(fontSize: 10),
                     ),
                   ),
-              loop: false,
-              pagination: SwiperPagination(
-                margin: const EdgeInsets.all(5),
+                  title: Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(4.0),
+                      child: Image.asset(products.categoryItems[j].image),
+                    ),
+                  ),
+                );
+                },
               ),
-              itemCount: 1),
+            );
+            },
+            loop: false,
+            pagination: SwiperPagination(
+              margin: const EdgeInsets.all(5),
+            ),
+            itemCount: swiperLength,
+          ),
         ),
       ),
     );

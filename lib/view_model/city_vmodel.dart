@@ -29,10 +29,10 @@ class CityVModel extends ChangeNotifier {
     _cityService = CityService(GetCityAPIs(), GetCityLocally());
   }
 
-  Future<bool> changeCityLocally(City city) async {
-    final b = await _cityService.cityLocal.saveCity(city.name);
+  Future<bool> changeCityLocally(City c) async {
+    final b = await _cityService.cityLocal.saveCity(c.name);
     if (b) {
-      selectedCity = city;
+      selectedCity = c;
       return true;
     } else {
       return false;
@@ -49,7 +49,7 @@ class CityVModel extends ChangeNotifier {
       return false;
     }
   }
-  Future<bool> deleteData() async {
+  Future<bool> deleteDataLocally() async {
     final b = await _cityService.cityLocal.deleteCity();
     if (b) {
       selectedCity = null;
@@ -59,10 +59,19 @@ class CityVModel extends ChangeNotifier {
       return false;
     }
   }
+  void deleteData()  {
+      selectedCity = null;
+      city=null;
+    }
+
   Future<void> getSelectedCity() async {
     final tempCity = await _cityService.cityLocal.getCity();
     if (tempCity != null) {
       selectedCity = city!.firstWhere((element) => element.name == tempCity);
+      if(selectedCity==null){
+        selectedCity = City(name: "مریوان", data: 8623);
+
+      }
     } else {
       selectedCity = City(name: "مریوان", data: 8623);
     }

@@ -2,11 +2,10 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:poopak_app/view/auth/AuthPopUp.dart';
-import '../view/auth/auth_vmodel.dart';
 import 'package:poopak_app/view_model/user_vmodel.dart';
 import 'package:provider/provider.dart';
 
-Future<void> customAlartDialog(
+Future<void> customAlertDialog(
     BuildContext context) async {
   await showGeneralDialog(
     context: context,

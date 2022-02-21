@@ -13,18 +13,24 @@ class TakhfifPage extends StatelessWidget {
         child: Scaffold(
           backgroundColor: Theme.of(context).backgroundColor,
           resizeToAvoidBottomInset: false,
-          appBar: TabBar(
-            labelColor: Colors.black,
-            tabs: [
-              Tab(
-                text: 'تخفیف ها',
-              ),
-              Tab(
-                text: 'جایزه ها',
-              )
-            ],
-            indicatorColor: Colors.black,
-            automaticIndicatorColorAdjustment: true,
+          appBar: AppBar(
+            title: Text("تخفیف ها و جایزه ها",style: TextStyle(color: Colors.white),),
+            bottom: PreferredSize(
+                child: TabBar(
+                  
+                  labelColor: Colors.white,
+                  tabs: [
+                    Tab(
+                      text: 'تخفیف ها',
+                    ),
+                    Tab(
+                      text: 'جایزه ها',
+                    )
+                  ],
+                  indicatorColor: Colors.white,
+                  automaticIndicatorColorAdjustment: true,
+                ),
+                preferredSize: Size.fromHeight(50)),
           ),
           body: TabBarView(
               physics: BouncingScrollPhysics(), children: [tab1(), tab2()]),
@@ -34,9 +40,9 @@ class TakhfifPage extends StatelessWidget {
   Widget tab1() {
     return ListView.builder(
       shrinkWrap: true,
-itemCount: offs.length,
+      itemCount: offs.length,
       itemBuilder: (context, index) => ListTile(
-        title: Text(offs[index]),
+        title: ListTile(title: Text(offs[index])),
       ),
     );
   }
@@ -45,7 +51,6 @@ itemCount: offs.length,
     return ListView.builder(
       shrinkWrap: true,
       itemCount: gifts.length,
-
       itemBuilder: (context, index) => ListTile(
         title: Text(gifts[index]),
       ),

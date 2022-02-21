@@ -14,7 +14,7 @@ class BuyPageAppbar extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 32),
             child: Container(
-              width: ResponsiveApp().mq.size.width,
+              width: MediaQuery.of(context).size.width,
               child: Selector<BuyVModel, int>(
                 selector: (_, v) => v.pageCounter,
                 builder: (_, value, __) => Column(
@@ -102,7 +102,7 @@ class BuyPageAppbar extends StatelessWidget {
                       ),
                     ),
                     Container(
-                      width: ResponsiveApp().mq.size.width,
+                      width: MediaQuery.of(context).size.width,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [

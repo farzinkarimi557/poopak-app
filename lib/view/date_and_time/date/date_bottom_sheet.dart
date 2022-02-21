@@ -33,7 +33,7 @@ class _DateBottomSheetState extends State<DateBottomSheet> {
     var dateVModel = Provider.of<DateVModel>(context, listen: false);
     var buyVModel = Provider.of<BuyVModel>(context, listen: false);
     return Container(
-      height: ResponsiveApp().mq.size.height * 0.5,
+      height: MediaQuery.of(context).size.height * 0.5,
       child: Directionality(
         textDirection: TextDirection.rtl,
         child: Scaffold(

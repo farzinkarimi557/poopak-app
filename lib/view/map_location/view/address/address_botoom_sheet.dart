@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:page_transition/page_transition.dart';
 import 'package:poopak_app/helpers/const.dart';
 import 'package:poopak_app/model/address.dart';
 import 'package:poopak_app/view/buy/buy_vmodel.dart';
@@ -32,7 +33,7 @@ class _AddressBottomSheetState extends State<AddressBottomSheet> {
         Provider.of<AddressBottomSheetVModel>(context, listen: false);
     return Container(
       color: Theme.of(context).backgroundColor,
-      height: ResponsiveApp().mq.size.height * 0.5,
+      height: MediaQuery.of(context).size.height * 0.5,
       padding: EdgeInsets.symmetric(horizontal: 10),
       child: Directionality(
         textDirection: TextDirection.rtl,
@@ -116,19 +117,17 @@ class _AddressBottomSheetState extends State<AddressBottomSheet> {
                         style: TextStyle(color: Theme.of(context).colorScheme.secondary),
                       ),
                       onPressed: () {
-                        showDialog(
-                          context: context,
-                          builder: (context) => MultiProvider(
-                            providers: [
-                              ChangeNotifierProvider(
-                                create: (context) => MapVModel(),
-                              ),
-                              ChangeNotifierProvider.value(value: userAddress)
-                            ],
-                            child: MapPage(
-                                selectedCityCode: 8623, userName: "userName"),
-                          ),
-                        );
+                        Navigator.push(context, PageTransition(child: MultiProvider(
+                          providers: [
+                            ChangeNotifierProvider(
+                              create: (context) => MapVModel(),
+                            ),
+                            ChangeNotifierProvider.value(value: userAddress),
+                          ],
+                          child: MapPage(
+                              selectedCityCode: 8623, userName: "userName"),
+                        ), type: PageTransitionType.fade));
+
                       },
                     ),
                   ),

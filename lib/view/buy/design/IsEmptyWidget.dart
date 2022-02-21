@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:poopak_app/helpers/const.dart';
+import 'package:poopak_app/view/buy/design/list_tile_design.dart';
 import '../buy_vmodel.dart';
 import 'package:provider/provider.dart';
 
@@ -11,6 +12,7 @@ class IsEmptyRoom extends StatelessWidget {
     var valuable = Provider.of<BuyVModel>(context, listen: false);
     valuable.validator.removeWhere((element) => element=="خالی از سکونت");
     valuable.validator.remove("خالی از سکونت");
+
     return valuable.addSession("خالی از سکونت", value);
   }
 
@@ -21,17 +23,19 @@ class IsEmptyRoom extends StatelessWidget {
       valuable.validator.add("خالی از سکونت");
     }
 
-    return Column(crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: Text(
-          'آیا محل شما خالی از سکونت است؟',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
+    return BuyListTile(
+      trailing: Selector<BuyVModel, String?>(
+        builder: (context, value, child) => value != null
+            ? Icon(Icons.check_circle, color: Colors.green)
+            : Icon(
+          Icons.circle_outlined,
+          color: Colors.grey.shade300,
         ),
+        selector: (p0, p1) => p1.session["خالی از سکونت"],
       ),
+      title:"آیا محل شما خالی از سکونت است؟",
+        leading: Icon(Icons.image),
+        children: [
       Row(
         children: [
           Expanded(

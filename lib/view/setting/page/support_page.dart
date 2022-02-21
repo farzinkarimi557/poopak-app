@@ -12,22 +12,29 @@ class SupportPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(title),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        title: Text(title,style: TextStyle(fontWeight: FontWeight.bold),),
       ),
-      body: ListView.builder(
-        itemCount: options.length,
-        shrinkWrap: true,
-        itemBuilder: (context, index) => Card(
-          elevation: 5,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
-          child: ListTile(
-            onTap: () {
-              if(options[index]["options"]!=null)
-              AutoRouter.of(context).push(SupportRoute(
-                  options: options[index]["options"],
-                  title: options[index]["name"]));
-            },
-            title: Text(options[index]["name"]),
+      body: Padding(
+        padding: EdgeInsets.symmetric(vertical: 24),
+        child: ListView.builder(
+          itemCount: options.length,
+          shrinkWrap: true,
+          itemBuilder: (context, index) => Padding(
+            padding: EdgeInsets.symmetric(horizontal: 8),
+            child: Card(
+              child: ListTile(
+                contentPadding: EdgeInsets.symmetric(horizontal: 32,vertical: 4),
+                onTap: () {
+                  if(options[index]["options"]!=null)
+                  AutoRouter.of(context).push(SupportRoute(
+                      options: options[index]["options"],
+                      title: options[index]["name"]));
+                },
+                title: Text(options[index]["name"]),
+              ),
+            ),
           ),
         ),
       ),

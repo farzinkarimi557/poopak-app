@@ -31,7 +31,7 @@ class AuthDrawer extends StatelessWidget {
       height: 80,
       child: ListTile(
         onTap: () async {
-          await customAlartDialog(context);
+          customAlertDialog(context);
         },
         subtitle: Text('لطفا وارد شوید'),
         title: Text('خوش امدید!'),

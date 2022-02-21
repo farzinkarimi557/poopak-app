@@ -1,30 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:styled_widget/styled_widget.dart';
 
 class InboxPage extends StatelessWidget {
-  const InboxPage(
-      {Key? key, required this.massages})
-      : super(key: key);
+  const InboxPage({Key? key, required this.massages}) : super(key: key);
   final List<String> massages;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-
-      home: Scaffold(
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
         appBar: AppBar(
-          title: Text("پیام ها"),
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          title: Text("پیام ها").fontWeight(FontWeight.bold),
         ),
         body: ListView.builder(
+          physics:
+              AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
           itemCount: massages.length,
-          shrinkWrap: true,
-          itemBuilder: (context, index) => Card(
-            elevation: 5,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
-            child: ListTile(
-
-              title: Text(massages[index]),
-            ),
-          ),
+          itemBuilder: (context, index) {
+            return Card(
+              child: ExpansionTile(
+                  title: Text(massages[index]).bold().fontSize(16),
+                  children: List.generate(
+                      30, (_) => Text(massages[index]).bold().fontSize(16))),
+            ).padding(horizontal: 12);
+          },
         ),
       ),
     );

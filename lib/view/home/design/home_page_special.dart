@@ -31,14 +31,14 @@ class HomePageSpecial extends StatelessWidget {
                   borderRadius: BorderRadius.all(
                       Radius.circular(25))),
               height:
-              ResponsiveApp().mq.size.height * 0.25,
-              width: ResponsiveApp().mq.size.width,
+              MediaQuery.of(context).size.height * 0.25,
+              width: MediaQuery.of(context).size.width,
               child: ClipRRect(
                 borderRadius:
                 BorderRadius.all(Radius.circular(25)),
                 child: Image.network(
                   image,
-                  width: ResponsiveApp().mq.size.width,
+                  width: MediaQuery.of(context).size.width,
                   alignment: Alignment.centerLeft,
                   fit: BoxFit.cover,
                 ),

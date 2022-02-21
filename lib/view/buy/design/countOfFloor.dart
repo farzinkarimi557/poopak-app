@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:poopak_app/helpers/const.dart';
+import 'package:poopak_app/view/buy/design/list_tile_design.dart';
 import '../buy_vmodel.dart';
 import 'package:provider/provider.dart';
 
@@ -11,6 +12,7 @@ class CountOfFloors extends StatelessWidget {
 
     valuable.validator.removeWhere((element) => element=="تعداد طبقات");
     valuable.deleteSession("تعداد طبقات");
+
     return valuable.addSession("تعداد طبقات", index);
   }
 
@@ -21,18 +23,21 @@ class CountOfFloors extends StatelessWidget {
       valuable.validator.add("تعداد طبقات");
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          child: Text(
-            'ساختمان شما چند طبقه است؟',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
+    return BuyListTile(
+      trailing: Selector<BuyVModel, int?>(
+        builder: (context, value, child) => value != null
+            ? Icon(Icons.check_circle, color: Colors.green)
+            : Icon(
+          Icons.circle_outlined,
+          color: Colors.grey.shade300,
         ),
+        selector: (p0, p1) => p1.session["تعداد طبقات"],
+      ),
+      leading: Icon(Icons.image),
+      title: 'ساختمان شما چند طبقه است؟' ,
+      children: [
         Container(
-          height: 56,
+          height: 64,
           child: ListView(
             physics: BouncingScrollPhysics(),
             scrollDirection: Axis.horizontal,

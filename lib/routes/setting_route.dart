@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:poopak_app/view/buy/BuySetTime.dart';
 import 'package:poopak_app/view/category/category_page.dart';
 import '../view/home/home_parent.dart';
 
@@ -20,8 +21,17 @@ import '../view/setting/page/takhfif_page.dart';
       page: ProductPeek,
       transitionsBuilder: TransitionsBuilders.fadeIn,
     ),
+//    AutoRoute(
+//      path: "/buy",
+//      name: "BuyRouter",
+//      page: BuyPage,
+//      children: [
+//        AutoRoute(path: '', page: BooksPage),
+//        AutoRoute(path: ':bookId', page: BookDetailsPage),
+//        RedirectRoute(path: '*', redirectTo: ''),
+//      ],
+//    ),
     AutoRoute(page: CategoryPage, path: "category"),
-
     AutoRoute(
       page: HomeParent,
       name: "firstRouter",
@@ -32,7 +42,6 @@ import '../view/setting/page/takhfif_page.dart';
           path: "home",
           page: HomePage,
           name: "homeRouter",
-
         ),
         AutoRoute(page: OrderPage, path: "order", name: "orderRouter"),
         AutoRoute(

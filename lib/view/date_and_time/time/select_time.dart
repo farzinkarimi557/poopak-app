@@ -75,11 +75,11 @@ class _TimePickerWidgetState extends State<TimePickerWidget> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: ResponsiveApp().mq.size.width,
+              width: MediaQuery.of(context).size.width,
               child: Center(
                 child: Container(
-                    width: ResponsiveApp().mq.size.width * 0.5,
-                    height: ResponsiveApp().mq.size.height * 0.15,
+                    width: MediaQuery.of(context).size.width * 0.5,
+                    height: MediaQuery.of(context).size.height * 0.15,
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

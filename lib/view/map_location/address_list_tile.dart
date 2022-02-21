@@ -27,13 +27,14 @@ class AddressListTile extends StatelessWidget {
           onTap: () {
             var selectedAddress =
                 Provider.of<AddressBottomSheetVModel>(context, listen: false);
-            final buyVModel =
-                Provider.of<BuyVModel>(context, listen: false);
+            final buyVModel = Provider.of<BuyVModel>(context, listen: false);
             if ((buyVModel.session["address"]["name"] as String).isNotEmpty)
               selectedAddress.address =
                   UserAddress.fromJson(buyVModel.session["address"]);
 
             showCupertinoModalBottomSheet(
+              useRootNavigator:true ,
+
               topRadius: Radius.circular(15),
               barrierColor: Colors.black12,
               expand: false,
@@ -43,7 +44,7 @@ class AddressListTile extends StatelessWidget {
                   ChangeNotifierProvider.value(value: buyVModel),
                   ChangeNotifierProvider.value(
                       value:
-                          Provider.of<AddressVModel>(context, listen: false)),
+                      Provider.of<AddressVModel>(context, listen: false)),
                   ChangeNotifierProvider.value(value: selectedAddress),
                 ], child: AddressBottomSheet(userName: "farzinkarimi"));
               },
@@ -56,7 +57,10 @@ class AddressListTile extends StatelessWidget {
                 Icons.location_on,
                 color: Colors.black54,
               ),
-              if (value.isEmpty) Text("انتخاب آدرس") else Text(valuable.session["address"]["addressEntered"]),
+              if (value.isEmpty)
+                Text("انتخاب آدرس")
+              else
+                Text(valuable.session["address"]["addressEntered"]),
             ],
           ),
           trailing: Icon(Icons.keyboard_arrow_down),

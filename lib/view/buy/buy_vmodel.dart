@@ -6,7 +6,6 @@ class BuyVModel extends ChangeNotifier {
   int _pageCounter = 0;
   String? _caption;
 
-
   Map<String, dynamic> get session => _session;
 
   set session(Map<String, dynamic> s) {
@@ -17,7 +16,6 @@ class BuyVModel extends ChangeNotifier {
   void addSession(String key, dynamic value) {
     Map<String, dynamic> buffer = {key: value};
     _session.addEntries(buffer.entries);
-
     notifyListeners();
   }
 
@@ -25,32 +23,27 @@ class BuyVModel extends ChangeNotifier {
     _session.remove(key);
     notifyListeners();
   }
-  void deleteSessionExtraWidget(String key,String value) {
+
+  void deleteSessionExtraWidget(String key, String value) {
     _session[key].remove(value);
     notifyListeners();
   }
-  void deleteSessionSingleSelectListTile(String key, String key2) {
-    _session[key][key2] = "";
 
+  void deleteSessionSingleSelectListTile(String key) {
+    _session[key] = null;
     notifyListeners();
   }
 
-  void deleteSessionMultiSelectListTile(String key, String key2, String value) {
-    _session[key][key2] = [..._session[key][key2]];
-    _session[key][key2].remove(value);
-
+  void deleteSessionMultiSelectListTile(String key, String value) {
+    _session[key] = [..._session[key]].cast<String>();
+    _session[key].remove(value);
+    if (_session[key].length==0) _session[key] = null;
     notifyListeners();
   }
-
-
-
-
 
   int get pageCounter => _pageCounter;
 
   String? get caption => _caption;
-
-
 
 //
 
@@ -59,15 +52,10 @@ class BuyVModel extends ChangeNotifier {
     notifyListeners();
   }
 
-
-
   set caption(String? c) {
     _caption = c;
     notifyListeners();
   }
-
-
-
 
 //
 }

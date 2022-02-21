@@ -93,7 +93,7 @@ class MapPage extends StatelessWidget {
                               expand: false,
                               bounce: true,
                               context: context,
-                              builder: (context) =>
+                              builder: (_) =>
                                   ChangeNotifierProvider.value(
                                       value: addressProvider,
                                       child: UserNewLocationModal(address)),

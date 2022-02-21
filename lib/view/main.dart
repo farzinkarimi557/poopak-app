@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:poopak_app/view/home/home_vmodel.dart';
 import 'package:poopak_app/view_model/city_vmodel.dart';
 import 'package:poopak_app/view_model/product_vmodel.dart';
@@ -8,14 +9,16 @@ import 'drawer/drawer_vmodel.dart';
 import 'package:poopak_app/routes/setting_route.gr.dart';
 import 'package:provider/provider.dart';
 
+
 void main() {
+
   runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  // This widget is the root of your application.
-  MyApp({Key? key}) : super(key: key);
   final _appRouter = AppRouter();
+
+  MyApp({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -36,12 +39,13 @@ class MyApp extends StatelessWidget {
         )
       ],
       child: MaterialApp.router(
+
         routerDelegate: AutoRouterDelegate(_appRouter),
         routeInformationParser: _appRouter.defaultRouteParser(),
         theme: ThemeData(
           textTheme: TextTheme(headline1: TextStyle(fontSize: 12)),
           colorScheme: ColorScheme(
-              primary: Colors.white70,
+              primary: Color(0xFF5f51ba),
               primaryVariant: Colors.grey,
               secondary: Color(0xFF5f51ba),
               secondaryVariant: Colors.deepPurple,
@@ -63,12 +67,4 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class ResponsiveApp {
-  static MediaQueryData? _mediaQueryData;
 
-  MediaQueryData get mq => _mediaQueryData!;
-
-  static void setMq(BuildContext context) {
-    _mediaQueryData = MediaQuery.of(context);
-  }
-}

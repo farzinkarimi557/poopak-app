@@ -2,14 +2,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:poopak_app/helpers/const.dart';
+import 'package:poopak_app/view/buy/design/list_tile_design.dart';
 import '../buy_vmodel.dart';
 import 'package:provider/provider.dart';
 
 class CustomerGender extends StatelessWidget {
+
   void set(BuildContext context, String genderTitle) {
     var valuable = Provider.of<BuyVModel>(context, listen: false);
     valuable.validator.removeWhere((element) => element=="جنسیت بیمار");
     valuable.deleteSession("جنسیت بیمار");
+
     return valuable.addSession("جنسیت بیمار", genderTitle);
   }
 
@@ -19,18 +22,19 @@ class CustomerGender extends StatelessWidget {
     if (valuable.session["جنسیت بیمار"] == null) {
       valuable.validator.add("جنسیت بیمار");
     }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          child: Text(
-            'جنسیت بیمار کدامیک میباشد؟',
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-            ),
-          ),
+    return BuyListTile(
+      trailing: Selector<BuyVModel, String?>(
+        builder: (context, value, child) => value != null
+            ? Icon(Icons.check_circle, color: Colors.green)
+            : Icon(
+          Icons.circle_outlined,
+          color: Colors.grey.shade300,
         ),
+        selector: (p0, p1) => p1.session["جنسیت بیمار"],
+      ),
+      leading: Icon(Icons.image),
+      title:  'جنسیت بیمار',
+      children: [
         Row(
           children: [
             Expanded(

@@ -1,8 +1,10 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:poopak_app/helpers/const.dart';
+import 'package:poopak_app/routes/setting_route.gr.dart';
 import '../../view_model/city_vmodel.dart';
 import '../auth/auth_vmodel.dart';
 import 'package:poopak_app/view/buy/buy_vmodel.dart';
@@ -245,22 +247,24 @@ class _NextButton extends StatelessWidget {
       child: CustomRaisedButton(onPress: () {
         final value =Provider.of<BuyVModel>(context, listen: false);
 
-        Navigator.push(
-          materialKey.currentContext!,
-          PageTransition(
-            settings: RouteSettings(arguments: materialKey),
-            type: PageTransitionType.fade,
-            child: MultiProvider(
-                providers: [
-                  ChangeNotifierProvider(
-                      create: (_) => CityVModel()),
 
-                ],
-                child: Container(
-                  color: Colors.blue,
-                )),
-          ),
-        );
+        AutoRouter.of(context).navigate(FirstRouter());
+//        Navigator.push(
+//          materialKey.currentContext!,
+//          PageTransition(
+//            settings: RouteSettings(arguments: materialKey),
+//            type: PageTransitionType.fade,
+//            child: MultiProvider(
+//                providers: [
+//                  ChangeNotifierProvider(
+//                      create: (_) => CityVModel()),
+//
+//                ],
+//                child: Container(
+//                  color: Colors.blue,
+//                )),
+//          ),
+//        );
 
         value.pageCounter++;
 

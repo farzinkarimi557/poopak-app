@@ -39,9 +39,9 @@ class DrawerItem extends StatelessWidget {
                       return drawerOffset.page == list.index
                           ? Transform(
                         transform: Matrix4.translationValues(
-                            (ResponsiveApp().mq.size.width * 0.55) -
+                            (MediaQuery.of(context).size.width * 0.55) -
                                 (notifier.offset *
-                                    ResponsiveApp().mq.size.width /
+                                    MediaQuery.of(context).size.width /
                                     2),
                             0.0,
                             0.0),
@@ -63,7 +63,7 @@ class _BlueBoxAroundSelected extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(top: 8, bottom: 8),
       child: Container(
-        width: ResponsiveApp().mq.size.width * 0.5,
+        width: MediaQuery.of(context).size.width * 0.5,
         height: 46,
         decoration: BoxDecoration(
           color: Colors.blue.withOpacity(0.2),

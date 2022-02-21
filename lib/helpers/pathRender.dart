@@ -1,6 +1,5 @@
 
 import 'package:flutter/material.dart';
-import 'package:svg_path_parser/svg_path_parser.dart';
 
 List<List<dynamic>> paths = [
   [
@@ -30,18 +29,18 @@ List<List<dynamic>> paths = [
   ]
 ];
 
-class PathClipper extends CustomClipper<Path> {
-  PathClipper(this.singlePath);
-  final List singlePath;
-  Path path = Path();
-
-  @override
-  Path getClip(Size size) {
-    path = parseSvgPath(singlePath[1]);
-
-    return path;
-  }
-
-  @override
-  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
-}
+//class PathClipper extends CustomClipper<Path> {
+//  PathClipper(this.singlePath);
+//  final List singlePath;
+//  Path path = Path();
+//
+//  @override
+//  Path getClip(Size size) {
+//    path = parseSvgPath(singlePath[1]);
+//
+//    return path;
+//  }
+//
+//  @override
+//  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
+//}

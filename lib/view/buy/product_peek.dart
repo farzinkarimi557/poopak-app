@@ -1,6 +1,8 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:poopak_app/model/Products.dart';
+import 'package:poopak_app/view/map_location/address_vmodel.dart';
 import 'package:poopak_app/view_model/user_vmodel.dart';
 import '../main.dart';
 import 'package:poopak_app/view/buy/BuySetTime.dart';
@@ -32,17 +34,16 @@ class ProductPeek extends StatelessWidget {
                       color: Theme.of(context).colorScheme.secondary,
                       child: Hero(
                         tag: product.title,
-                        child: FadeInImage.assetNetwork(
-                          placeholder: 'assets/images/grey.jpg',
+                        child: CachedNetworkImage(
+                          placeholder: (context, url) => Container(
+                            color: Colors.grey.shade300,
+                          ),
                           fit: BoxFit.cover,
-                          placeholderCacheHeight: 230,
-                          imageErrorBuilder: (_, __, ___) => Center(
+                          errorWidget: (_, __, ___) => Center(
                             child: Icon(FontAwesomeIcons.images),
                           ),
                           fadeInCurve: Curves.easeOutSine,
-                          placeholderCacheWidth:
-                              (ResponsiveApp().mq.size.width).toInt(),
-                          image: product.image,
+                          imageUrl: product.image,
                           fadeInDuration: Duration(milliseconds: 100),
                         ),
                       ),
@@ -91,7 +92,7 @@ class ProductPeek extends StatelessWidget {
             ),
             Container(
                 alignment: Alignment.bottomRight,
-                width: ResponsiveApp().mq.size.width,
+                width: MediaQuery.of(context).size.width,
                 child: Row(
                   children: [
                     Expanded(
@@ -112,7 +113,10 @@ class ProductPeek extends StatelessWidget {
                                     ),
                                     ChangeNotifierProvider.value(
                                       value: user,
-                                    )
+                                    ),
+                                    ChangeNotifierProvider(
+                                      create: (_) => AddressVModel(),
+                                    ),
                                   ], child: BuyPage(product)),
                                 ));
                               },

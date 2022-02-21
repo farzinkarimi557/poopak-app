@@ -10,7 +10,6 @@ class ProductsVModel extends ChangeNotifier {
   List<ProductItem> products = [];
 
   List<CategoryItem> categoryItems = [];
-  bool _showSpinner = true;
   late ProductService _productService;
 
 
@@ -20,10 +19,7 @@ class ProductsVModel extends ChangeNotifier {
     _productService = ProductService(GetProductsAPIs());
   }
 
-  void changeSpinner() {
-    _showSpinner = !_showSpinner;
-    notifyListeners();
-  }
+
 
   Future<void> deleteProducts() async {
     products = [];

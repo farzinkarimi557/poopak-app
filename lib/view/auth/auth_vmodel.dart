@@ -5,7 +5,6 @@ import 'package:poopak_app/model/user.dart';
 import 'package:poopak_app/services/auth_service/API/get_auth_apis.dart';
 import 'package:poopak_app/services/auth_service/API/get_auth_locally.dart';
 import 'package:poopak_app/services/auth_service/auth_service.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthVModel extends ChangeNotifier {
   User? tempUser;

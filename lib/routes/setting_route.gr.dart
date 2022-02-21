@@ -10,6 +10,7 @@
 
 import 'package:auto_route/auto_route.dart' as _i6;
 import 'package:flutter/material.dart' as _i12;
+import 'package:poopak_app/routes/route_animation.dart';
 
 import '../model/CategoryItem.dart' as _i14;
 import '../model/Products.dart' as _i13;
@@ -61,43 +62,35 @@ class AppRouter extends _i6.RootStackRouter {
           routeData: routeData, child: const _i6.EmptyRouterPage());
     },
     SettingRoute.name: (routeData) {
-      return _i6.CustomPage<dynamic>(
-          routeData: routeData,
-          child: _i7.SettingPage(),
-          opaque: true,
-          barrierDismissible: false);
+      return SharedAxisTransitionPageWrapper(routeData: routeData, child: _i7.SettingPage());
     },
     InboxRoute.name: (routeData) {
       final args = routeData.argsAs<InboxRouteArgs>();
-      return _i6.CustomPage<dynamic>(
-          routeData: routeData,
-          child: _i8.InboxPage(key: args.key, massages: args.massages),
-          opaque: true,
-          barrierDismissible: false);
+      return SharedAxisTransitionPageWrapper(
+        routeData: routeData,
+        child: _i8.InboxPage(key: args.key, massages: args.massages),
+      );
     },
     RulesRoute.name: (routeData) {
       final args = routeData.argsAs<RulesRouteArgs>();
-      return _i6.CustomPage<dynamic>(
-          routeData: routeData,
-          child: _i9.RulesPage(args.rules),
-          opaque: true,
-          barrierDismissible: false);
+      return SharedAxisTransitionPageWrapper(
+        routeData: routeData,
+        child: _i9.RulesPage(args.rules),
+      );
     },
     SupportRoute.name: (routeData) {
       final args = routeData.argsAs<SupportRouteArgs>();
-      return _i6.CustomPage<dynamic>(
-          routeData: routeData,
-          child: _i10.SupportPage(args.options, args.title),
-          opaque: true,
-          barrierDismissible: false);
+      return SharedAxisTransitionPageWrapper(
+        routeData: routeData,
+        child: _i10.SupportPage(args.options, args.title),
+      );
     },
     TakhfifRoute.name: (routeData) {
       final args = routeData.argsAs<TakhfifRouteArgs>();
-      return _i6.CustomPage<dynamic>(
-          routeData: routeData,
-          child: _i11.TakhfifPage(gifts: args.gifts, offs: args.offs),
-          opaque: true,
-          barrierDismissible: false);
+      return SharedAxisTransitionPageWrapper(
+        routeData: routeData,
+        child: _i11.TakhfifPage(gifts: args.gifts, offs: args.offs),
+      );
     }
   };
 

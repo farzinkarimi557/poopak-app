@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:page_transition/page_transition.dart';
-import 'package:poopak_app/helpers/CustomShowDialog.dart';
 import 'package:poopak_app/helpers/const.dart';
 import 'package:poopak_app/model/Products.dart';
+import 'package:poopak_app/view/buy/design/multi_select_item.dart';
+import 'package:poopak_app/view/buy/design/single_select_item.dart';
 import '../../view_model/city_vmodel.dart';
 import 'package:poopak_app/view_model/user_vmodel.dart';
 import '../auth/auth_vmodel.dart';
@@ -27,9 +28,8 @@ import 'design/extraJobs.dart';
 class OrderingPage extends StatelessWidget {
   final GlobalKey<NavigatorState> orderingKey;
   final ProductItem product;
-  final Function callBack;
 
-  OrderingPage(this.orderingKey, this.product, this.callBack);
+  OrderingPage(this.orderingKey, this.product);
 
   final ScrollController scrollController = ScrollController();
 
@@ -41,51 +41,70 @@ class OrderingPage extends StatelessWidget {
       resizeToAvoidBottomInset: false,
       body: Directionality(
         textDirection: TextDirection.rtl,
-        child: Container(
-          margin: EdgeInsets.only(right: 16),
-          child: ListView.custom(
+        child: ListView(
+
+            shrinkWrap: true,
+            padding: EdgeInsets.symmetric(vertical: 16, horizontal: 18),
             physics: BouncingScrollPhysics(),
             controller: scrollController,
-            childrenDelegate: SliverChildListDelegate(
-              [
-                ListView(
-                  physics: NeverScrollableScrollPhysics(),
-                  padding: const EdgeInsets.all(20).copyWith(top: 10, right: 8),
-                  shrinkWrap: true,
-                  children: [
-                    ...callBack(false),
-                    ...callBack(true),
-                  ],
+            children: [
+
+
+              if (product.option
+                  .any((element) => element.containsKey("workerGender")))
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  child: WorkerGender(),
                 ),
-                if (product.option
-                    .any((element) => element.containsKey("genderWidget")))
-                  WorkerGender(),
-                if (product.option
-                    .any((element) => element.containsKey("dutyWidget")))
-                  CountOfWorkers(),
-                if (product.option
-                    .any((element) => element.containsKey("dutyWidget")))
-                  CustomerGender(),
-                if (product.option
-                    .any((element) => element.containsKey("isEmptyRoomWidget")))
-                  IsEmptyRoom(),
-                if (product.option
-                    .any((element) => element.containsKey("countOfFloors")))
-                  CountOfFloors(),
-                if (product.option
-                    .any((element) => element.containsKey("dutyWidget")))
-                  BedroomsAndBathrooms(),
-                if (product.option
-                    .any((element) => element.containsKey("extra")))
-                  ExtraWorks(product.option
+              if (product.option
+                  .any((element) => element.containsKey("countOfWorkers")))
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  child: CountOfWorkers(),
+                ),
+              if (product.option
+                  .any((element) => element.containsKey("customerGender")))
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  child: CustomerGender(),
+                ),
+              if (product.option
+                  .any((element) => element.containsKey("isEmptyRoom")))
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  child: IsEmptyRoom(),
+                ),
+              if (product.option
+                  .any((element) => element.containsKey("countOfFloors")))
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  child: CountOfFloors(),
+                ),
+              if (product.option.any(
+                  (element) => element.containsKey("kitchensAndBathrooms")))
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  child: KitchensAndBathrooms(),
+                ),
+              if (product.option.any((element) => element.containsKey("extra")))
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  child: ExtraWorks(product.option
                       .firstWhere((element) => element['type'] == 4)),
-                SizedBox(
-                  height: 200,
-                )
-              ],
-            ),
-          ),
-        ),
+
+                ),
+              ...product.option.where((element) => element["type"] == 2).toList().map((e) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                child: SingleSelectItem(e),
+              )),
+              ...product.option.where((element) => element["type"] == 3).toList().map((e) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                child: MultiSelectItem(e),
+              )),
+              SizedBox(
+                height: 200,
+              )
+            ]),
       ),
     );
   }
@@ -103,8 +122,7 @@ class _NextButton extends StatelessWidget {
         textColor: Colors.white,
         text: "تایید",
         onPress: () async {
-          final value =
-              Provider.of<BuyVModel>(context, listen: false);
+          final value = Provider.of<BuyVModel>(context, listen: false);
           var user = Provider.of<UserVModel>(context, listen: false);
 
           if (value.validator.isNotEmpty) {
@@ -126,11 +144,11 @@ class _NextButton extends StatelessWidget {
                   ChangeNotifierProvider.value(
                     value: Provider.of<UserVModel>(context, listen: false),
                   ),
+                  ChangeNotifierProvider.value(
+                    value: Provider.of<AddressVModel>(context, listen: false),
+                  ),
                   ChangeNotifierProvider(create: (_) => TimeVModel()),
                   ChangeNotifierProvider(create: (_) => DateVModel()),
-                  ChangeNotifierProvider(
-                    create: (_) => AddressVModel(),
-                  ),
                   ChangeNotifierProvider(
                     create: (_) => AddressBottomSheetVModel(),
                   ),

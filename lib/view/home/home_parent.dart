@@ -2,7 +2,10 @@ import 'package:auto_route/auto_route.dart';
 import 'package:custom_navigation_bar/custom_navigation_bar.dart';
 import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:poopak_app/view/contact_us/invite_vmodel.dart';
 import 'package:poopak_app/view/home/home_vmodel.dart';
+import 'package:rive_splash_screen/rive_splash_screen.dart';
 import 'package:styled_widget/styled_widget.dart';
 import 'package:poopak_app/model/drawer_item_data.dart';
 import '../main.dart';
@@ -25,29 +28,18 @@ class _HomeParentState extends State<HomeParent> {
   Widget? drawerScreen;
 
   @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    ResponsiveApp.setMq(context);
+
     return CustomDrawer(
       changeDrawerCallBack: changeIndex,
       scaffold: Consumer<DrawerVModel>(
         builder: (context, value, child) =>
             value.page == DrawerIndex.HOME ? child! : drawerScreen!,
-        child:  Directionality(
+        child: Directionality(
           textDirection: TextDirection.rtl,
           child: AutoTabsScaffold(
-            routes: const [HomeRouter(), OrderRouter(), SettingRouter()],
 
+            routes: const [HomeRouter(), OrderRouter(), SettingRouter()],
             bottomNavigationBuilder: (_, tabsRouter) {
               return CustomNavigationBar(
                 selectedColor: Theme.of(context).colorScheme.secondary,
@@ -85,17 +77,15 @@ class _HomeParentState extends State<HomeParent> {
     );
   }
 
-  void changeIndex(DrawerIndex drawerIndexData) async{
+  void changeIndex(DrawerIndex drawerIndexData) async {
     var drawerIndex = Provider.of<DrawerVModel>(context, listen: false);
     if (drawerIndex.page != drawerIndexData) {
       if (drawerIndexData == DrawerIndex.HOME) {
         drawerScreen = null;
       } else if (drawerIndexData == DrawerIndex.Pay) {
         drawerScreen = PayScreen();
-
       } else {
         drawerScreen = ContantUs();
-
       }
       drawerIndex.updatePage(drawerIndexData);
     }

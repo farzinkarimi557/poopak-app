@@ -61,8 +61,8 @@ class _SignInOrSignUpState extends State<SignInOrSignUp> {
     return Scaffold(
       body: SingleChildScrollView(
         child: Container(
-          width: ResponsiveApp().mq.size.width * 0.8,
-          height: ResponsiveApp().mq.size.width * 0.9,
+          width: MediaQuery.of(context).size.width * 0.8,
+          height: MediaQuery.of(context).size.width * 0.9,
           decoration: BoxDecoration(
 //        boxShadow: [BoxShadow(blurRadius: 3, spreadRadius: 1)],
           ),

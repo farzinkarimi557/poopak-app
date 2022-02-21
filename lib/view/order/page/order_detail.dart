@@ -134,7 +134,7 @@ SizedBox(height: 12,),
                 IgnorePointer(
                   child: Container(
                     height: 200,
-                    width: ResponsiveApp().mq.size.width,
+                    width: MediaQuery.of(context).size.width,
                     child: FlutterMap(
                       mapController: controller,
                       options: MapOptions(

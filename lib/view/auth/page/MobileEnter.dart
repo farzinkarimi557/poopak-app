@@ -5,7 +5,6 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:persian_number_utility/persian_number_utility.dart';
 import 'package:poopak_app/helpers/EnsureVisible.dart';
-import '../../main.dart';
 import 'SignInOrSignUp.dart';
 import '../auth_vmodel.dart';
 import 'package:provider/provider.dart';
@@ -60,7 +59,6 @@ class _MobileEnterState extends State<MobileEnter> {
         controller: widget.editingController,
         textAlign: TextAlign.right,
         decoration: InputDecoration(
-
             helperText: ' ',
             hintText: '۰۰۰۰ ۳۴۵ ۰۹۱۲',
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
@@ -101,122 +99,120 @@ class _MobileEnterState extends State<MobileEnter> {
     final authVModel=Provider.of<AuthVModel>(context,listen: false);
     return GestureDetector(
       onTap: () => FocusScope.of(context).requestFocus(FocusNode()),
-      child: Container(
-        child: Form(
-          key: _formKey,
-          child: SingleChildScrollView(
-            physics: BouncingScrollPhysics(),
-            child: Container(
-              height: ResponsiveApp().mq.size.width*0.9,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Stack(
-                    children: [
-                      Container(
-                        padding: EdgeInsets.only(top: 25),
-                        alignment: Alignment.topCenter,
-                        child: Image.asset(
-                          'assets/images/AuthPageVector.png',
-                          width: ResponsiveApp().mq.size.width * 0.23,
-                        ),
+      child: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          physics: BouncingScrollPhysics(),
+          child: Container(
+            height: MediaQuery.of(context).size.width*0.9,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Stack(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.only(top: 25),
+                      alignment: Alignment.topCenter,
+                      child: Image.asset(
+                        'assets/images/AuthPageVector.png',
+                        width: MediaQuery.of(context).size.width * 0.23,
                       ),
-                      Container(
-                        alignment: Alignment.topCenter,
-                        padding: EdgeInsets.only(top: 20),
-                        child: Image.asset(
-                          'assets/images/AuthPageHand.png',
-                          width: ResponsiveApp().mq.size.width * 0.19,
-                        ),
-                      ),
-                      Positioned(
-                        right: 5,
-                        top: 5,
-                        child: IconButton(
-                          icon: Icon(EvaIcons.closeCircleOutline),
-                          onPressed: () {
-                            Navigator.pop(widget.ctx);
-
-                          },
-
-                        ),
-                      )
-                    ],
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    child: Text(
-                      'لطفا برای ورود یا ثبت نام شماره تلفن خود را وارد نمایید',
-                      textAlign: TextAlign.center,
                     ),
+                    Container(
+                      alignment: Alignment.topCenter,
+                      padding: EdgeInsets.only(top: 20),
+                      child: Image.asset(
+                        'assets/images/AuthPageHand.png',
+                        width: MediaQuery.of(context).size.width * 0.19,
+                      ),
+                    ),
+                    Positioned(
+                      right: 5,
+                      top: 5,
+                      child: IconButton(
+                        icon: Icon(EvaIcons.closeCircleOutline),
+                        onPressed: () {
+                          Navigator.pop(widget.ctx);
+
+                        },
+
+                      ),
+                    )
+                  ],
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  child: Text(
+                    'لطفا برای ورود یا ثبت نام شماره تلفن خود را وارد نمایید',
+                    textAlign: TextAlign.center,
                   ),
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-                    child: Directionality(
-                      textDirection: TextDirection.rtl,
-                      child: Stack(
-                        children: [
-                          Container(child: _buildMobileTextField()),
-                          Positioned(
-                            left: 8,
-                            top: 10,
-                            child: Container(
-                              height: 48,
-                              width: ResponsiveApp().mq.size.width * 0.22,
-                              child: Selector<AuthVModel,bool>(
-                                selector: (_, p1) => p1.showSpinner,
-                                builder: (_, notifier, __) => RaisedButton(
-                                  onPressed: () async {
-                                    authVModel.spinChange();
-                                     await _submitForm();
-                                    authVModel.spinChange();
-                                  },
-                                  child: !notifier
-                                      ? FittedBox(
-                                        child: Text(
-                                            'دریافت کد',
-                                            textAlign: TextAlign.center,
-                                            style: TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 12,
-                                            ),
+                ),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+                  child: Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: Stack(
+                      children: [
+                        Container(child: _buildMobileTextField()),
+                        Positioned(
+                          left: 8,
+                          top: 10,
+                          child: Container(
+                            height: 48,
+                            width: MediaQuery.of(context).size.width * 0.22,
+                            child: Selector<AuthVModel,bool>(
+                              selector: (_, p1) => p1.showSpinner,
+                              builder: (_, notifier, __) => RaisedButton(
+                                onPressed: () async {
+                                  authVModel.spinChange();
+                                   await _submitForm();
+                                  authVModel.spinChange();
+                                },
+                                child: !notifier
+                                    ? FittedBox(
+                                      child: Text(
+                                          'دریافت کد',
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 12,
                                           ),
-                                      )
-                                      : SpinKitPulse(color: Colors.white),
-                                  color: Theme.of(context).colorScheme.secondary,
-                                  shape: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(10),
-                                      borderSide: BorderSide(width: 0)),
-                                ),
+                                        ),
+                                    )
+                                    : SpinKitPulse(color: Colors.white),
+                                color: Theme.of(context).colorScheme.secondary,
+                                shape: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    borderSide: BorderSide(width: 0)),
                               ),
                             ),
                           ),
-                          Positioned(
-                            bottom: 1,
-                            child: Selector<AuthVModel,String>(
-                              selector: (_, p1) => p1.errorMassage,
-                                builder: (_, value, __) => AnimatedSwitcher(
-                                    duration: Duration(milliseconds: 500),
-                                    child: value !=""
-                                        ? Padding(
-                                            padding:
-                                                const EdgeInsets.only(right: 8.0),
-                                            child: Text(
-                                              value,
-                                              style: TextStyle(
-                                                  color: Colors.red,
-                                                  fontSize: 12),
-                                            ),
-                                          )
-                                        : Container())),
-                          )
-                        ],
-                      ),
+                        ),
+                        Positioned(
+                          bottom: 1,
+                          child: Selector<AuthVModel,String>(
+                            selector: (_, p1) => p1.errorMassage,
+                              builder: (_, value, __) => AnimatedSwitcher(
+                                  duration: Duration(milliseconds: 500),
+                                  child: value !=""
+                                      ? Padding(
+                                          padding:
+                                              const EdgeInsets.only(right: 8.0),
+                                          child: Text(
+                                            value,
+                                            style: TextStyle(
+                                                color: Colors.red,
+                                                fontSize: 12),
+                                          ),
+                                        )
+                                      : Container())),
+                        )
+                      ],
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),

@@ -33,20 +33,21 @@ class _AuthBuildState extends State<AuthBuild> {
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
         content: Container(
-          width: ResponsiveApp().mq.size.width * 0.8,
-          height: ResponsiveApp().mq.size.width * 0.9,
+          width: MediaQuery.of(context).size.width * 0.8,
+          height: MediaQuery.of(context).size.width * 0.9,
           child: Scaffold(
+
             resizeToAvoidBottomInset: false,
-            body: Container(
-              child: Navigator(
-                key: keyOne,
-                onGenerateRoute: (routeSettings) {
-                  return MaterialPageRoute(
-                    builder: (_) =>
-                        MobileEnter(keyOne, editingController,context),
-                  );
-                },
-              ),
+            body: Navigator(
+
+              key: keyOne,
+              onGenerateRoute: (routeSettings) {
+                return MaterialPageRoute(
+
+                  builder: (_) =>
+                      MobileEnter(keyOne, editingController,context),
+                );
+              },
             ),
           ),
         ),

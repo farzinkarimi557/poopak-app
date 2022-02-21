@@ -15,7 +15,7 @@ class TimeWidget extends StatelessWidget {
     var valuable = Provider.of<BuyVModel>(context, listen: false);
 
     return Container(
-      height: ResponsiveApp().mq.size.height * 0.5,
+      height: MediaQuery.of(context).size.height * 0.5,
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Directionality(
         textDirection: TextDirection.rtl,
@@ -80,7 +80,7 @@ class TimeWidget extends StatelessWidget {
                 ),
               ),
               Container(
-                height: 55,
+                height: 64,
                 child: ListView(
                   physics: BouncingScrollPhysics(),
                   scrollDirection: Axis.horizontal,

@@ -13,7 +13,7 @@ class DateLine extends StatelessWidget {
       builder: (context, value, child) =>Container(
 
         height: 90,
-        width: ResponsiveApp().mq.size.width,
+        width: MediaQuery.of(context).size.width,
         child: ListView(
           scrollDirection: Axis.horizontal,
           children: List.generate(30, (index) {

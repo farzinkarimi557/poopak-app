@@ -24,8 +24,10 @@ class ListOfNumberGenerator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
-      width: 55,
-      margin: const EdgeInsets.symmetric(horizontal: 10),
+      width: 48,
+      height: 48,
+
+      margin: const EdgeInsets.symmetric(horizontal: 5,vertical: 8),
       decoration: BoxDecoration(
           border:
           value == index ? selectedGenderBorder : unselectedGenderBorder,
@@ -33,7 +35,7 @@ class ListOfNumberGenerator extends StatelessWidget {
               .of(context)
               .colorScheme
               .secondaryVariant : Colors.transparent,
-          borderRadius: BorderRadius.circular(35),
+          borderRadius: BorderRadius.circular(15),
           boxShadow: []),
       duration: Duration(milliseconds: 200),
       child: TextButton(
@@ -48,7 +50,7 @@ class ListOfNumberGenerator extends StatelessWidget {
                   .of(context)
                   .colorScheme
                   .primaryVariant,
-              fontSize: 17),
+              ),
         ),
         onPressed: () {
           if (value == index)

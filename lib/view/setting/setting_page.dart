@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
+import 'package:poopak_app/helpers/CustomShowDialog.dart';
+import 'package:poopak_app/model/setting_item.dart';
 import 'package:poopak_app/view/setting/setting_vmodel.dart';
 import 'package:poopak_app/view_model/user_vmodel.dart';
 import 'package:rive/rive.dart';
@@ -17,11 +19,6 @@ class SettingPage extends StatefulWidget {
 
 class _SettingPageState extends State<SettingPage> {
   @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
     var userService = Provider.of<UserVModel>(context, listen: false);
 
@@ -35,7 +32,7 @@ class _SettingPageState extends State<SettingPage> {
               {
                 return Center(
                     child: RiveAnimation.asset(
-                  'assets/rive/loading2.riv',
+                  'assets/rive/loading4.riv',
                   fit: BoxFit.fill,
                 ));
               }
@@ -48,7 +45,10 @@ class _SettingPageState extends State<SettingPage> {
                   UserCard(),
                   ActionsRow(),
                   Settings(snapshot.data!),
-                ].toColumn().padding(vertical: 30, horizontal: 20).scrollable();
+                ]
+                    .toColumn()
+                    .padding(vertical: 30, horizontal: 20)
+                    .scrollable(physics: BouncingScrollPhysics());
               }
           }
         },
@@ -70,9 +70,9 @@ class _SettingPageState extends State<SettingPage> {
     } catch (e) {
       return [];
     }
-    final data = jsonDecode(response.body) as List<dynamic>;
+    final data = jsonDecode(response.body);
     List<SettingsItemModel> widgets;
-    widgets = data.map((e) {
+    widgets = data.map<SettingsItemModel>((e) {
       return SettingsItemModel(
           color: Colors.primaries[_random.nextInt(Colors.primaries.length)]
                   [_random.nextInt(9) * 100] ??
@@ -110,7 +110,7 @@ class _SettingPageState extends State<SettingPage> {
 }
 
 class UserCard extends StatelessWidget {
-  Widget _buildUserRow(BuildContext context) {
+  Widget _buildUserRow({required BuildContext context, required String title}) {
     return <Widget>[
       const Icon(Icons.account_circle)
           .decorated(
@@ -121,7 +121,7 @@ class UserCard extends StatelessWidget {
           .padding(left: 16),
       <Widget>[
         Text(
-          'لطفا وارد شوید',
+          title,
           style: TextStyle(
             color: Theme.of(context).colorScheme.surface,
             fontSize: 18,
@@ -146,17 +146,22 @@ class UserCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _buildUserRow(context)
-        .padding(horizontal: 20, vertical: 10)
-        .decorated(
-            color: Theme.of(context).colorScheme.secondary,
-            borderRadius: BorderRadius.circular(20))
-        .elevation(
-          5,
-          shadowColor: Color(0xff3977ff),
+    return GestureDetector(
+      onTap: () => customAlertDialog(context),
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.secondary,
           borderRadius: BorderRadius.circular(20),
-        )
-        .alignment(Alignment.center);
+        ),
+        alignment: Alignment.center,
+        child: Consumer<UserVModel>(builder: (_, value, child) => _buildUserRow(
+            context: context,
+            title: value.user != null
+                ? value.user!.name
+                : "لطفا وارد شوید"),),
+      ),
+    );
   }
 }
 
@@ -173,7 +178,7 @@ class ActionsRow extends StatelessWidget {
     final Widget actionText = Text(
       name,
       style: TextStyle(
-        color:Colors.black.withOpacity(0.8),
+        color: Colors.black.withOpacity(0.8),
         fontSize: 12,
       ),
     );
@@ -187,37 +192,9 @@ class ActionsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => <Widget>[
         _buildActionItem('پرداختی ها', Icons.attach_money),
-        _buildActionItem('پشتیبانی', Icons.headset_mic),
-        _buildActionItem('پیام ها', Icons.message),
+        _buildActionItem('تغییرات ظاهری', Icons.settings),
         _buildActionItem('اطلاعیه ها', Icons.room_service),
       ].toRow(mainAxisAlignment: MainAxisAlignment.spaceAround);
-}
-
-class SettingsItemModel {
-  late IconData icon;
-  late Color color;
-  late String title;
-  late String description;
-  late Function onTab;
-
-  SettingsItemModel(
-      {required this.color,
-      required this.description,
-      required this.icon,
-      required this.title,
-      required this.onTab});
-
-  SettingsItemModel.fromJson(Map<String, dynamic> parsedJson) {
-    icon = parsedJson['icon'];
-    color = parsedJson['color'];
-    title = parsedJson['title'];
-    description = parsedJson['description'];
-  }
-
-  @override
-  toString() {
-    return this.title;
-  }
 }
 
 class Settings extends StatelessWidget {
@@ -264,7 +241,8 @@ class SettingsItem extends StatefulWidget {
 class _SettingsItemState extends State<SettingsItem> {
   @override
   Widget build(BuildContext context) {
-    final Widget icon = Icon(widget.icon, size: 20, color: Theme.of(context).colorScheme.surface)
+    final Widget icon = Icon(widget.icon,
+            size: 20, color: Theme.of(context).colorScheme.surface)
         .padding(all: 12)
         .decorated(
           color: widget.iconBgColor,
@@ -284,8 +262,8 @@ class _SettingsItemState extends State<SettingsItem> {
     final Widget description = Text(
       widget.description,
     ).textStyle(
-       TextStyle(
-        color: Colors.grey.shade200,
+      TextStyle(
+        color: Colors.grey.shade400,
         fontWeight: FontWeight.bold,
         fontSize: 12,
       ),

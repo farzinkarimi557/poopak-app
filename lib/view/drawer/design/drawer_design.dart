@@ -49,7 +49,7 @@ class DrawerDesign extends StatelessWidget {
         resizeToAvoidBottomInset: false,
         body: Container(
             padding: EdgeInsets.only(top: 10),
-            height: ResponsiveApp().mq.size.height - 50,
+            height: MediaQuery.of(context).size.height - 50,
             child: ListView(
               children: [
                 Consumer<UserVModel>(
