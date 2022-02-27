@@ -5,7 +5,7 @@ import '../../auth/auth_vmodel.dart';
 import 'package:poopak_app/view/auth/CircleAvatarDrawer.dart';
 import 'package:poopak_app/view/drawer/design/drawer_item.dart';
 import 'package:poopak_app/view/drawer/drawer.dart';
-import 'package:poopak_app/view/main.dart';
+import '../../../main.dart';
 import 'package:poopak_app/view_model/user_vmodel.dart';
 import 'package:provider/provider.dart';
 

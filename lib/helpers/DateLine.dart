@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:poopak_app/view/date_and_time/date/date_vmodel.dart';
-import '../view/main.dart';
+import '../main.dart';
 import 'package:provider/provider.dart';
 import 'package:shamsi_date/shamsi_date.dart';
 

@@ -3,7 +3,7 @@ import 'package:flutter_inner_drawer/inner_drawer.dart';
 import 'package:poopak_app/model/drawer_item_data.dart';
 import 'package:poopak_app/view/drawer/drawer_vmodel.dart';
 import 'package:poopak_app/view/home/home_scroll_controller_and_drawer_key.dart';
-import 'package:poopak_app/view/main.dart';
+import '../../../main.dart';
 import 'package:provider/provider.dart';
 
 

@@ -2,7 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_swiper_plus/flutter_swiper_plus.dart';
 import 'package:poopak_app/view/home/home_vmodel.dart';
-import '../../main.dart';
+import '../../../main.dart';
 
 import '../../../view_model/product_vmodel.dart';
 import 'package:poopak_app/routes/setting_route.gr.dart';

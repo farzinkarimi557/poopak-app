@@ -7,7 +7,7 @@ import 'package:page_transition/page_transition.dart';
 import 'package:poopak_app/helpers/const.dart';
 import 'package:poopak_app/model/address.dart';
 import 'package:poopak_app/view/buy/buy_vmodel.dart';
-import 'package:poopak_app/view/main.dart';
+import '../../../../main.dart';
 import 'package:poopak_app/view/map_location/address_vmodel.dart';
 import 'package:poopak_app/view/map_location/view/address/address_bottom_sheet_vmodel.dart';
 import 'package:poopak_app/view/map_location/view/map/map_page.dart';

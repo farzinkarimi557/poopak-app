@@ -1,6 +1,6 @@
 import 'package:dotted_line/dotted_line.dart';
 import 'package:flutter/material.dart';
-import '../main.dart';
+import '../../main.dart';
 import 'buy_vmodel.dart';
 import 'package:provider/provider.dart';
 

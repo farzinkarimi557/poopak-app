@@ -6,7 +6,7 @@ import 'package:page_transition/page_transition.dart';
 import 'package:poopak_app/helpers/const.dart';
 import 'package:poopak_app/view_model/user_vmodel.dart';
 import '../pinField.dart';
-import '../../main.dart';
+import '../../../main.dart';
 import 'CompleteForm.dart';
 import '../auth_vmodel.dart';
 

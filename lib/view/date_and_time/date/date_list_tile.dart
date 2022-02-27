@@ -9,10 +9,9 @@ import 'package:provider/provider.dart';
 class DateListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final buyVModel=Provider.of<BuyVModel>(context, listen: false);
+    final buyVModel = Provider.of<BuyVModel>(context, listen: false);
     if (buyVModel.session["date"] == null) {
       buyVModel.session["date"] = [];
-
       buyVModel.validator.add("date");
     }
     return ListTile(
@@ -21,9 +20,9 @@ class DateListTile extends StatelessWidget {
         enableDrag: false,
         context: context,
         builder: (_) => MultiProvider(providers: [
-
           ChangeNotifierProvider.value(value: buyVModel),
-          ChangeNotifierProvider.value(value:   Provider.of<DateVModel>(context, listen: false))
+          ChangeNotifierProvider.value(
+              value: Provider.of<DateVModel>(context, listen: false))
         ], child: DateBottomSheet()),
         topRadius: Radius.circular(20),
         barrierColor: Colors.black12,

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:poopak_app/view/main.dart';
+import '../../../main.dart';
 
 
 class HomePageSpecial extends StatelessWidget {

@@ -4,7 +4,7 @@ import 'package:poopak_app/view/buy/buy_vmodel.dart';
 import 'package:poopak_app/view/date_and_time/time/time_vmodel.dart';
 import 'select_time.dart';
 import 'package:poopak_app/helpers/const.dart';
-import '../../main.dart';
+import '../../../main.dart';
 import 'package:provider/provider.dart';
 import 'package:styled_widget/styled_widget.dart';
 

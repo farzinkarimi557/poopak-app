@@ -8,7 +8,7 @@ import 'package:poopak_app/view/home/home_vmodel.dart';
 import 'package:rive_splash_screen/rive_splash_screen.dart';
 import 'package:styled_widget/styled_widget.dart';
 import 'package:poopak_app/model/drawer_item_data.dart';
-import '../main.dart';
+import '../../main.dart';
 import 'home_scroll_controller_and_drawer_key.dart';
 import '../drawer/drawer.dart';
 import '../contact_us/ContantUsScreen.dart';

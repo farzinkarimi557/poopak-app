@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import '../../view/main.dart';
+import '../../main.dart';
 import 'page/MobileEnter.dart';
 import 'auth_vmodel.dart';
 import 'package:provider/provider.dart';

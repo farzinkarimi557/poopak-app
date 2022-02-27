@@ -68,17 +68,19 @@ class _SettingPageState extends State<SettingPage> {
             "Authorization": "Bearer 71f3ii0o09eshcs49425vr8jpiz4wdlupqj9yls8"
           }).timeout(Duration(seconds: 10));
     } catch (e) {
+      print(e);
       return [];
     }
     final data = jsonDecode(response.body);
     List<SettingsItemModel> widgets;
     widgets = data.map<SettingsItemModel>((e) {
+      final int icon=e["icon"];
       return SettingsItemModel(
           color: Colors.primaries[_random.nextInt(Colors.primaries.length)]
                   [_random.nextInt(9) * 100] ??
               Theme.of(context).colorScheme.secondary,
           description: e["title"].toString(),
-          icon: IconData(e["color"], fontFamily: 'MaterialIcons'),
+          icon: IconData(icon, fontFamily: 'MaterialIcons'),
           title: e["title"].toString(),
           onTab: () {
             switch (e["title"]) {

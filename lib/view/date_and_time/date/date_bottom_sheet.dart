@@ -5,7 +5,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:poopak_app/view/date_and_time/date/date_vmodel.dart';
 import 'select_date.dart';
 import 'package:poopak_app/helpers/const.dart';
-import '../../main.dart';
+import '../../../main.dart';
 import '../../buy/buy_vmodel.dart';
 import 'package:provider/provider.dart';
 

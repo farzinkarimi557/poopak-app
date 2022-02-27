@@ -49,6 +49,7 @@ class AddressVModel extends ChangeNotifier {
        addresses = await _locationService.addressAPI.getUserAddresses();
     }
     catch(e) {
+      print(e);
       return false;
     }
     bool b;

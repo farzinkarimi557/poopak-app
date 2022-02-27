@@ -1,10 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:poopak_app/model/Products.dart';
 
 class BuyVModel extends ChangeNotifier {
   Map<String, dynamic> _session = {};
   List<String> validator = [];
   int _pageCounter = 0;
   String? _caption;
+  late ProductItem productItem;
+
+
+
+  BuyVModel(ProductItem p){
+    productItem=p;
+  }
 
   Map<String, dynamic> get session => _session;
 
@@ -37,7 +45,7 @@ class BuyVModel extends ChangeNotifier {
   void deleteSessionMultiSelectListTile(String key, String value) {
     _session[key] = [..._session[key]].cast<String>();
     _session[key].remove(value);
-    if (_session[key].length==0) _session[key] = null;
+    if (_session[key].length == 0) _session[key] = null;
     notifyListeners();
   }
 

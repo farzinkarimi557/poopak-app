@@ -5,7 +5,7 @@ import 'package:poopak_app/view/home/home_vmodel.dart';
 import 'package:poopak_app/view_model/city_vmodel.dart';
 import 'package:poopak_app/view_model/product_vmodel.dart';
 import 'package:poopak_app/view_model/user_vmodel.dart';
-import 'drawer/drawer_vmodel.dart';
+import 'view/drawer/drawer_vmodel.dart';
 import 'package:poopak_app/routes/setting_route.gr.dart';
 import 'package:provider/provider.dart';
 

@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:poopak_app/model/Time.dart';
-import '../../main.dart';
+import '../../../main.dart';
 
 class TimePickerWidget extends StatefulWidget {
   final Function(Clock) onChange;

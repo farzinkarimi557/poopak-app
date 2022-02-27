@@ -29,6 +29,8 @@ class OrderVModel extends ChangeNotifier {
       notifyListeners();
       return true;
     } catch (e) {
+      print(e);
+
       return false;
     }
   }

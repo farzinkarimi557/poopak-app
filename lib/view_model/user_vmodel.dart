@@ -41,6 +41,8 @@ class UserVModel extends ChangeNotifier {
     try {
       response = await _authService.addressAPI.checkEnteredMobile(mobile);
     } catch (e) {
+      print(e);
+
       return false;
     }
     if (response != null) {
@@ -58,6 +60,8 @@ class UserVModel extends ChangeNotifier {
       try {
         return await _requestSignInByIdToken(response[1], response[0]);
       } catch (e) {
+        print(e);
+
         return false;
       }
     } else {

@@ -63,6 +63,8 @@ class AuthVModel extends ChangeNotifier {
       sendPinRequest =
           await _authService.addressAPI.sendPin(tempMobile, randomNumber);
     } catch (e) {
+      print(e);
+
       errorMassageShow("خطا در ارسال پیام");
       return false;
     }
@@ -80,6 +82,8 @@ class AuthVModel extends ChangeNotifier {
     try {
       response = await _authService.addressAPI.checkEnteredMobile(tempMobile);
     } catch (e) {
+      print(e);
+
       errorMassageShow("خطا در اتصال به سرور");
 
       return false;
